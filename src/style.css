@@ -65,16 +65,16 @@
 }
 
 :root {
-  --ink: #172b23;
-  --green: #204d35;
-  --dark: #173c2b;
-  --lime: #c0ef91;
-  --paper: #fbfcf8;
+  --ink: #19191c;
+  --accent: #c51b25;
+  --dark: #121214;
+  --signal: #ff6268;
+  --paper: #ffffff;
   --white: #fff;
-  --muted: #657168;
-  --line: #dfe4dc;
-  --pale: #f0f3eb;
-  --dark-line: #3d5a48;
+  --muted: #646469;
+  --line: #e2e2e6;
+  --pale: #f4f4f6;
+  --dark-line: #3e3e44;
   --radius: 8px;
   --font: Manrope, Arial, sans-serif;
   --container: 1312px;
@@ -169,7 +169,7 @@ p {
   display: none !important;
 }
 :focus-visible {
-  outline: 3px solid #377f4f;
+  outline: 3px solid #c51b25;
   outline-offset: 5px;
 }
 .container {
@@ -212,7 +212,7 @@ p {
   stroke-width: 2.7;
 }
 .brand-icon .beam {
-  stroke: #70a351;
+  stroke: #d81c27;
   stroke-width: 1.6;
 }
 .desktop-nav {
@@ -233,7 +233,7 @@ p {
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--green);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.2s;
@@ -282,7 +282,7 @@ p {
     transform 0.2s;
 }
 .button:hover {
-  background: #2c6041;
+  background: #a4141d;
   transform: translateY(-2px);
 }
 .button:active {
@@ -320,7 +320,7 @@ p {
   background: var(--paper);
   border-block: 1px solid var(--line);
   padding: 24px;
-  box-shadow: 0 20px 25px #12281b0d;
+  box-shadow: 0 20px 25px #1111140d;
 }
 .mobile-nav > a {
   display: block;
@@ -342,7 +342,7 @@ p {
 .section-label {
   font-size: 11px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--accent);
   margin-bottom: 24px;
   display: flex;
   align-items: center;
@@ -359,7 +359,7 @@ p {
   letter-spacing: -0.065em;
 }
 .hero h1 span {
-  color: #648557;
+  color: #c51b25;
 }
 .hero-description {
   font-size: 14px;
@@ -383,7 +383,7 @@ p {
   line-height: 1.6;
 }
 .text-link:hover {
-  color: #4b7946;
+  color: #a4141d;
 }
 .text-link > span {
   font-size: 20px;
@@ -410,7 +410,7 @@ p {
   width: 17px;
   height: 17px;
   fill: none;
-  stroke: var(--green);
+  stroke: var(--accent);
   stroke-width: 1.2;
 }
 .hero-visual {
@@ -426,14 +426,14 @@ p {
   object-fit: cover;
   object-position: 37% center;
   border-radius: 6px;
-  filter: saturate(0.55);
+  filter: grayscale(1);
 }
 .hero-visual:after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 6px;
-  background: linear-gradient(180deg, #0d241a73, transparent 45%, #102b20b5);
+  background: linear-gradient(180deg, #10101473, transparent 45%, #101014b5);
   z-index: 0;
 }
 .image-topline {
@@ -488,7 +488,7 @@ p {
 .image-crosshair:before {
   content: "+";
   position: absolute;
-  color: var(--lime);
+  color: var(--signal);
   font-size: 25px;
   line-height: 1;
 }
@@ -512,7 +512,7 @@ p {
   align-items: center;
   gap: 14px;
   border: 1px solid var(--line);
-  box-shadow: 0 12px 25px #172b2308;
+  box-shadow: 0 12px 25px #19191c08;
   border-radius: 5px;
 }
 .signal-card strong {
@@ -536,13 +536,13 @@ p {
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: var(--green);
+  stroke: var(--accent);
   stroke-width: 1.3;
 }
 .signal-check {
   margin-left: auto;
   background: var(--pale);
-  color: var(--green);
+  color: var(--accent);
   width: 22px;
   height: 22px;
   display: grid;
@@ -618,8 +618,8 @@ p {
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(#bac9b52b 1px, transparent 1px),
-    linear-gradient(90deg, #bac9b52b 1px, transparent 1px);
+    linear-gradient(#bcbcc42b 1px, transparent 1px),
+    linear-gradient(90deg, #bcbcc42b 1px, transparent 1px);
   background-size: 50px 50px;
   mask-image: radial-gradient(ellipse, #000 20%, transparent 73%);
 }
@@ -628,7 +628,7 @@ p {
   position: absolute;
   width: 310px;
   height: 310px;
-  border: 1px solid #cbd9c3;
+  border: 1px solid #d3d3d9;
   border-radius: 50%;
   z-index: -1;
 }
@@ -636,7 +636,7 @@ p {
   width: auto;
   height: 410px;
   object-fit: contain;
-  filter: drop-shadow(15px 20px 12px #20312220);
+  filter: grayscale(1) drop-shadow(15px 20px 12px #11111420);
   transform: rotate(-4deg);
   margin-top: 35px;
 }
@@ -669,7 +669,7 @@ p {
   right: 27px;
   top: 50%;
   font-size: 9px;
-  color: var(--green);
+  color: var(--accent);
   writing-mode: vertical-rl;
 }
 .product-information {
@@ -697,7 +697,7 @@ p {
 }
 .feature-number {
   font-size: 9px;
-  color: var(--green);
+  color: var(--accent);
   padding-top: 2px;
 }
 .feature-list h4 {
@@ -738,7 +738,7 @@ p {
   letter-spacing: -0.6px;
 }
 .gas-strip .water {
-  color: #527341;
+  color: #b51c27;
   border-left: 1px solid var(--line);
   padding-left: 28px;
 }
@@ -748,10 +748,10 @@ p {
   padding-bottom: 30px;
 }
 .technology-section p {
-  color: #bccbbb;
+  color: #c7c7cc;
 }
 .technology-section .section-label {
-  color: var(--lime);
+  color: var(--signal);
 }
 .technology-section .section-heading > p {
   max-width: 350px;
@@ -768,18 +768,18 @@ p {
   border-radius: 6px;
   padding: 24px 23px 18px;
   position: relative;
-  background: #173e2c;
+  background: #19191d;
 }
 .spectrum-top,
 .spectrum-bottom {
   display: flex;
   justify-content: space-between;
   font-size: 9px;
-  color: #cad7c8;
+  color: #cdcdd2;
 }
 .spectrum-top > span:last-child {
   font-size: 8px;
-  color: var(--lime);
+  color: var(--signal);
   border: 1px solid var(--dark-line);
   padding: 1px 5px;
   border-radius: 2px;
@@ -790,12 +790,12 @@ p {
   margin-block: 15px;
 }
 .spectrum-grid {
-  stroke: #3d5a48;
+  stroke: #3e3e44;
   stroke-width: 0.7;
 }
 .spectrum-line {
   fill: none;
-  stroke: var(--lime);
+  stroke: var(--signal);
   stroke-width: 2;
   stroke-linejoin: round;
 }
@@ -808,14 +808,14 @@ p {
   stroke-dasharray: 3 4;
 }
 .spectrum-point {
-  fill: var(--lime);
+  fill: var(--signal);
   stroke: var(--dark);
   stroke-width: 2;
 }
 .illustration-note {
   display: block;
   font-size: 8px;
-  color: #b1c2af;
+  color: #bcbcc2;
   margin-top: 15px;
 }
 .tech-steps {
@@ -838,7 +838,7 @@ p {
 }
 .tech-step > span:first-child {
   font-size: 10px;
-  color: #9eb39a;
+  color: #b9b9c0;
   padding-top: 2px;
 }
 .tech-step h3 {
@@ -856,7 +856,7 @@ p {
   display: block;
 }
 .tech-step.active h3 {
-  color: var(--lime);
+  color: var(--signal);
 }
 .step-sign {
   margin-left: auto;
@@ -869,7 +869,7 @@ p {
   justify-content: space-between;
   padding-top: 24px;
   font-size: 9px;
-  color: #b4c5b0;
+  color: #bdbdc4;
 }
 .mayak-section {
   display: grid;
@@ -901,7 +901,7 @@ p {
   font-size: 10px;
   display: grid;
   place-items: center;
-  color: var(--green);
+  color: var(--accent);
   background: var(--pale);
   border-radius: 50%;
   height: 19px;
@@ -912,7 +912,7 @@ p {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 7px;
-  box-shadow: 0 16px 50px #1932250a;
+  box-shadow: 0 16px 50px #1111140a;
   transform: rotate(-1deg);
 }
 .dashboard-header {
@@ -921,7 +921,7 @@ p {
   justify-content: space-between;
   padding: 15px 22px;
   border-bottom: 1px solid var(--line);
-  background: #f6f8f2;
+  background: #f6f6f7;
   border-radius: 7px 7px 0 0;
 }
 .mayak-brand {
@@ -933,7 +933,7 @@ p {
   align-items: center;
 }
 .mayak-brand > span {
-  color: #6e8d55;
+  color: #c51b25;
   font-size: 21px;
   line-height: 1;
 }
@@ -966,7 +966,7 @@ p {
 }
 .health-badge {
   font-size: 9px;
-  color: var(--green);
+  color: var(--accent);
   background: var(--pale);
   border-radius: 3px;
   padding: 4px 8px;
@@ -1033,7 +1033,7 @@ p {
 }
 .chart-line {
   fill: none;
-  stroke: #428b58;
+  stroke: #c51b25;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1062,8 +1062,8 @@ p {
   flex: 1;
 }
 .gas-tabs button.selected {
-  border-color: var(--green);
-  color: var(--green);
+  border-color: var(--accent);
+  color: var(--accent);
   background: var(--pale);
 }
 .dashboard-status {
@@ -1078,13 +1078,13 @@ p {
 .dashboard-status strong {
   font-size: 8px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--accent);
 }
 .dashboard-disclaimer {
   padding: 10px 24px;
   border-top: 1px solid var(--line);
   font-size: 8px;
-  background: #fafbf8;
+  background: #fafafa;
   border-radius: 0 0 7px 7px;
 }
 .about-section {
@@ -1106,7 +1106,7 @@ p {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  filter: saturate(0.45);
+  filter: grayscale(1);
 }
 .about-photo > span {
   position: absolute;
@@ -1159,7 +1159,7 @@ p {
   gap: 40px;
 }
 .contact-section .section-label {
-  color: var(--lime);
+  color: var(--signal);
   font-size: 10px;
   margin-bottom: 17px;
 }
@@ -1175,16 +1175,16 @@ p {
 }
 .contact-section > div:last-child > a {
   font-size: 11px;
-  color: #c4d2bf;
+  color: #ceced4;
 }
 .button-light {
-  background: var(--lime);
-  border-color: var(--lime);
+  background: var(--signal);
+  border-color: var(--signal);
   color: var(--dark);
   min-width: 190px;
 }
 .button-light:hover {
-  background: #d2f5af;
+  background: #ff858a;
 }
 .footer {
   padding-top: 57px;
@@ -1249,10 +1249,10 @@ dialog {
   padding: 40px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 24px 100px #06170a33;
+  box-shadow: 0 24px 100px #10101433;
 }
 dialog::backdrop {
-  background: #0b241dcc;
+  background: #101014cc;
   backdrop-filter: blur(4px);
 }
 dialog h2 {
@@ -1301,7 +1301,7 @@ input,
 textarea,
 select {
   background: var(--white);
-  border: 1px solid #bac8b8;
+  border: 1px solid #bfbfc7;
   border-radius: 4px;
   padding: 10px 12px;
   min-width: 0;
@@ -1316,7 +1316,7 @@ textarea {
 input:hover,
 textarea:hover,
 select:hover {
-  border-color: var(--green);
+  border-color: var(--accent);
 }
 .form-submit {
   margin-top: 7px;
@@ -1331,7 +1331,7 @@ body.modal-open {
   width: 45px;
   height: 45px;
   background: var(--pale);
-  color: var(--green);
+  color: var(--accent);
   border-radius: 50%;
   font-size: 20px;
 }
@@ -2322,5 +2322,39 @@ html[lang="ru"] .hero-actions > .text-link {
   *:after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Original LS identity: black, red and neutral surfaces. */
+.brand-icon {
+  width: 53px;
+  height: 37px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.button {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.button-light {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+.button-light:hover {
+  background: #a4141d;
+}
+.footer-top .brand-icon {
+  width: 43px;
+  height: 30px;
+}
+@media (max-width: 740px) {
+  .brand-icon {
+    width: 46px;
+    height: 32px;
+  }
+  .footer-top .brand-icon {
+    width: 43px;
+    height: 30px;
   }
 }

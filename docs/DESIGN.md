@@ -2,7 +2,7 @@
 
 Product: Laser DGA online dissolved gas analyzer and MAYAK diagnostic software. Audience: utility engineers, transformer asset managers and technical buyers. Primary action: prepare an enquiry about monitoring a transformer or fleet.
 
-Direction: restrained industrial design, warm light background, forest green actions, readable sans-serif typography, authentic equipment photos and a clear separation between hardware, measurement technology and diagnostic software.
+Direction: black/red original product branding, no green UI colors, restrained industrial design, white and neutral gray backgrounds, black sections and red actions, readable sans-serif typography, authentic equipment photos and a clear separation between hardware, measurement technology and diagnostic software.
 
 Source observations: the original home page combines gas analyzer, laser spectroscopy and software in a long, visually inconsistent layout. Its specifications are embedded in images; the new technical summary is real selectable text. Navigation retains the original product/technology/MAYAK/about/contact subject areas. The homepage, technology, about and TCIM MAYAK pages supplied the product facts and public contact details.
 

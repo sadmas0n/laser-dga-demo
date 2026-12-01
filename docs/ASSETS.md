@@ -15,4 +15,4 @@ Product facts and public business contact information were summarized from:
 
 Manrope variable fonts: Google Fonts, SIL Open Font License 1.1. License included in `public/assets/OFL-Manrope.txt`. Fonts are served locally, including Cyrillic; the website makes no Google Fonts requests.
 
-The conceptual wordmark, diagrams, chart and layout were created for this demo. The chart and spectroscopy diagram are illustrative, not measurements.
+The original LS logo with its red frame is preserved in `logo.webp`, sourced from https://laser-dga.com/wp-content/uploads/2023/05/cropped-cropped-cropped-Лазер-лого-1-1.png. Equipment photography is shown in grayscale to keep the visual palette neutral. The diagrams, chart and layout were created for this demo. The chart and spectroscopy diagram are illustrative, not measurements.
