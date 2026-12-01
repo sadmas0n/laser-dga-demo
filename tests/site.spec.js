@@ -262,3 +262,119 @@ test("capture desktop and mobile evidence in both languages", async ({
     await page.screenshot({ path: `docs/screenshots/${name}-ru-hero.png` });
   }
 });
+
+test.describe("Motion and icon behavior", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("motion runs, remains interruptible and respects preference changes", async ({
+    page,
+  }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("./");
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document
+            .getAnimations()
+            .some((animation) => animation.playState === "running"),
+        ),
+      )
+      .toBe(true);
+    await expect(page.locator(".about-copy")).toHaveClass(/motion-pending/);
+    await page.locator(".about-copy").scrollIntoViewIfNeeded();
+    await expect(page.locator(".about-copy")).not.toHaveClass(/motion-pending/);
+    await expect
+      .poll(() =>
+        page
+          .locator(".about-copy")
+          .evaluate((element) => Number(getComputedStyle(element).opacity)),
+      )
+      .toBe(1);
+
+    await page.locator(".menu-button").click();
+    await expect(page.locator("#mobile-nav")).toBeVisible();
+    await page.locator(".menu-button").click();
+    await page.locator(".menu-button").click();
+    await expect(page.locator(".menu-button")).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await expect(page.locator("#mobile-nav")).toBeVisible();
+    await page.locator("#mobile-nav [data-contact]").click();
+    await expect(page.locator("#contact-dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#contact-dialog")).toBeHidden();
+
+    await page.locator('[data-gas="CO2"]').click();
+    const during = await page.locator("#chart-line").getAttribute("d");
+    await expect
+      .poll(() => page.locator("#chart-line").getAttribute("d"))
+      .not.toBe(during);
+    await expect(page.locator("#gas-value")).toHaveText("24.7");
+    expect(
+      await page.evaluate(() =>
+        document
+          .getAnimations()
+          .some(
+            (animation) => animation.effect.getTiming().iterations === Infinity,
+          ),
+      ),
+    ).toBe(false);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".motion-pending")).toHaveCount(0);
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            document
+              .getAnimations()
+              .filter((animation) => animation.playState === "running").length,
+        ),
+      )
+      .toBe(0);
+    await page.locator(".menu-button").click();
+    await page.locator("#mobile-nav [data-contact]").click();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#contact-dialog")).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  test("icons use SVG and decorative emoji are absent in both languages", async ({
+    page,
+  }) => {
+    await page.goto("./");
+    for (const language of ["en", "ru"]) {
+      if (language === "ru") await page.locator("#language").click();
+      expect(await page.locator("body").innerText()).not.toMatch(
+        /[↗↑→▷✓✳−×]|\p{Emoji_Presentation}/u,
+      );
+      await expect(page.locator(".mayak-brand > svg")).toHaveCount(1);
+      await expect(page.locator(".step-sign svg")).toHaveCount(3);
+      await expect(page.locator(".dialog-close svg")).toHaveCount(2);
+      await expect(page.locator(".signal-check svg")).toHaveCount(1);
+    }
+  });
+
+  test("content remains readable when JavaScript is unavailable", async ({
+    browser,
+  }) => {
+    const page = await browser.newPage({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    });
+    await page.goto("http://127.0.0.1:4175/laser-dga-demo/");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".motion-pending")).toHaveCount(0);
+    await page.locator(".about-copy").scrollIntoViewIfNeeded();
+    await expect(page.locator(".about-copy")).toBeVisible();
+    expect(
+      await page
+        .locator(".about-copy")
+        .evaluate((element) => getComputedStyle(element).opacity),
+    ).toBe("1");
+    await page.close();
+  });
+});

@@ -65,6 +65,10 @@
 }
 
 :root {
+  --motion-fast: 180ms;
+  --motion-normal: 320ms;
+  --motion-slow: 620ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ink: #19191c;
   --accent: #c51b25;
   --dark: #121214;
@@ -448,7 +452,7 @@ p {
   z-index: 1;
 }
 .image-topline > span:last-child {
-  font-size: 16px;
+  font-size: 10px;
 }
 .image-caption {
   position: absolute;
@@ -486,7 +490,7 @@ p {
 }
 .image-crosshair:after,
 .image-crosshair:before {
-  content: "+";
+  content: "";
   position: absolute;
   color: var(--signal);
   font-size: 25px;
@@ -897,7 +901,7 @@ p {
   gap: 12px;
 }
 .check-list li:before {
-  content: "✓";
+  content: "";
   font-size: 10px;
   display: grid;
   place-items: center;
@@ -2356,5 +2360,213 @@ html[lang="ru"] .hero-actions > .text-link {
   .footer-top .brand-icon {
     width: 43px;
     height: 30px;
+  }
+}
+/* Motion enhances visible content; no CSS-only reveal ever hides the page. */
+.motion-pending {
+  opacity: 0;
+}
+.ui-icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.signal-check .ui-icon {
+  width: 13px;
+  height: 13px;
+}
+.success-icon .ui-icon {
+  width: 23px;
+  height: 23px;
+}
+.dialog-close {
+  display: grid;
+  place-items: center;
+}
+.dialog-close .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+.step-sign {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-sign .ui-icon {
+  width: 18px;
+  height: 18px;
+}
+.plus-vertical {
+  transform-origin: center;
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+.tech-step[aria-expanded="true"] .plus-vertical {
+  transform: scaleY(0);
+}
+.mayak-brand > .ui-icon {
+  color: var(--accent);
+  width: 21px;
+  height: 21px;
+}
+.check-list li:before {
+  width: 6px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  border-radius: 0;
+  background: none;
+  transform: rotate(45deg);
+  margin: 0 6px 3px 4px;
+}
+.image-crosshair:before {
+  width: 12px;
+  height: 12px;
+  left: -1px;
+  top: -1px;
+  border-top: 1.5px solid var(--signal);
+  border-left: 1.5px solid var(--signal);
+}
+.image-crosshair:after {
+  width: 12px;
+  height: 12px;
+  right: -1px;
+  bottom: -1px;
+  border-right: 1.5px solid var(--signal);
+  border-bottom: 1.5px solid var(--signal);
+}
+.button {
+  justify-content: center;
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast);
+}
+.button:hover {
+  box-shadow: 0 5px 14px #19191c15;
+}
+.button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+.text-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition:
+    color var(--motion-fast),
+    text-decoration-color var(--motion-fast);
+}
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+.menu-button span {
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+.menu-button[aria-expanded="true"] span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+.menu-button[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+.gas-tabs button,
+.chart-periods button {
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+}
+.gas-tabs button:hover,
+.chart-periods button:hover {
+  background: var(--pale);
+}
+.round-button,
+.image-caption a {
+  transition:
+    background var(--motion-fast),
+    transform var(--motion-fast) var(--motion-ease);
+}
+.round-button:active,
+.image-caption a:active {
+  transform: scale(0.94);
+}
+.tech-step h3 {
+  transition: color var(--motion-fast);
+}
+.hero-visual,
+.device-stage,
+.spectrum,
+.dashboard {
+  backface-visibility: hidden;
+}
+.chart-line {
+  vector-effect: non-scaling-stroke;
+}
+.dialog-close:hover .ui-icon {
+  transform: rotate(90deg);
+}
+.dialog-close .ui-icon {
+  transition: transform var(--motion-normal) var(--motion-ease);
+}
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes backdrop-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+dialog[open]::backdrop {
+  animation: backdrop-enter var(--motion-normal) ease-out both;
+}
+dialog.is-closing::backdrop {
+  animation: backdrop-exit var(--motion-fast) ease-in both;
+}
+@media (hover: hover) and (pointer: fine) {
+  .device-stage img {
+    transition: transform var(--motion-slow) var(--motion-ease);
+  }
+  .device-stage:hover img {
+    transform: rotate(-4deg) translateY(-5px);
+  }
+  .about-photo img {
+    transition: transform var(--motion-slow) var(--motion-ease);
+  }
+  .about-photo:hover img {
+    transform: scale(1.025);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-pending {
+    opacity: 1;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .button:hover,
+  .button:active,
+  .round-button:active,
+  .image-caption a:active,
+  .dialog-close:hover .ui-icon,
+  .about-photo:hover img {
+    transform: none;
+  }
+  .device-stage:hover img {
+    transform: rotate(-4deg);
   }
 }

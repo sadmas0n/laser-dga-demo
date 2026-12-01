@@ -1,3 +1,13 @@
+import {
+  enter,
+  closeDialog,
+  showMenu,
+  hideMenu,
+  transitionChart,
+  initializeMotion,
+  timing,
+} from "./motion.js";
+
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
@@ -10,14 +20,13 @@ const russian = {
   navTech: "Технология",
   software: "ПО",
   navAbout: "О нас",
-  contactButton: 'Связаться <span aria-hidden="true">↗</span>',
+  contactButton: "Связаться",
   heroLabel: "Точность, которая защищает.",
   heroTitle: "Ясная картина.<br /><span>Надёжная сеть.</span>",
   heroDescription:
     "Лазерный анализ газов. Интеллектуальная диагностика.<br />Знайте состояние трансформатора. Предупреждайте отказы.",
-  explore: 'Открыть Laser DGA <span aria-hidden="true">↗</span>',
-  howWorks:
-    'Как это работает <span class="play-icon" aria-hidden="true">▷</span>',
+  explore: "Открыть Laser DGA",
+  howWorks: "Как это работает ",
   heroNote: "Экспертиза в лазерах. Решения для энергетики.",
   visualLabel: "Интеллект в основе вашей энергосистемы",
   visualCaption: "От невидимых газов.<br />К понятным решениям.",
@@ -45,7 +54,7 @@ const russian = {
   feature3Title: "Для вашей инфраструктуры",
   feature3Text:
     "Экстракция не зависит от типа масла. До трёх трансформаторов на один прибор.",
-  specs: 'Технический обзор <span aria-hidden="true">↗</span>',
+  specs: "Технический обзор",
   gasLabel: "Полная картина — молекула за молекулой",
   techLabel: "Наука, стоящая за сигналом",
   techTitle: "Лазерная точность.<br />По своей природе.",
@@ -53,7 +62,7 @@ const russian = {
     "У каждой молекулы есть уникальный спектральный «отпечаток». Лазерная технология считывает его — обеспечивая селективность диагностики трансформаторов.",
   spectrumTitle: "Молекулярный спектр поглощения",
   spectrumAbsorption: "Интенсивность поглощения",
-  spectrumWave: "Длина волны →",
+  spectrumWave: "Длина волны",
   illustration: "Иллюстрация технологии — не данные измерений",
   tech1: "Извлечь",
   tech1Text:
@@ -73,7 +82,7 @@ const russian = {
   mayak1: "Раннее выявление развивающихся дефектов",
   mayak2: "Объединение онлайн- и офлайн-диагностики",
   mayak3: "Обоснованные решения об обслуживании",
-  mayakAction: 'Обсудить вашу задачу <span aria-hidden="true">↗</span>',
+  mayakAction: "Обсудить вашу задачу",
   demo: "Интерактивное демо",
   assetOverview: "Состояние оборудования",
   transformer: "Силовой трансформатор Т-01",
@@ -92,12 +101,12 @@ const russian = {
   location: "Хельсинки, Финляндия.<br />Для мировой энергетики.",
   contactLabel: "Надёжная энергосистема начинается с диалога",
   contactTitle: "Узнайте, что говорят<br />ваши данные.",
-  contactAction: 'Обсудить проект <span aria-hidden="true">↗</span>',
+  contactAction: "Обсудить проект",
   footerTagline: "Понятные данные. Уверенные решения.",
-  backTop: "Наверх ↑",
+  backTop: "Наверх",
   demoFooter: "Демонстрационная концепция.",
   privacy: "Конфиденциальность",
-  original: "Оригинальный сайт ↗",
+  original: "Оригинальный сайт",
   formLabel: "Начнём с вашей задачи",
   formTitle: "Расскажите о вашем проекте.",
   formIntro:
@@ -107,11 +116,11 @@ const russian = {
   company: "Компания",
   interest: "Меня интересует",
   message: "Несколько слов о проекте",
-  prepare: 'Подготовить обращение <span aria-hidden="true">↗</span>',
+  prepare: "Подготовить обращение",
   successTitle: "Обращение подготовлено.",
   successText:
     "Письмо пока не отправлено. Откройте почтовое приложение, проверьте текст и отправьте его на market@laser-dga.com.",
-  openEmail: 'Открыть почту <span aria-hidden="true">↗</span>',
+  openEmail: "Открыть почту",
   downloadEnquiry: "Скачать обращение в текстовом файле",
 };
 let language = "en";
@@ -122,6 +131,7 @@ const informationDialog = $("#information-dialog");
 // Translations are fixed application-owned strings. Only these supported tags
 // are converted to elements; no HTML parser or dynamic HTML sink is used.
 function renderTranslation(element, text) {
+  text = text.replaceAll("&amp;", "&").replaceAll("&nbsp;", " ");
   const fragment = document.createDocumentFragment();
   const pieces = text.split(/(<br\s*\/?>|<span[^>]*>.*?<\/span>)/g);
   for (const piece of pieces) {
@@ -139,7 +149,13 @@ function renderTranslation(element, text) {
 }
 
 function closeMenu() {
-  $("#mobile-nav").hidden = true;
+  const menu = $("#mobile-nav");
+  const wasOpen = $(".menu-button").getAttribute("aria-expanded") === "true";
+  if (wasOpen)
+    hideMenu(
+      menu,
+      () => $(".menu-button").getAttribute("aria-expanded") === "false",
+    );
   $(".menu-button").setAttribute("aria-expanded", "false");
   $(".menu-button").setAttribute(
     "aria-label",
@@ -201,8 +217,12 @@ $("#language").addEventListener("click", () => {
 });
 
 $(".menu-button").addEventListener("click", () => {
-  const open = $("#mobile-nav").hidden;
-  $("#mobile-nav").hidden = !open;
+  const open = $(".menu-button").getAttribute("aria-expanded") !== "true";
+  if (!open) {
+    closeMenu();
+    return;
+  }
+  showMenu($("#mobile-nav"));
   $(".menu-button").setAttribute("aria-expanded", String(open));
   $(".menu-button").setAttribute(
     "aria-label",
@@ -229,7 +249,10 @@ matchMedia("(min-width: 741px)").addEventListener("change", (event) => {
 });
 
 function openDialog(dialog) {
+  dialog.classList.remove("is-closing");
+  dialog.getAnimations().forEach((animation) => animation.cancel());
   dialog.showModal();
+  enter(dialog, { distance: 14, scale: 0.985 });
   document.body.classList.add("modal-open");
 }
 
@@ -251,7 +274,7 @@ $$("[data-contact]").forEach((button) =>
 $$("dialog").forEach((dialog) => {
   dialog
     .querySelector(".dialog-close")
-    .addEventListener("click", () => dialog.close());
+    .addEventListener("click", () => closeDialog(dialog));
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
     const bounds = dialog.getBoundingClientRect();
@@ -261,7 +284,11 @@ $$("dialog").forEach((dialog) => {
       event.clientY < bounds.top ||
       event.clientY > bounds.bottom
     )
-      dialog.close();
+      closeDialog(dialog);
+  });
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDialog(dialog);
   });
   dialog.addEventListener("close", () => {
     document.body.classList.remove("modal-open");
@@ -315,6 +342,7 @@ $("#contact-form").addEventListener("submit", (event) => {
     `mailto:market@laser-dga.com?subject=${encodeURIComponent("Laser DGA — project enquiry")}&body=${encodeURIComponent(enquiry)}`;
   $("#form-view").hidden = true;
   $("#success-view").hidden = false;
+  enter($("#success-view"), { distance: 8 });
   contactDialog.setAttribute("aria-labelledby", "success-heading");
   $("#success-view h2").id = "success-heading";
   $("#send-email").focus();
@@ -344,7 +372,8 @@ $$(".tech-step").forEach((button) =>
       const active = step === button;
       step.classList.toggle("active", active);
       step.setAttribute("aria-expanded", String(active));
-      step.querySelector(".step-sign").textContent = active ? "−" : "+";
+      if (active)
+        enter(step.querySelector("p"), { distance: 6, duration: timing.fast });
     });
   }),
 );
@@ -384,11 +413,9 @@ function updateChart() {
         (point - 12) * Math.max(0.025, value * 0.022) +
         (index === 23 ? 0 : Math.sin(index + shift) * value * 0.04),
     );
-    return `${((index / 23) * 420).toFixed(2)},${(140 - (ppm / 30) * 130).toFixed(2)}`;
+    return [(index / 23) * 420, 140 - (ppm / 30) * 130];
   });
-  const path = `M${points.join(" L")}`;
-  $("#chart-line").setAttribute("d", path);
-  $("#chart-area").setAttribute("d", `${path} L420,145 L0,145 Z`);
+  transitionChart($("#chart-line"), $("#chart-area"), points);
   $("#gas-chart").setAttribute(
     "aria-label",
     `${language === "ru" ? "Демонстрационный тренд" : "Illustrative trend"} ${gas}, ${period === "24" ? "24 hours" : period + " days"}, ${value.toFixed(1)} ppm`,
@@ -508,3 +535,5 @@ $("#privacy-button").addEventListener("click", () =>
         ],
   ),
 );
+
+initializeMotion();

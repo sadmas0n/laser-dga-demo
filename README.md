@@ -22,7 +22,7 @@ npm test
 npm audit
 ```
 
-The seven browser tests cover 18 layout combinations (nine widths × two languages), navigation, interactive charts, technical information, form validation, hostile text input, email encoding, downloads, privacy, CSP, keyboard navigation and automated accessibility checks.
+The browser tests cover 18 layout combinations (nine widths × two languages), navigation, interactive charts, technical information, form validation, hostile text input, email encoding, downloads, privacy, CSP, keyboard navigation, automated accessibility checks, normal and reduced motion, SVG icons and no-JavaScript content visibility.
 
 ## Publish
 
@@ -38,4 +38,4 @@ Relative asset URLs support GitHub Pages project paths. Only compiled website fi
 - Technical characteristics are summarized from the source website; exact ranges and configurations require manufacturer confirmation.
 - The site includes `noindex, nofollow` because it is a demo.
 
-See [security audit](docs/SECURITY-AUDIT.md), [design decisions](docs/DESIGN.md), and [asset credits](docs/ASSETS.md).
+See [security audit](docs/SECURITY-AUDIT.md), [design decisions](docs/DESIGN.md), [motion and icons](docs/MOTION.md), and [asset credits](docs/ASSETS.md).
