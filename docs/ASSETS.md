@@ -44,3 +44,6 @@ These manufacturer illustrations remain the property of their respective owner a
 - public/assets/pages/contact-1.webp: https://laser-dga.com/wp-content/uploads/2025/07/Dealers-scaled.jpg
 
 These original website images were converted to grayscale WebP for the requested palette.
+
+## Data readability update
+Graph/interface PNG sources are retained at original resolution in lossless WebP. Large originals are stored in public/assets/data-originals and loaded on demand; the brochure JPEG is byte-for-byte original. Grayscale is applied by presentation CSS. See DATA-READABILITY.md for scope and limits.

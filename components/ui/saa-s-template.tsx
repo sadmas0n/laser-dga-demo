@@ -1,6 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 import { siteLinks, pageHref } from "@/src/site-navigation";
+import "@/src/data-viewer.js";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "default" | "secondary" | "ghost" | "gradient" | "brand";
@@ -297,14 +298,26 @@ export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
             aria-hidden="true"
           />
         )}
-        <img
-          src={config.image ?? defaults.image}
-          alt={config.imageAlt ?? defaults.imageAlt}
-          width="1600"
-          height={config.brand ? "1011" : "1000"}
-          className="relative z-10 h-auto w-full rounded-lg border border-neutral-700 bg-white object-contain shadow-2xl grayscale"
-          fetchPriority="high"
-        />
+        <button
+          type="button"
+          className="template-image-inspect"
+          data-figure-src={
+            config.image?.includes("/mayak/")
+              ? "./assets/data-originals/overview.webp"
+              : (config.image ?? defaults.image)
+          }
+          data-figure-caption={config.imageAlt ?? defaults.imageAlt}
+          aria-label={`${config.locale === "ru" ? "Увеличить изображение" : "Enlarge image"}: ${config.imageAlt ?? defaults.imageAlt}`}
+        >
+          <img
+            src={config.image ?? defaults.image}
+            alt={config.imageAlt ?? defaults.imageAlt}
+            width="1600"
+            height={config.brand ? "1011" : "1000"}
+            className="relative z-10 h-auto w-full rounded-lg border border-neutral-700 bg-white object-contain shadow-2xl grayscale"
+            fetchPriority="high"
+          />
+        </button>
         {config.imageCaption && (
           <figcaption className="relative z-10 pt-4 text-center text-sm text-neutral-400">
             {config.imageCaption}

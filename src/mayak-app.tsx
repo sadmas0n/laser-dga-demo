@@ -3,32 +3,19 @@ import { createRoot } from "react-dom/client";
 import Component from "@/components/ui/saa-s-template";
 import { mayakContent } from "./mayak-content";
 import { siteLinks } from "./site-navigation";
+import { DataFigure } from "@/components/ui/data-figure";
+import { RecommendationSummary } from "@/components/ui/measurement-summary";
 
 type Locale = "en" | "ru";
-type ImageItem = {
-  name: string;
-  caption: string;
-  width: number;
-  height: number;
-};
 function App() {
   const [locale, setLocale] = React.useState<Locale>(
     new URLSearchParams(location.search).get("lang") === "ru" ? "ru" : "en",
   );
-  const [zoom, setZoom] = React.useState<ImageItem | null>(null);
-  const dialog = React.useRef<HTMLDialogElement>(null);
   const c = mayakContent[locale];
   React.useEffect(() => {
     document.documentElement.lang = locale;
     document.title = `TCIM MAYAK — Laser DGA`;
   }, [locale]);
-  React.useEffect(() => {
-    if (zoom) {
-      dialog.current?.showModal();
-      document.body.classList.add("lightbox-open");
-    } else document.body.classList.remove("lightbox-open");
-    return () => document.body.classList.remove("lightbox-open");
-  }, [zoom]);
   const home = `./index.html${locale === "ru" ? "?lang=ru" : ""}`;
   const links = siteLinks(locale, "tcim-mayak");
   const figure = (
@@ -37,27 +24,14 @@ function App() {
     width: number,
     height: number,
   ) => (
-    <figure className="mayak-figure my-9">
-      <button
-        type="button"
-        className="group block w-full cursor-zoom-in rounded-lg border border-neutral-200 bg-white p-2 text-left transition-colors hover:border-neutral-400 sm:p-4"
-        onClick={() => setZoom({ name, caption, width, height })}
-        aria-label={`${c.imageOpen}: ${caption}`}
-      >
-        <img
-          src={`./assets/mayak/${name}.webp`}
-          alt={caption}
-          width={width}
-          height={height}
-          loading="lazy"
-          className="h-auto w-full rounded grayscale"
-        />
-      </button>
-      <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-sm leading-6 text-neutral-600">
-        <span>{caption}</span>
-        <span>{c.imageOpen}</span>
-      </figcaption>
-    </figure>
+    <DataFigure
+      src={`./assets/mayak/${name}.webp`}
+      caption={caption}
+      width={width}
+      height={height}
+      className="mayak-figure"
+      ru={locale === "ru"}
+    />
   );
   const bulletList = (items: readonly string[]) => (
     <ul className="mayak-list mt-6 space-y-3">
@@ -168,6 +142,7 @@ function App() {
               {figure("diagnostics", c.diagnosticsCaption, 776, 372)}
               <p>{c.recommendationsText}</p>
               {figure("recommendations", c.recommendationsCaption, 706, 101)}
+              <RecommendationSummary ru={locale === "ru"} />
             </section>
             <section id="offline" className="mayak-section">
               <h2>{c.offline}</h2>
@@ -241,53 +216,6 @@ function App() {
           </a>
         </div>
       </footer>
-      <dialog
-        ref={dialog}
-        className="mayak-lightbox"
-        aria-label={zoom?.caption ?? c.imageOpen}
-        onClose={() => setZoom(null)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dialog.current?.close();
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Tab") {
-            event.preventDefault();
-            dialog.current?.querySelector("button")?.focus();
-          }
-        }}
-      >
-        <button
-          type="button"
-          className="mb-4 ml-auto flex min-h-11 items-center gap-2 px-2 text-sm"
-          onClick={() => dialog.current?.close()}
-        >
-          {c.imageClose}
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        </button>
-        {zoom && (
-          <>
-            <img
-              src={`./assets/mayak/${zoom.name}.webp`}
-              alt={zoom.caption}
-              width={zoom.width}
-              height={zoom.height}
-              className="h-auto w-full grayscale"
-            />
-            <p className="mt-4 text-sm leading-6 text-neutral-600">
-              {zoom.caption}
-            </p>
-          </>
-        )}
-      </dialog>
     </>
   );
 }

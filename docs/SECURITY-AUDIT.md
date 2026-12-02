@@ -45,3 +45,7 @@ The added React pages retain the same strict CSP. The supplied template’s exte
 ## Standalone pages and home integration
 
 Technology, About us and Contacts retain the strict CSP and self-hosted assets. The Contacts form renders its draft as escaped text, URL-encodes mail parameters and keeps the recipient fixed. It uses no server or persistent storage. The shared navigation and actual home React integration are covered by responsive, language, accessibility, motion and browser error checks. The expanded suite contains 19 scenarios, including hostile input and text download for the new form.
+
+## Data image inspector
+
+The shared inspector accepts only same-origin image URLs from application-owned buttons. Captions are assigned as text, never HTML. Image sizing uses native width attributes and external styles, retaining the strict CSP. No third-party image service, data upload or persistence was added. High-resolution originals are fetched only on inspection. Dialog focus trapping, Escape dismissal and mobile accessibility are tested; the full suite now has 22 tests.

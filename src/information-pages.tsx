@@ -1,5 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { DataFigure } from "@/components/ui/data-figure";
+import { MeasurementSummary } from "@/components/ui/measurement-summary";
 import { Navigation } from "@/components/ui/saa-s-template";
 import { type Locale, pageHref, siteLinks } from "./site-navigation";
 
@@ -20,19 +22,22 @@ const titles = {
   },
 };
 
-function Figure({ name, caption }: { name: string; caption: string }) {
+function Figure({
+  name,
+  caption,
+  ru,
+}: {
+  name: string;
+  caption: string;
+  ru: boolean;
+}) {
   return (
-    <figure className="information-figure">
-      <a
-        href={`./assets/pages/${name}.webp`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${caption} — ${document.documentElement.lang === "ru" ? "открыть изображение" : "open image"}`}
-      >
-        <img src={`./assets/pages/${name}.webp`} alt={caption} loading="lazy" />
-      </a>
-      <figcaption>{caption}</figcaption>
-    </figure>
+    <DataFigure
+      src={`./assets/pages/${name}.webp`}
+      caption={caption}
+      className="information-figure"
+      ru={ru}
+    />
   );
 }
 function Section({
@@ -114,6 +119,7 @@ function Technology({ ru }: { ru: boolean }) {
             : "Molecules can be in different excited states: they can stretch along their bonds, vibrate around their center of mass, and rotate around one of their axes. Like a stretching spring, these excitations store energy. The energy of many of these excitations corresponds to infrared (IR) wavelengths. These wavelengths are characteristic of a specific molecule, so we can use them as fingerprints to identify molecules."}
         </p>
         <Figure
+          ru={ru}
           name="technology-1"
           caption={
             ru
@@ -129,6 +135,7 @@ function Technology({ ru }: { ru: boolean }) {
             : "TDLAS means tunable diode laser absorption spectroscopy. It measures the wavelength-dependent absorption of light through a gas medium composed of various types of molecules. The emission wavelength is tuned over a species’ characteristic absorption lines along the laser beam path. Absorption reduces the measured signal intensity; a photodiode detects this change, which is then used to determine the gas concentration."}
         </p>
         <Figure
+          ru={ru}
           name="technology-2"
           caption={
             ru
@@ -165,6 +172,7 @@ function Technology({ ru }: { ru: boolean }) {
         </p>
         <div className="information-image-grid">
           <Figure
+            ru={ru}
             name="technology-3"
             caption={
               ru
@@ -173,6 +181,7 @@ function Technology({ ru }: { ru: boolean }) {
             }
           />
           <Figure
+            ru={ru}
             name="technology-4"
             caption={
               ru
@@ -193,6 +202,7 @@ function Technology({ ru }: { ru: boolean }) {
         </p>
         <div className="information-image-grid">
           <Figure
+            ru={ru}
             name="technology-5"
             caption={
               ru
@@ -201,6 +211,7 @@ function Technology({ ru }: { ru: boolean }) {
             }
           />
           <Figure
+            ru={ru}
             name="technology-6"
             caption={
               ru
@@ -209,6 +220,7 @@ function Technology({ ru }: { ru: boolean }) {
             }
           />
           <Figure
+            ru={ru}
             name="technology-7"
             caption={
               ru
@@ -245,6 +257,7 @@ function About({ ru }: { ru: boolean }) {
             : "Our R&D team has deep expertise in optics design, electronics design and applied laser spectroscopy. Members were separately involved in remote sensing of greenhouse gases, TDLAS for the European ExoMars mission, satellite-to-ground quantum communication and other projects. We joined our efforts as a team to develop Laser DGA in 2020."}
         </p>
         <Figure
+          ru={ru}
           name="about-1"
           caption={
             ru
@@ -264,6 +277,7 @@ function About({ ru }: { ru: boolean }) {
             : "The first pilot project operates on a transformer at a 500 kV substation. The original website also describes the first small batch being produced and sent to certification laboratories and pilot projects for testing."}
         </p>
         <Figure
+          ru={ru}
           name="about-2"
           caption={
             ru
@@ -274,6 +288,7 @@ function About({ ru }: { ru: boolean }) {
       </Section>
       <Section title={ru ? "Сравнение результатов" : "Comparison of results"}>
         <Figure
+          ru={ru}
           name="about-3"
           caption={
             ru
@@ -281,12 +296,14 @@ function About({ ru }: { ru: boolean }) {
               : "Measurement results comparison from the original website"
           }
         />
+        <MeasurementSummary ru={ru} />
         <p>
           {ru
             ? "Стабильное развитие компании подтверждается участием в международных проектах и выставках. Компания инвестирует в исследования и разработки, предлагая высокотехнологичные решения, включая системы онлайн-мониторинга состояния трансформаторов и другие программно-аппаратные комплексы."
             : "The company’s stable development is supported by participation in international projects and exhibitions. Investment in research and development enables high-tech products, including online transformer condition monitoring systems and other hardware and software systems."}
         </p>
         <Figure
+          ru={ru}
           name="about-4"
           caption={
             ru
@@ -454,6 +471,7 @@ function Contacts({ ru }: { ru: boolean }) {
             : "For a quotation please contact our offices in your region or contact us."}
         </p>
         <Figure
+          ru={ru}
           name="contact-1"
           caption={
             ru

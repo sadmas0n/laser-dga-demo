@@ -1,0 +1,155 @@
+/* Data displays remain vector/text, with larger labels and no perspective. */
+.home-light .dashboard {
+  transform: none;
+  box-shadow: 0 12px 40px #19191c08;
+}
+.home-light .dashboard-body {
+  padding: 24px;
+}
+.home-light .dashboard-title h3 {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.home-light .muted,
+.home-light .demo-tag,
+.home-light .health-badge {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.home-light .dashboard-summary {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.home-light .dashboard-summary strong {
+  font-size: 34px;
+}
+.home-light .dashboard-summary small {
+  font-size: 14px;
+}
+.home-light .chart-periods button {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.home-light .y-axis,
+.home-light .x-axis {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: #55555c;
+}
+.home-light .y-axis {
+  min-width: 24px;
+}
+.home-light .chart-container {
+  gap: 12px;
+  margin-top: 22px;
+}
+.home-light .chart-container > svg {
+  width: calc(100% - 36px);
+  height: 220px;
+}
+.home-light .x-axis {
+  padding-left: 36px;
+  margin-top: 8px;
+}
+.home-light .gas-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.home-light .gas-tabs button {
+  font-size: 14px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 4px;
+  line-height: 1.5;
+}
+.home-light .dashboard-status,
+.home-light .dashboard-status strong,
+.home-light .dashboard-disclaimer {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.home-light .dashboard-status {
+  flex-direction: column;
+  gap: 8px;
+}
+.home-light .dashboard-disclaimer {
+  padding: 16px 24px;
+}
+.home-light .spectrum-top,
+.home-light .spectrum-bottom {
+  font-size: 13px;
+  line-height: 1.6;
+  gap: 20px;
+}
+.home-light .spectrum-top > span:last-child {
+  font-size: 12px;
+  padding: 3px 8px;
+}
+.home-light .illustration-note {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+.home-light .spectrum > svg {
+  height: 220px;
+}
+.home-light .tech-footer {
+  font-size: 13px;
+  line-height: 1.7;
+  gap: 24px;
+}
+.home-light .numbers p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.home-light .template-image-inspect > img {
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  border: 1px solid #e2e2e6;
+  border-radius: 12px;
+  filter: grayscale(1);
+}
+@media (max-width: 600px) {
+  .home-light .dashboard-body {
+    padding: 18px;
+  }
+  .home-light .gas-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-light .dashboard-title {
+    align-items: flex-start;
+  }
+  .home-light .dashboard-title h3 {
+    font-size: 18px;
+  }
+  .home-light .dashboard-header {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .home-light .spectrum {
+    padding: 20px 16px;
+  }
+  .home-light .spectrum-bottom {
+    flex-wrap: wrap;
+  }
+  .home-light .tech-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .home-light .dashboard-summary {
+    gap: 12px;
+  }
+  .home-light .dashboard-summary strong {
+    font-size: 30px;
+  }
+  .home-light .chart-periods button {
+    padding: 8px;
+  }
+  .home-light .template-image-inspect > img {
+    min-height: 210px;
+  }
+}

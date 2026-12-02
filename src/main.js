@@ -230,7 +230,7 @@ $$("[data-contact]").forEach((button) =>
   }),
 );
 
-$$("dialog").forEach((dialog) => {
+$$("#contact-dialog, #information-dialog").forEach((dialog) => {
   dialog
     .querySelector(".dialog-close")
     .addEventListener("click", () => closeDialog(dialog));
