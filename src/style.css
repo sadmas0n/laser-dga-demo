@@ -2570,3 +2570,5 @@ dialog.is-closing::backdrop {
     transform: rotate(-4deg);
   }
 }
+@media(max-width:1023px){.desktop-nav{display:none}.menu-button{display:flex}.header-actions>.button{display:none}}
+.mayak-details-link{display:block;width:fit-content;margin:0 0 18px;font-size:13px;text-decoration:underline;text-underline-offset:5px}

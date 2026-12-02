@@ -1,6 +1,6 @@
 # Laser DGA — website concept
 
-A responsive English/Russian website concept based on [laser-dga.com](https://laser-dga.com/). Vanilla JavaScript and CSS, built with Vite. No runtime framework, backend, accounts, cookies or analytics.
+A responsive English/Russian website concept based on [laser-dga.com](https://laser-dga.com/). Built with Vite: a vanilla JavaScript/CSS home page plus React/TypeScript/Tailwind product and component-demo pages. No backend, accounts, cookies or analytics.
 
 ## Run locally
 
@@ -39,3 +39,10 @@ Relative asset URLs support GitHub Pages project paths. Only compiled website fi
 - The site includes `noindex, nofollow` because it is a demo.
 
 See [security audit](docs/SECURITY-AUDIT.md), [design decisions](docs/DESIGN.md), [motion and icons](docs/MOTION.md), and [asset credits](docs/ASSETS.md).
+
+## Product and component pages
+
+- `tcim-mayak.html`: full TCIM MAYAK product content in English/Russian, original illustrations and image enlargement.
+- `template-demo.html`: the supplied React template integrated as a reusable component.
+
+See [React setup](docs/REACT-SETUP.md) and [original content mapping](docs/MAYAK-CONTENT.md).

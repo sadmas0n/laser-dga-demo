@@ -4,7 +4,7 @@ Scope: the new static website, built files, client-side form, dependencies and d
 
 ## Results
 
-No unresolved high or critical findings were identified in the reviewed implementation. `npm audit` reported zero known vulnerabilities at the time of verification. No production JavaScript dependencies are shipped: only the compiled application code runs in visitors' browsers.
+No unresolved high or critical findings were identified in the reviewed implementation. `npm audit` reported zero known vulnerabilities at the time of verification. The dedicated TCIM MAYAK and template-demo pages include bundled React and class utilities; the existing home page remains vanilla JavaScript. These runtime packages are self-hosted, use no API keys and were included in the dependency audit.
 
 | Area | Verification and result |
 | --- | --- |
@@ -37,3 +37,7 @@ npm audit
 ```
 
 The browser suite includes responsive and accessibility checks as well as security behavior. Public hosting is verified separately in the deployment notes.
+
+## React and TCIM MAYAK update
+
+The added React pages retain the same strict CSP. The supplied template’s external image/font requests and inline style block were replaced with local assets and external CSS. Original MAYAK figures are self-hosted. TypeScript checking, direct page navigation, EN/RU content, mobile menus, image dialogs and automated accessibility checks are included in validation. No remote integrations, authentication or server data storage were added.

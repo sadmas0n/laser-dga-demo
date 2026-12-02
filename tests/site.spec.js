@@ -51,7 +51,7 @@ test("navigation, translation, charts and technical overview work", async ({
   await page.goto("./");
   await page.locator(".menu-button").click();
   await expect(page.locator("#mobile-nav")).toBeVisible();
-  await page.locator('#mobile-nav a[href="#mayak"]').click();
+  await page.locator('#mobile-nav a[href="#technology"]').click();
   await expect(page.locator("#mobile-nav")).toBeHidden();
   const initialPath = await page.locator("#chart-line").getAttribute("d");
   await page.locator('[data-gas="CO2"]').click();

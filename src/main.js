@@ -20,6 +20,7 @@ const russian = {
   navTech: "Технология",
   software: "ПО",
   navAbout: "О нас",
+  navContacts: "Контакты",
   contactButton: "Связаться",
   heroLabel: "Точность, которая защищает.",
   heroTitle: "Ясная картина.<br /><span>Надёжная сеть.</span>",
@@ -166,6 +167,12 @@ function closeMenu() {
 $("#language").addEventListener("click", () => {
   language = language === "en" ? "ru" : "en";
   document.documentElement.lang = language;
+  $$('a[href*="tcim-mayak.html"]').forEach((link) =>
+    link.setAttribute(
+      "href",
+      "./tcim-mayak.html" + (language === "ru" ? "?lang=ru" : ""),
+    ),
+  );
   const dictionary = language === "ru" ? russian : english;
   $$("[data-i18n]").forEach((element) =>
     renderTranslation(
@@ -244,7 +251,7 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("click", (event) => {
   if (!event.target.closest(".header")) closeMenu();
 });
-matchMedia("(min-width: 741px)").addEventListener("change", (event) => {
+matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
 
@@ -536,4 +543,6 @@ $("#privacy-button").addEventListener("click", () =>
   ),
 );
 
+if (new URLSearchParams(location.search).get("lang") === "ru")
+  $("#language").click();
 initializeMotion();
