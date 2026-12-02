@@ -29,7 +29,7 @@ function Figure({
 }) {
   return (
     <DataFigure
-      src={`./assets/pages/${name}.webp`}
+      src={name === "about-3" ? "./assets/redrawn/results-comparison.svg" : ["technology-1", "technology-3", "technology-4", "technology-5", "technology-6", "technology-7"].includes(name) ? `./assets/redrawn/${name}.svg` : `./assets/pages/${name}.webp`}
       caption={caption}
       className="information-figure"
       ru={ru}

@@ -2,7 +2,7 @@ import { createPortal } from "react-dom";
 import { DataFigure } from "@/components/ui/data-figure";
 const figure = (name: string, caption: string, animated = false) => (
   <DataFigure
-    src={`./assets/source/${name}-preview.webp`}
+    src={name.startsWith("specification-") ? `./assets/redrawn/${name}.svg` : `./assets/source/${name}-preview.webp`}
     caption={caption}
     motionSrc={animated ? `./assets/source/${name}-animated.webp` : undefined}
   />

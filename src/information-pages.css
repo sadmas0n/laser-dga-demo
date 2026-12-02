@@ -81,6 +81,9 @@
   object-fit: contain;
   filter: none;
 }
+.information-figure img[src$=".svg"] {
+  max-height: none;
+}
 .information-figure figcaption {
   margin-top: 12px;
   color: #646469;

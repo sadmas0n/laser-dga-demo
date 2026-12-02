@@ -8,25 +8,25 @@
   {
     "sourcePage": "home",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2026/04/Таблица-1.jpg",
-    "asset": "assets/source/specification-gases-preview.webp",
+    "asset": "assets/redrawn/specification-gases.svg",
     "localPage": "index"
   },
   {
     "sourcePage": "home",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2026/04/Таблица-2-1.jpg",
-    "asset": "assets/source/specification-performance-preview.webp",
+    "asset": "assets/redrawn/specification-performance.svg",
     "localPage": "index"
   },
   {
     "sourcePage": "home",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/tab4.png",
-    "asset": "assets/source/specification-general-preview.webp",
+    "asset": "assets/redrawn/specification-general.svg",
     "localPage": "index"
   },
   {
     "sourcePage": "home",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2026/04/Таблица-3.jpg",
-    "asset": "assets/source/specification-operation-preview.webp",
+    "asset": "assets/redrawn/specification-operation.svg",
     "localPage": "index"
   },
   {
@@ -93,7 +93,7 @@
   {
     "sourcePage": "technology",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/1.png",
-    "asset": "assets/pages/technology-1.webp",
+    "asset": "assets/redrawn/technology-1.svg",
     "localPage": "technology"
   },
   {
@@ -105,31 +105,31 @@
   {
     "sourcePage": "technology",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/3.png",
-    "asset": "assets/pages/technology-3.webp",
+    "asset": "assets/redrawn/technology-3.svg",
     "localPage": "technology"
   },
   {
     "sourcePage": "technology",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/4.png",
-    "asset": "assets/pages/technology-4.webp",
+    "asset": "assets/redrawn/technology-4.svg",
     "localPage": "technology"
   },
   {
     "sourcePage": "technology",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Рисунок5.png",
-    "asset": "assets/pages/technology-5.webp",
+    "asset": "assets/redrawn/technology-5.svg",
     "localPage": "technology"
   },
   {
     "sourcePage": "technology",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Рисунок6.png",
-    "asset": "assets/pages/technology-6.webp",
+    "asset": "assets/redrawn/technology-6.svg",
     "localPage": "technology"
   },
   {
     "sourcePage": "technology",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Рисунок7.png",
-    "asset": "assets/pages/technology-7.webp",
+    "asset": "assets/redrawn/technology-7.svg",
     "localPage": "technology"
   },
   {
@@ -159,7 +159,7 @@
   {
     "sourcePage": "about",
     "sourceURL": "https://laser-dga.com/wp-content/uploads/2024/11/111.png",
-    "asset": "assets/pages/about-3.webp",
+    "asset": "assets/redrawn/results-comparison.svg",
     "localPage": "about"
   },
   {
