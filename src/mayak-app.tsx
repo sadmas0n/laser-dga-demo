@@ -1,22 +1,20 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import FooterSection from "@/components/ui/footer";
 import Component from "@/components/ui/saa-s-template";
 import { mayakContent } from "./mayak-content";
 import { siteLinks } from "./site-navigation";
 import { DataFigure } from "@/components/ui/data-figure";
 import { RecommendationSummary } from "@/components/ui/measurement-summary";
-
 type Locale = "en" | "ru";
 function App() {
-  const [locale, setLocale] = React.useState<Locale>(
-    new URLSearchParams(location.search).get("lang") === "ru" ? "ru" : "en",
-  );
+  const locale: Locale = "en";
   const c = mayakContent[locale];
   React.useEffect(() => {
     document.documentElement.lang = locale;
     document.title = `TCIM MAYAK — Laser DGA`;
   }, [locale]);
-  const home = `./index.html${locale === "ru" ? "?lang=ru" : ""}`;
+  const home = `./index.html${""}`;
   const links = siteLinks(locale, "tcim-mayak");
   const figure = (
     name: string,
@@ -30,7 +28,7 @@ function App() {
       width={width}
       height={height}
       className="mayak-figure"
-      ru={locale === "ru"}
+      ru={false}
     />
   );
   const bulletList = (items: readonly string[]) => (
@@ -50,15 +48,13 @@ function App() {
   return (
     <>
       <a className="react-skip" href="#response">
-        {locale === "ru" ? "Перейти к содержимому" : "Skip to content"}
+        {"Skip to content"}
       </a>
       <main id="main">
         <Component
           config={{
             brand: true,
             locale,
-            onLocaleChange: () =>
-              setLocale((value) => (value === "en" ? "ru" : "en")),
             links,
             title: (
               <>
@@ -67,8 +63,14 @@ function App() {
             ),
             description: c.intro,
             announcement: c.label,
-            action: { label: c.action, href: "#response" },
-            secondaryAction: { label: c.talk, href: "#contact" },
+            action: {
+              label: c.action,
+              href: "#response",
+            },
+            secondaryAction: {
+              label: c.talk,
+              href: "#contact",
+            },
             image: "./assets/mayak/overview.webp",
             imageAlt: c.overviewCaption,
             imageCaption: c.overviewCaption,
@@ -142,7 +144,7 @@ function App() {
               {figure("diagnostics", c.diagnosticsCaption, 776, 372)}
               <p>{c.recommendationsText}</p>
               {figure("recommendations", c.recommendationsCaption, 706, 101)}
-              <RecommendationSummary ru={locale === "ru"} />
+              <RecommendationSummary ru={false} />
             </section>
             <section id="offline" className="mayak-section">
               <h2>{c.offline}</h2>
@@ -203,19 +205,7 @@ function App() {
           </div>
         </section>
       </main>
-      <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-8 text-sm text-neutral-600 lg:px-8">
-        <span>© 2026 Laser DGA. {c.concept}.</span>
-        <div className="flex flex-wrap gap-5">
-          <a href={home}>{c.back}</a>
-          <a
-            href="https://laser-dga.com/tcim-mayak/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {c.original}
-          </a>
-        </div>
-      </footer>
+      <FooterSection />
     </>
   );
 }

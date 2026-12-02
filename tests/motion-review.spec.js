@@ -20,11 +20,11 @@ test("all motion proposals can be replayed and reviewed on desktop and phone", a
     for (let i = 0; i < 12; i++) {
       const card = page.locator(".motion-review-card").nth(i);
       await card
-        .getByRole("button", { name: `Показать пример ${i + 1}`, exact: true })
+        .getByRole("button", { name: `Replay example ${i + 1}`, exact: true })
         .click();
-      await card.getByRole("button", { name: "Подходит", exact: true }).click();
+      await card.getByRole("button", { name: "Approved", exact: true }).click();
     }
-    await expect(page.getByText("Рассмотрено: 12 из 12")).toBeVisible();
+    await expect(page.getByText("Reviewed: 12 of 12")).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -35,7 +35,7 @@ test("all motion proposals can be replayed and reviewed on desktop and phone", a
       .analyze();
     expect(a.violations).toEqual([]);
     const download = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Скачать список решений" }).click();
+    await page.getByRole("button", { name: "Download decisions" }).click();
     expect((await download).suggestedFilename()).toBe(
       "laser-dga-motion-review.txt",
     );
@@ -66,19 +66,19 @@ test.describe("Motion proposals with normal motion", () => {
           ),
       )
       .toBe(true);
-    await page.getByLabel("Уменьшить движение").check();
+    await page.getByLabel("Reduce motion").check();
     await page.locator("#motion-01 .review-replay").click();
     const transform = await page
       .locator("#motion-01 .sample-hero h3")
       .evaluate((e) => getComputedStyle(e).transform);
     expect(["none", "matrix(1, 0, 0, 1, 0, 0)"]).toContain(transform);
-    await page.getByLabel("Скорость").selectOption("0.5");
+    await page.getByLabel("Playback speed").selectOption("0.5");
     await page.locator("#motion-08 .review-replay").click();
     await expect(
       page.locator("#motion-08 .sample-chart-label strong"),
     ).toContainText("24.7");
-    await page.getByLabel("Уменьшить движение").uncheck();
-    await page.getByLabel("Скорость").selectOption("1");
+    await page.getByLabel("Reduce motion").uncheck();
+    await page.getByLabel("Playback speed").selectOption("1");
     for (let i = 1; i <= 12; i++)
       await page
         .locator(`#motion-${String(i).padStart(2, "0")} .review-replay`)
@@ -90,7 +90,7 @@ test("data and photographs have their source colors and gas series have distinct
   page,
 }) => {
   await page.goto("./");
-  await page.locator("#language").waitFor();
+  await page.locator("[data-site-navigation]").waitFor();
   await expect(page.locator(".template-image-inspect img")).toHaveCSS(
     "filter",
     "none",

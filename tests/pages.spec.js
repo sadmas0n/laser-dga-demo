@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 import { waitForMotion } from "./motion-helpers";
 
-test("each menu destination is a standalone page and keeps the selected language", async ({
+test("each menu destination is a standalone page and uses English", async ({
   page,
 }) => {
   for (const width of [1440, 390]) {
@@ -26,11 +26,11 @@ test("each menu destination is a standalone page and keeps the selected language
       await expect(page.locator(".information-content img")).toHaveCount(count);
       await page.reload();
       await expect(page.locator("h1")).toHaveText(title);
-      await page.getByRole("button", { name: "EN: Switch to Russian" }).click();
-      await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+      await expect(page.locator("#language")).toHaveCount(0);
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
       await expect(
         page.locator('[data-testid="template-desktop-nav"] a').first(),
-      ).toHaveAttribute("href", "./index.html?lang=ru#product");
+      ).toHaveAttribute("href", "./index.html#product");
     }
   }
 });
@@ -95,16 +95,16 @@ test("contact form previews hostile input as text and offers a fixed email recip
   await page
     .locator("#contact-message")
     .fill("<img src=x onerror=alert(1)>\n&bcc=wrong@example.com");
-  await page.getByRole("button", { name: "Подготовить сообщение" }).click();
+  await page.getByRole("button", { name: "Prepare message" }).click();
   await expect(page.locator(".contact-draft pre")).toContainText("<img");
   await expect(page.locator(".contact-draft img")).toHaveCount(0);
   const href = await page.locator(".contact-draft a").getAttribute("href");
   expect(href).toMatch(/^mailto:market@laser-dga.com\?subject=/);
   expect(href).not.toContain("&bcc=");
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Скачать текст письма" }).click();
+  await page.getByRole("button", { name: "Download message text" }).click();
   expect((await download).suggestedFilename()).toBe("laser-dga-enquiry.txt");
-  await page.getByRole("button", { name: "Очистить", exact: true }).click();
+  await page.getByRole("button", { name: "Clear", exact: true }).click();
   await expect(page.locator(".contact-draft")).toHaveCount(0);
   await expect(page.locator("#contact-message")).toHaveValue("");
 });
@@ -119,10 +119,10 @@ test("the actual home hero uses the React template and a white background", asyn
     await expect(page.locator("#home-hero .template-hero > a")).toHaveText(
       "Explore Laser DGA",
     );
-    await page.locator("#language").click();
-    await expect(page.locator("#home-hero h1")).toContainText("Надёжная сеть.");
+    await expect(page.locator("#language")).toHaveCount(0);
+    await expect(page.locator("#home-hero h1")).toContainText("A stronger grid.");
     const backgrounds = await page
-      .locator(".template-hero,.technology-section,.contact-section")
+      .locator(".template-hero,.contact-section")
       .evaluateAll((els) =>
         els.map((e) => getComputedStyle(e).backgroundColor),
       );

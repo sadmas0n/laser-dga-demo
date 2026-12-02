@@ -37,36 +37,28 @@ test("TCIM MAYAK is a real page in the original navigation order", async ({
   await expect(page.locator("h1")).toHaveText("TCIM MAYAK");
 });
 
-test("TCIM MAYAK supports Russian, mobile navigation and original image enlargement", async ({
+test("TCIM MAYAK redirects legacy language URLs, supports mobile navigation and inline images", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("tcim-mayak.html?lang=ru");
-  await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#offline h2")).toHaveText(
-    "Важность офлайн-данных",
+    "Importance of offline data",
   );
-  await page.getByRole("button", { name: "Открыть меню", exact: true }).click();
+  await page.getByRole("button", { name: "Open menu", exact: true }).click();
   await expect(page.locator("#template-mobile-menu")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#template-mobile-menu")).toHaveCount(0);
-  await page.locator(".mayak-figure button").first().click();
-  await expect(page.locator("dialog")).toBeVisible();
-  await expect(page.locator("dialog img")).toHaveAttribute(
-    "src",
-    "./assets/mayak/diagnostics.webp",
-  );
-  await page.keyboard.press("Escape");
-  await expect(page.locator("dialog")).toBeHidden();
-  await page
-    .getByRole("button", { name: "RU: переключить на английский" })
-    .click();
+  await page.locator(".mayak-figure img").first().click();
+  await expect(page.locator(".data-viewer")).toHaveCount(0);
+  await expect(page.locator("#language")).toHaveCount(0);
   await expect(page.locator("#offline h2")).toHaveText(
     "Importance of offline data",
   );
 });
 
-test("React pages fit mobile, tablet and desktop in both languages", async ({
+test("React pages fit mobile, tablet and desktop with legacy URLs", async ({
   page,
 }) => {
   const errors = [];

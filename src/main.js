@@ -7,214 +7,25 @@ import {
   transitionChart,
   timing,
 } from "./motion.js";
-
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-
-const english = Object.fromEntries(
-  $$("[data-i18n]").map((element) => [element.dataset.i18n, element.innerHTML]),
-);
-const russian = {
-  skip: "Перейти к содержимому",
-  navProduct: "Решение",
-  navTech: "Технология",
-  software: "ПО",
-  navAbout: "О нас",
-  navContacts: "Контакты",
-  contactButton: "Связаться",
-  heroLabel: "Точность, которая защищает.",
-  heroTitle: "Ясная картина.<br /><span>Надёжная сеть.</span>",
-  heroDescription:
-    "Лазерный анализ газов. Интеллектуальная диагностика.<br />Знайте состояние трансформатора. Предупреждайте отказы.",
-  explore: "Открыть Laser DGA",
-  howWorks: "Как это работает ",
-  heroNote: "Экспертиза в лазерах. Решения для энергетики.",
-  visualLabel: "Интеллект в основе вашей энергосистемы",
-  visualCaption: "От невидимых газов.<br />К понятным решениям.",
-  signalTitle: "Каждый сигнал важен.",
-  signalText: "Непрерывный анализ растворённых газов",
-  metric1: "Диагностические газы и влага",
-  metric2: "Газов-носителей и расходников",
-  metric3Value: "До 3",
-  metric3: "Трансформаторов на один анализатор",
-  metric4: "Контроль состояния оборудования",
-  productLabel: "Комплексное решение Laser DGA",
-  productTitle: "Малые сигналы.<br />Большая защита.",
-  productIntro:
-    "Анализ растворённых газов помогает понять состояние трансформатора. От точного измерения — к обоснованным решениям в единой системе.",
-  stageLabel: "Онлайн-газоанализатор",
-  deviceAnnotation: "Точность в каждой детали.",
-  productSubtitle: "Уверенность начинается<br />с точных измерений.",
-  productDescription:
-    "Вакуумная экстракция газов и диодно-лазерная абсорбционная спектроскопия (TDLAS). Селективные измерения с самокалибровкой, без влияния летучих органических соединений.",
-  feature1Title: "Точность без помех",
-  feature1Text: "Селективное измерение отдельных газов даже в присутствии ЛОС.",
-  feature2Title: "Меньше обслуживания. Больше уверенности.",
-  feature2Text:
-    "Без газа-носителя и калибровочного газа. Встроенный опорный канал.",
-  feature3Title: "Для вашей инфраструктуры",
-  feature3Text:
-    "Экстракция не зависит от типа масла. До трёх трансформаторов на один прибор.",
-  specs: "Технический обзор",
-  gasLabel: "Полная картина — молекула за молекулой",
-  techLabel: "Наука, стоящая за сигналом",
-  techTitle: "Лазерная точность.<br />По своей природе.",
-  techIntro:
-    "У каждой молекулы есть уникальный спектральный «отпечаток». Лазерная технология считывает его — обеспечивая селективность диагностики трансформаторов.",
-  spectrumTitle: "Молекулярный спектр поглощения",
-  spectrumAbsorption: "Интенсивность поглощения",
-  spectrumWave: "Длина волны",
-  illustration: "Иллюстрация технологии — не данные измерений",
-  tech1: "Извлечь",
-  tech1Text:
-    "Вакуумная экстракция отделяет растворённые газы от трансформаторного масла независимо от его типа.",
-  tech2: "Определить",
-  tech2Text:
-    "Узкополосный лазер распознаёт целевые газы по их уникальным линиям поглощения.",
-  tech3: "Понять",
-  tech3Text:
-    "MAYAK превращает тренды измерений в диагностические выводы и рекомендации по обслуживанию.",
-  techFootnote: "Космическая экспертиза. Земные задачи энергетики.",
-  techFootnote2: "От спектроскопии — к защите оборудования.",
-  mayakLabel: "MAYAK: интеллектуальная диагностика",
-  mayakTitle: "От данных.<br />К следующему шагу.",
-  mayakDescription:
-    "Смотрите глубже отдельных измерений. MAYAK объединяет мониторинг, прогнозные модели и рекомендации по обслуживанию в одном интерфейсе.",
-  mayak1: "Раннее выявление развивающихся дефектов",
-  mayak2: "Объединение онлайн- и офлайн-диагностики",
-  mayak3: "Обоснованные решения об обслуживании",
-  mayakAction: "Обсудить вашу задачу",
-  demo: "Интерактивное демо",
-  assetOverview: "Состояние оборудования",
-  transformer: "Силовой трансформатор Т-01",
-  normal: "Норма",
-  gasTrend: "Динамика растворённых газов",
-  diagnostic: "Диагностика",
-  noFault: "В этом примере дефекты не выявлены",
-  demoDisclaimer: "Иллюстративные данные. Демо не подключено к трансформатору.",
-  aboutCaption: "Laser DGA на объекте",
-  aboutLabel: "Инженерия с ясной целью",
-  aboutTitle: "Глубокая экспертиза.<br />Практическая задача.",
-  aboutText:
-    "Мы объединяем опыт в оптике, электронике и прикладной лазерной спектроскопии, чтобы защищать инфраструктуру, от которой зависит повседневная жизнь.",
-  aboutText2:
-    "Разработка Laser DGA началась в 2020 году. Опыт участников команды включает мониторинг парниковых газов, квантовую связь и TDLAS для европейской миссии ExoMars.",
-  location: "Хельсинки, Финляндия.<br />Для мировой энергетики.",
-  contactLabel: "Надёжная энергосистема начинается с диалога",
-  contactTitle: "Узнайте, что говорят<br />ваши данные.",
-  contactAction: "Обсудить проект",
-  footerTagline: "Понятные данные. Уверенные решения.",
-  backTop: "Наверх",
-  demoFooter: "Демонстрационная концепция.",
-  privacy: "Конфиденциальность",
-  original: "Оригинальный сайт",
-  formLabel: "Начнём с вашей задачи",
-  formTitle: "Расскажите о вашем проекте.",
-  formIntro:
-    "Подготовьте обращение и отправьте его из почтового приложения. Демо не отправляет и не хранит данные.",
-  name: "Ваше имя",
-  email: "Рабочая почта",
-  company: "Компания",
-  interest: "Меня интересует",
-  message: "Несколько слов о проекте",
-  prepare: "Подготовить обращение",
-  successTitle: "Обращение подготовлено.",
-  successText:
-    "Письмо пока не отправлено. Откройте почтовое приложение, проверьте текст и отправьте его на market@laser-dga.com.",
-  openEmail: "Открыть почту",
-  downloadEnquiry: "Скачать обращение в текстовом файле",
-};
-let language = "en";
+const language = "en";
 let enquiry = "";
 const contactDialog = $("#contact-dialog");
 const informationDialog = $("#information-dialog");
-
-// Translations are fixed application-owned strings. Only these supported tags
-// are converted to elements; no HTML parser or dynamic HTML sink is used.
-function renderTranslation(element, text) {
-  text = text.replaceAll("&amp;", "&").replaceAll("&nbsp;", " ");
-  const fragment = document.createDocumentFragment();
-  const pieces = text.split(/(<br\s*\/?>|<span[^>]*>.*?<\/span>)/g);
-  for (const piece of pieces) {
-    if (/^<br/.test(piece)) fragment.append(document.createElement("br"));
-    else if (piece.startsWith("<span")) {
-      const span = document.createElement("span");
-      if (piece.includes('class="play-icon"')) span.className = "play-icon";
-      if (piece.includes('aria-hidden="true"'))
-        span.setAttribute("aria-hidden", "true");
-      span.textContent = piece.replace(/<[^>]*>/g, "");
-      fragment.append(span);
-    } else fragment.append(document.createTextNode(piece));
-  }
-  element.replaceChildren(fragment);
-}
-
 function closeMenu() {
   window.dispatchEvent(new Event("site-menu-close"));
 }
-
-window.addEventListener("site-locale-request", () => {
-  language = language === "en" ? "ru" : "en";
-  document.documentElement.lang = language;
-  window.dispatchEvent(new Event("site-locale"));
-  $$('a[href$=".html"],a[href*=".html?lang="]').forEach((link) => {
-    const url = new URL(link.href);
-    if (url.origin !== location.origin) return;
-    if (language === "ru") url.searchParams.set("lang", "ru");
-    else url.searchParams.delete("lang");
-    link.href = url.href;
-  });
-  const dictionary = language === "ru" ? russian : english;
-  $$("[data-i18n]").forEach((element) =>
-    renderTranslation(
-      element,
-      dictionary[element.dataset.i18n] ?? english[element.dataset.i18n],
-    ),
-  );
-  document.title =
-    language === "ru"
-      ? "Laser DGA — Ясная картина. Надёжная сеть."
-      : "Laser DGA — Clarity for a stronger grid";
-  $$(".dialog-close").forEach((button) =>
-    button.setAttribute(
-      "aria-label",
-      language === "ru" ? "Закрыть окно" : "Close dialog",
-    ),
-  );
-  const options =
-    language === "ru"
-      ? [
-          "Газоанализатор Laser DGA",
-          "Программное обеспечение MAYAK",
-          "Комплексный мониторинг",
-          "Общий вопрос",
-        ]
-      : [
-          "Laser DGA analyzer",
-          "MAYAK software",
-          "Integrated monitoring solution",
-          "General enquiry",
-        ];
-  $$('select[name="interest"] option').forEach((option, index) => {
-    option.value = [
-      "Laser DGA analyzer",
-      "MAYAK software",
-      "Integrated monitoring solution",
-      "General enquiry",
-    ][index];
-    option.textContent = options[index];
-  });
-  closeMenu();
-});
-
 function openDialog(dialog) {
   dialog.classList.remove("is-closing");
   dialog.getAnimations().forEach((animation) => animation.cancel());
   dialog.showModal();
-  enter(dialog, { distance: 14, scale: 0.985 });
+  enter(dialog, {
+    distance: 14,
+    scale: 0.985,
+  });
   document.body.classList.add("modal-open");
 }
-
 $$("[data-contact]").forEach((button) =>
   button.addEventListener("click", () => {
     closeMenu();
@@ -229,7 +40,6 @@ $$("[data-contact]").forEach((button) =>
     openDialog(contactDialog);
   }),
 );
-
 $$("#contact-dialog, #information-dialog").forEach((dialog) => {
   dialog
     .querySelector(".dialog-close")
@@ -276,7 +86,6 @@ $$("#contact-dialog, #information-dialog").forEach((dialog) => {
     }
   });
 });
-
 $("#contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -284,11 +93,7 @@ $("#contact-form").addEventListener("submit", (event) => {
     field.value = field.value.trim();
     field.setCustomValidity("");
     if (field.required && !field.value)
-      field.setCustomValidity(
-        language === "ru"
-          ? "Заполните это поле."
-          : "Please fill out this field.",
-      );
+      field.setCustomValidity("Please fill out this field.");
     if (field.name !== "message")
       field.value = field.value.replace(/[\r\n\u0000-\u001f\u007f]/g, "");
   }
@@ -316,7 +121,9 @@ contactDialog.addEventListener("close", () =>
 $("#download-enquiry").addEventListener("click", () => {
   if (!enquiry) return;
   const url = URL.createObjectURL(
-    new Blob([enquiry], { type: "text/plain;charset=utf-8" }),
+    new Blob([enquiry], {
+      type: "text/plain;charset=utf-8",
+    }),
   );
   const link = document.createElement("a");
   link.href = url;
@@ -324,7 +131,6 @@ $("#download-enquiry").addEventListener("click", () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-
 $$(".tech-step").forEach((button) =>
   button.addEventListener("click", () => {
     $$(".tech-step").forEach((step) => {
@@ -335,7 +141,6 @@ $$(".tech-step").forEach((button) =>
     });
   }),
 );
-
 const gasValues = {
   CH4: 12.4,
   C2H2: 0.3,
@@ -378,7 +183,7 @@ function updateChart() {
   transitionChart($("#chart-line"), $("#chart-area"), points);
   $("#gas-chart").setAttribute(
     "aria-label",
-    `${language === "ru" ? "Демонстрационный тренд" : "Illustrative trend"} ${gas}, ${period === "24" ? "24 hours" : period + " days"}, ${value.toFixed(1)} ppm`,
+    `${"Illustrative trend"} ${gas}, ${period === "24" ? "24 hours" : period + " days"}, ${value.toFixed(1)} ppm`,
   );
   const labels =
     period === "24"
@@ -387,10 +192,7 @@ function updateChart() {
         ? ["Day 1", "Day 4", "Day 7"]
         : ["Day 1", "Day 15", "Day 30"];
   ["#axis-start", "#axis-mid", "#axis-end"].forEach((id, index) => {
-    $(id).textContent = labels[index].replace(
-      "Day",
-      language === "ru" ? "День" : "Day",
-    );
+    $(id).textContent = labels[index].replace("Day", "Day");
   });
 }
 $$("[data-gas]").forEach((button) =>
@@ -413,9 +215,7 @@ $$("[data-period]").forEach((button) =>
     updateChart();
   }),
 );
-window.addEventListener("site-locale-request", updateChart);
 updateChart();
-
 function information(title, paragraphs, rows = []) {
   $("#information-title").textContent = title;
   const content = $("#information-content");
@@ -443,58 +243,31 @@ function information(title, paragraphs, rows = []) {
   openDialog(informationDialog);
 }
 $("#specs-button").addEventListener("click", () => {
-  const ru = language === "ru";
+  const ru = false;
   information(
-    ru ? "Технический обзор Laser DGA" : "Laser DGA technical overview",
+    "Laser DGA technical overview",
     [
-      ru
-        ? "Сводка по материалам laser-dga.com. Комплектацию, диапазоны и пределы обнаружения необходимо уточнить у производителя."
-        : "Overview based on laser-dga.com. Confirm configurations, measurement ranges and detection limits with the manufacturer.",
+      "Overview based on laser-dga.com. Confirm configurations, measurement ranges and detection limits with the manufacturer.",
     ],
     [
-      [ru ? "Газы" : "Target gases", "CO, CO₂, CH₄, C₂H₂, C₂H₄, C₂H₆"],
-      [ru ? "Влага" : "Moisture", "H₂O"],
-      [ru ? "Измерение" : "Measurement", "TDLAS"],
-      [
-        ru ? "Экстракция" : "Extraction",
-        ru
-          ? "Вакуумная, не зависит от типа масла"
-          : "Vacuum extraction, independent of oil type",
-      ],
-      [
-        ru ? "Калибровка" : "Calibration",
-        ru ? "Встроенный опорный канал" : "Built-in reference channel",
-      ],
-      [
-        ru ? "Расходные газы" : "Consumable gases",
-        ru ? "Не требуются" : "No carrier or calibration gas required",
-      ],
-      [
-        ru ? "Подключение" : "Transformer coverage",
-        ru
-          ? "До трёх трансформаторов на анализатор"
-          : "Up to three transformers per analyzer",
-      ],
-      [ru ? "Диагностика" : "Diagnostics", "TCIM MAYAK"],
+      ["Target gases", "CO, CO₂, CH₄, C₂H₂, C₂H₄, C₂H₆"],
+      ["Moisture", "H₂O"],
+      ["Measurement", "TDLAS"],
+      ["Extraction", "Vacuum extraction, independent of oil type"],
+      ["Calibration", "Built-in reference channel"],
+      ["Consumable gases", "No carrier or calibration gas required"],
+      ["Transformer coverage", "Up to three transformers per analyzer"],
+      ["Diagnostics", "TCIM MAYAK"],
     ],
   );
 });
-$("#privacy-button").addEventListener("click", () =>
-  information(
-    language === "ru" ? "Конфиденциальность демоверсии" : "Demo privacy",
-    language === "ru"
-      ? [
-          "Сайт не использует аналитику, рекламные трекеры, cookies или локальное хранилище. Изображения и шрифты загружаются с этого же сайта.",
-          "Поля формы обрабатываются только в памяти браузера и очищаются при закрытии окна. Кнопка «Открыть почту» передаёт подготовленный текст вашему почтовому приложению. Письмо отправляете вы самостоятельно. Если приложение не открылось, скачайте текст и напишите на market@laser-dga.com.",
-          "При размещении на GitHub Pages хостинг может сохранять технические журналы, в том числе IP-адрес. Обработка этих данных регулируется политикой GitHub. Это описание поведения демоверсии, а не утверждённая политика компании.",
-        ]
-      : [
-          "This demo uses no analytics, advertising trackers, cookies or local storage. Images and fonts are served from the same origin.",
-          "Form fields are processed in browser memory only and cleared when the dialog closes. “Open email app” passes the prepared text to your email application. You review and send the email yourself. If no email app opens, download the text and email market@laser-dga.com.",
-          "When hosted on GitHub Pages, the hosting provider may retain technical logs, including IP addresses, under GitHub’s privacy policy. This describes the demo’s behavior and is not an approved company privacy policy.",
-        ],
-  ),
-);
-
-if (new URLSearchParams(location.search).get("lang") === "ru")
-  window.dispatchEvent(new Event("site-locale-request"));
+const showPrivacy = () =>
+  information("Demo privacy", [
+    "This demo uses no analytics, advertising trackers, cookies or local storage. Images and fonts are served from the same origin.",
+    "Form fields are processed in browser memory only and cleared when the dialog closes. “Open email app” passes the prepared text to your email application. You review and send the email yourself. If no email app opens, download the text and email market@laser-dga.com.",
+    "When hosted on GitHub Pages, the hosting provider may retain technical logs, including IP addresses, under GitHub’s privacy policy. This describes the demo’s behavior and is not an approved company privacy policy.",
+  ]);
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#privacy") showPrivacy();
+});
+if (location.hash === "#privacy") showPrivacy();

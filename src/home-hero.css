@@ -272,3 +272,37 @@
     padding-top: 120px;
   }
 }
+
+/* Black spectroscopy section requested for the home page. */
+.home-light .technology-section {
+  background: #000;
+  color: #fff;
+  --dark: #000;
+  --white: #fff;
+  --dark-line: #343438;
+  --signal: #ff6268;
+}
+.home-light .technology-section p,
+.home-light .technology-section .tech-footer,
+.home-light .technology-section .spectrum-top,
+.home-light .technology-section .spectrum-bottom,
+.home-light .technology-section .illustration-note,
+.home-light .technology-section .tech-step > span:first-child {
+  color: #c7c7cc;
+}
+.home-light .technology-section .section-label,
+.home-light .technology-section .tech-step[aria-expanded="true"] h3 {
+  color: #ff6268;
+}
+.home-light .technology-section .tech-step h3 {
+  color: #fff;
+}
+.home-light .technology-section .tech-step,
+.home-light .technology-section .tech-steps {
+  border-color: #343438;
+}
+.home-light .technology-section .spectrum {
+  background: #141416;
+  color: #fff;
+  border-color: #343438;
+}

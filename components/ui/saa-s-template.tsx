@@ -1,12 +1,17 @@
 "use client";
+
 import React from "react";
-import { motion, useAnimate, useReducedMotion } from "motion/react";
+import { enforceEnglish } from "@/src/english-only";
+import {
+  AnimatePresence,
+  motion,
+  useAnimate,
+  useReducedMotion,
+} from "motion/react";
 import { motionTokens as motionSettings } from "@/lib/motion-tokens";
 import { installApprovedMotion } from "@/src/approved-motion.js";
 import { cn } from "@/lib/utils";
 import { siteLinks, pageHref } from "@/src/site-navigation";
-import "@/src/data-viewer.js";
-
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "default" | "secondary" | "ghost" | "gradient" | "brand";
   size?: "default" | "sm" | "lg";
@@ -52,7 +57,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   },
 );
 Button.displayName = "Button";
-
 const MenuIcon = ({ close }: { close: boolean }) => (
   <svg
     width="24"
@@ -71,15 +75,27 @@ const MenuIcon = ({ close }: { close: boolean }) => (
     )}
   </svg>
 );
-
 export interface TemplateConfig {
   title?: React.ReactNode;
   description?: React.ReactNode;
   announcement?: string;
-  announcementLink?: { label: string; href: string };
-  action?: { label: string; href: string };
-  secondaryAction?: { label: string; href: string };
-  links?: { label: string; href: string; active?: boolean }[];
+  announcementLink?: {
+    label: string;
+    href: string;
+  };
+  action?: {
+    label: string;
+    href: string;
+  };
+  secondaryAction?: {
+    label: string;
+    href: string;
+  };
+  links?: {
+    label: string;
+    href: string;
+    active?: boolean;
+  }[];
   image?: string;
   imageAlt?: string;
   glow?: boolean;
@@ -89,7 +105,6 @@ export interface TemplateConfig {
   imageCaption?: string;
   beforeImage?: React.ReactNode;
 }
-
 const defaults = {
   title: (
     <>
@@ -106,22 +121,38 @@ const defaults = {
     </>
   ),
   announcement: "New version of template is out!",
-  announcementLink: { label: "Read more", href: "#documentation" },
-  action: { label: "Get started", href: "#getting-started" },
+  announcementLink: {
+    label: "Read more",
+    href: "#documentation",
+  },
+  action: {
+    label: "Get started",
+    href: "#getting-started",
+  },
   links: [
-    { label: "Getting started", href: "#getting-started" },
-    { label: "Components", href: "#components" },
-    { label: "Documentation", href: "#documentation" },
+    {
+      label: "Getting started",
+      href: "#getting-started",
+    },
+    {
+      label: "Components",
+      href: "#components",
+    },
+    {
+      label: "Documentation",
+      href: "#documentation",
+    },
   ],
   image: "./assets/template/dashboard.webp",
   imageAlt: "Dashboard preview showing analytics and metrics interface",
 };
-
 export const Navigation = React.memo(
   ({ config }: { config: TemplateConfig }) => {
     const [open, setOpen] = React.useState(false);
+    const reduceMenu = useReducedMotion();
     const toggle = React.useRef<HTMLButtonElement>(null);
-    const ru = config.locale === "ru";
+    const ru = false;
+    React.useEffect(enforceEnglish, []);
     React.useEffect(() => installApprovedMotion(), []);
     React.useEffect(() => {
       const close = (event: KeyboardEvent) => {
@@ -148,8 +179,25 @@ export const Navigation = React.memo(
       config.links ?? siteLinks(config.locale ?? "en");
     const items = (mobile = false) =>
       links.map((link) => (
-        <a
+        <motion.a
           key={link.label}
+          variants={
+            mobile
+              ? {
+                  closed: {
+                    opacity: 0,
+                    y: reduceMenu ? 0 : -motionSettings.distance.sm,
+                  },
+                  open: { opacity: 1, y: 0 },
+                }
+              : undefined
+          }
+          transition={{
+            duration: reduceMenu
+              ? motionSettings.duration.fallback
+              : motionSettings.duration.normal,
+            ease: motionSettings.easing.smooth,
+          }}
           href={link.href}
           aria-current={link.active ? "page" : undefined}
           onClick={() => setOpen(false)}
@@ -166,15 +214,19 @@ export const Navigation = React.memo(
             <motion.span
               className="nav-active-line"
               aria-hidden="true"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: link.active ? 1 : 0 }}
+              initial={{
+                scaleX: 0,
+              }}
+              animate={{
+                scaleX: link.active ? 1 : 0,
+              }}
               transition={{
                 duration: motionSettings.duration.fast,
                 ease: motionSettings.easing.smooth,
               }}
             />
           )}
-        </a>
+        </motion.a>
       ));
     return (
       <header
@@ -183,7 +235,7 @@ export const Navigation = React.memo(
       >
         <nav
           className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-5 px-5 lg:px-8"
-          aria-label={ru ? "Главное меню" : "Main navigation"}
+          aria-label={"Main navigation"}
         >
           <a
             href={pageHref("index", config.locale ?? "en")}
@@ -208,38 +260,18 @@ export const Navigation = React.memo(
             {items()}
           </div>
           <div className="flex items-center gap-3">
-            {config.onLocaleChange && (
-              <button
-                id="language"
-                className="min-h-11 min-w-11 text-sm text-neutral-200"
-                onClick={config.onLocaleChange}
-                aria-label={
-                  ru ? "RU: переключить на английский" : "EN: Switch to Russian"
-                }
-              >
-                {ru ? "RU" : "EN"}
-              </button>
-            )}
             <a
               href={pageHref("contacts", config.locale ?? "en")}
               className="hidden min-h-11 items-center rounded-md bg-white px-5 text-sm font-medium text-black hover:bg-neutral-200 lg:inline-flex"
             >
-              {ru ? "Связаться с командой" : "Contact the team"}
+              {"Contact the team"}
             </a>
             <button
               ref={toggle}
               type="button"
               className="menu-button grid h-11 w-11 place-items-center text-white lg:hidden"
               onClick={() => setOpen((value) => !value)}
-              aria-label={
-                ru
-                  ? open
-                    ? "Закрыть меню"
-                    : "Открыть меню"
-                  : open
-                    ? "Close menu"
-                    : "Open menu"
-              }
+              aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="template-mobile-menu"
             >
@@ -247,29 +279,53 @@ export const Navigation = React.memo(
             </button>
           </div>
         </nav>
-        {open && (
-          <div
-            id="template-mobile-menu"
-            className="template-menu border-t border-neutral-800 bg-black px-5 pb-5 lg:hidden"
-          >
-            <div className="mx-auto flex max-w-7xl flex-col">
-              {items(true)}
-              <a
-                className="mt-3 rounded bg-[#c51b25] px-5 py-3 text-center text-sm text-white"
-                href={pageHref("contacts", config.locale ?? "en")}
-                onClick={() => setOpen(false)}
-              >
-                {ru ? "Связаться с командой" : "Contact the team"}
-              </a>
-            </div>
-          </div>
-        )}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              key="mobile-menu"
+              id="template-mobile-menu"
+              initial="closed"
+              animate="open"
+              exit="closed"
+              variants={{
+                closed: {
+                  opacity: 0,
+                  y: reduceMenu ? 0 : -motionSettings.distance.sm,
+                },
+                open: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    staggerChildren: reduceMenu ? 0 : motionSettings.stagger,
+                  },
+                },
+              }}
+              transition={{
+                duration: reduceMenu
+                  ? motionSettings.duration.fallback
+                  : motionSettings.duration.normal,
+                ease: motionSettings.easing.smooth,
+              }}
+              className="template-menu border-t border-neutral-800 bg-black px-5 pb-5 lg:hidden"
+            >
+              <div className="mx-auto flex max-w-7xl flex-col">
+                {items(true)}
+                <a
+                  className="mt-3 rounded bg-[#c51b25] px-5 py-3 text-center text-sm text-white"
+                  href={pageHref("contacts", config.locale ?? "en")}
+                  onClick={() => setOpen(false)}
+                >
+                  {"Contact the team"}
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     );
   },
 );
 Navigation.displayName = "Navigation";
-
 export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
   const [scope, animate] = useAnimate();
   const reduce = useReducedMotion();
@@ -281,12 +337,21 @@ export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
     const controls = animate([
       [
         "h1",
-        { opacity: [0, 1], y: [distance, 0] },
-        { duration, ease: motionSettings.easing.smooth },
+        {
+          opacity: [0, 1],
+          y: [distance, 0],
+        },
+        {
+          duration,
+          ease: motionSettings.easing.smooth,
+        },
       ],
       [
         ".hero-motion-description",
-        { opacity: [0, 1], y: [distance, 0] },
+        {
+          opacity: [0, 1],
+          y: [distance, 0],
+        },
         {
           duration,
           ease: motionSettings.easing.smooth,
@@ -355,17 +420,7 @@ export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
             aria-hidden="true"
           />
         )}
-        <button
-          type="button"
-          className="template-image-inspect"
-          data-figure-src={
-            config.image?.includes("/mayak/")
-              ? "./assets/data-originals/overview.webp"
-              : (config.image ?? defaults.image)
-          }
-          data-figure-caption={config.imageAlt ?? defaults.imageAlt}
-          aria-label={`${config.locale === "ru" ? "Увеличить изображение" : "Enlarge image"}: ${config.imageAlt ?? defaults.imageAlt}`}
-        >
+        <div className="template-image-inspect">
           <img
             src={config.image ?? defaults.image}
             alt={config.imageAlt ?? defaults.imageAlt}
@@ -374,7 +429,7 @@ export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
             className="relative z-10 h-auto w-full rounded-lg border border-neutral-700 bg-white object-contain shadow-2xl"
             fetchPriority="high"
           />
-        </button>
+        </div>
         {config.imageCaption && (
           <figcaption className="relative z-10 pt-4 text-center text-sm text-neutral-400">
             {config.imageCaption}

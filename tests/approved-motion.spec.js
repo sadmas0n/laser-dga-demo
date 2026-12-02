@@ -11,7 +11,7 @@ test("approved motion works in the real site and a rapid chart change settles co
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("./");
-  await page.locator("#language").waitFor();
+  await page.locator("[data-site-navigation]").waitFor();
   await expect(page.locator(".template-hero h1")).toHaveCSS(
     "animation-name",
     "none",
@@ -27,8 +27,8 @@ test("approved motion works in the real site and a rapid chart change settles co
   ).toBe(false);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".motion-pending")).toHaveCount(0);
-  await page.getByRole("button", { name: "EN: Switch to Russian" }).click();
-  await expect(page.locator("h1")).toContainText("Надёжная сеть");
+  await expect(page.locator("#language")).toHaveCount(0);
+  await expect(page.locator("h1")).toContainText("A stronger grid");
   await waitForMotion(page);
   expect(errors).toEqual([]);
 });
@@ -39,7 +39,7 @@ test("prepared contact drafts receive approved feedback and remain actual drafts
   await page.locator("#contact-name").fill("Test");
   await page.locator("#contact-email").fill("test@example.com");
   await page.locator("#contact-message").fill("Monitoring enquiry");
-  await page.getByRole("button", { name: "Подготовить сообщение" }).click();
+  await page.getByRole("button", { name: "Prepare message" }).click();
   await expect
     .poll(() =>
       page

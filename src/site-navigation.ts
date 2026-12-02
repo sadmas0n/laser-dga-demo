@@ -1,6 +1,5 @@
 export type Locale = "en" | "ru";
-export const pageHref = (page: string, locale: Locale) =>
-  `./${page}.html${locale === "ru" ? "?lang=ru" : ""}`;
+export const pageHref = (page: string, locale: Locale) => `./${page}.html`;
 export function siteLinks(locale: Locale, active = "") {
   return [
     {
@@ -9,17 +8,17 @@ export function siteLinks(locale: Locale, active = "") {
       active: active === "index",
     },
     {
-      label: locale === "ru" ? "Технология" : "Technology",
+      label: "Technology",
       href: pageHref("technology", locale),
       active: active === "technology",
     },
     {
-      label: locale === "ru" ? "О нас" : "About us",
+      label: "About us",
       href: pageHref("about", locale),
       active: active === "about",
     },
     {
-      label: locale === "ru" ? "Контакты" : "Contacts",
+      label: "Contacts",
       href: pageHref("contacts", locale),
       active: active === "contacts",
     },

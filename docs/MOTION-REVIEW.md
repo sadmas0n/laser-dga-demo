@@ -1,3 +1,11 @@
+## Final image presentation
+
+At the user’s request, all photographs, charts and animations are displayed inline at responsive sizes. There is no detail viewer, zoom, image link or inspection button, including the hero and motion gallery. Original animations play inline when reduced motion is off and use still frames when it is on. Earlier viewer descriptions below are superseded.
+
+## Current implementation
+
+The mobile menu uses Motion panel fades and staggered links, supports interruption and touch, and respects reduced motion. Image viewing is simplified to Zoom in / Fit to screen and Close, with image-click zoom and keyboard shortcuts. All review-page text is English and example 12 demonstrates page content changes. This supersedes earlier pending #05 / #10 and bilingual notes below.
+
 # Motion proposals awaiting user approval
 
 ## Current approval state

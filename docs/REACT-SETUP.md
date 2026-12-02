@@ -1,3 +1,7 @@
+## Supplied footer
+
+components/ui/footer.tsx adapts the pasted footer to React/Vite using normal anchors, siteLinks and lucide-react. All seven entrypoints include it. Its links point to real site/contact destinations and the existing demo privacy dialog. No Next.js runtime is required. footer-demo.tsx exports DemoOne.
+
 # React component integration
 
 The original site used vanilla JavaScript with Vite. React, TypeScript, Tailwind CSS and a shadcn-compatible structure are integrated. The home page mounts the supplied React Hero and common Navigation while retaining existing product interactions.

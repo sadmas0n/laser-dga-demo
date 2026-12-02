@@ -1,4 +1,5 @@
-"use client";
+import FooterSection from "@/components/ui/footer";
+("use client");
 import React from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -14,76 +15,76 @@ import { siteLinks } from "./site-navigation";
 
 const proposals = [
   [
-    "Первый экран",
-    "Главная",
-    "Заголовок, описание и фотография появляются последовательно. Смещение 16 px, без пружинного отскока.",
-    "0,8 с",
+    "Hero entrance",
+    "Home",
+    "The heading, description and photograph appear in sequence with a 16 px offset.",
+    "0.8 s",
   ],
   [
-    "Появление разделов",
-    "Все страницы",
-    "Раздел появляется один раз при прокрутке. Карточки идут с интервалом 75 мс, без повторного исчезновения.",
-    "0,8 с",
+    "Section reveals",
+    "All pages",
+    "Sections appear once as they enter the viewport. Cards follow at 75 ms intervals.",
+    "0.8 s",
   ],
   [
-    "Кнопки",
-    "Все страницы",
-    "Небольшой подъём при наведении и мягкое нажатие. На телефоне остаётся только отклик на касание.",
-    "Мягкая пружина",
+    "Buttons",
+    "All pages",
+    "A small lift on hover and a soft press response. Touch devices use the press response.",
+    "Soft spring",
   ],
   [
-    "Активный раздел меню",
-    "Общее меню",
-    "Красная линия плавно отмечает выбранный раздел. Само меню остаётся неподвижным.",
-    "0,22 с",
+    "Active navigation",
+    "Shared navigation",
+    "A red line smoothly marks the selected section.",
+    "0.22 s",
   ],
   [
-    "Мобильное меню",
-    "Телефоны и планшеты",
-    "Панель мягко проявляется, пункты идут по порядку. Повторное нажатие прерывает движение без скачка.",
-    "0,45 с",
+    "Mobile menu",
+    "Phones and tablets",
+    "The panel fades in and links appear in sequence. Repeated taps interrupt the transition.",
+    "0.45 s",
   ],
   [
-    "Блок метрик",
-    "Главная и сводки",
-    "Значения появляются вместе с подписями. Числа не отсчитываются от нуля: содержание данных остаётся стабильным.",
-    "0,8 с",
+    "Metrics",
+    "Home and summaries",
+    "Values appear with their labels. Numbers remain stable instead of counting up from zero.",
+    "0.8 s",
   ],
   [
-    "Построение графика",
-    "Главная",
-    "Линия один раз прорисовывается слева направо, после неё появляется маркер. Измерения на изображениях остаются статичными.",
-    "1,15 с",
+    "Chart drawing",
+    "Home",
+    "The line draws once from left to right, followed by its marker. Measurement images remain static.",
+    "1.15 s",
   ],
   [
-    "Переключение газа",
-    "Интерактивный график",
-    "Линия и значение плавно переходят к выбранному демонстрационному ряду. Новое нажатие сразу меняет цель.",
-    "0,45 с",
+    "Gas selection",
+    "Interactive chart",
+    "The curve and value transition to the selected demonstration series. Another click changes the target immediately.",
+    "0.45 s",
   ],
   [
-    "Раскрытие пояснений",
-    "Технология и справка",
-    "Плавная смена текста и значка. Буквы не растягиваются, соседние блоки не дёргаются.",
-    "0,22–0,45 с",
+    "Expandable explanations",
+    "Technology and help",
+    "Text and icons transition without stretching letters or shifting adjacent content.",
+    "0.22–0.45 s",
   ],
   [
-    "Просмотр изображения",
-    "Графики и фотографии",
-    "Мягкое появление рамки просмотра; увеличение и возврат без резкого скачка. Здесь показан макет перехода.",
-    "0,45 с",
+    "Inline images",
+    "Charts and photographs",
+    "Images fit their sections directly, with no popup or zoom controls.",
+    "0.45 s",
   ],
   [
-    "Подготовленное письмо",
-    "Контакты",
-    "Спокойное появление подтверждения подготовки черновика. Это не сообщение об отправке письма.",
-    "0,45 с",
+    "Prepared enquiry",
+    "Contacts",
+    "A quiet confirmation that the draft is ready to review. The message has not been sent.",
+    "0.45 s",
   ],
   [
-    "Смена страницы и языка",
-    "Все страницы",
-    "Короткое затухание предыдущего содержания, затем проявление нового. Навигация не задерживается ради эффекта.",
-    "0,22 + 0,45 с",
+    "Page transitions",
+    "All pages",
+    "The previous content fades out before the next content appears. Navigation proceeds immediately.",
+    "0.22 + 0.45 s",
   ],
 ] as const;
 type Settings = { speed: number; reduced: boolean };
@@ -130,8 +131,8 @@ function HeroSample({ run }: { run: number }) {
         <br />
         <span>A stronger grid.</span>
       </h3>
-      <p>Laser DGA · точные измерения</p>
-      <img src="./assets/substation-640.webp" alt="Подстанция" />
+      <p> Laser DGA · precise measurements </p>
+      <img src="./assets/substation-640.webp" alt="Substation" />
     </div>
   );
 }
@@ -159,7 +160,7 @@ function Chart({ draw = false, run }: { draw?: boolean; run: number }) {
       <svg
         viewBox="0 0 300 130"
         role="img"
-        aria-label="Демонстрационные кривые, не измерения"
+        aria-label="Demonstration curves, not measurements"
       >
         <path d="M10 25H290M10 65H290M10 105H290" className="preview-grid" />
         <motion.path
@@ -183,7 +184,7 @@ function Chart({ draw = false, run }: { draw?: boolean; run: number }) {
           }}
         />
       </svg>
-      <p className="sample-note">Иллюстративные данные</p>
+      <p className="sample-note"> Illustrative data </p>
       {!draw && (
         <div className="sample-switch">
           <button onClick={() => setSecond(false)} aria-pressed={!second}>
@@ -201,7 +202,6 @@ function Sample({ index, run }: { index: number; run: number }) {
   const s = useSettings();
   const [active, setActive] = React.useState(run % 3);
   const [open, setOpen] = React.useState(run > 0);
-  const [zoom, setZoom] = React.useState(false);
   const [language, setLanguage] = React.useState(run % 2 === 1);
   const entry = { opacity: 0, y: s.distance };
   const rest = { opacity: 1, y: 0 };
@@ -210,7 +210,7 @@ function Sample({ index, run }: { index: number; run: number }) {
   if (index === 1)
     return (
       <div className="sample-three">
-        {["Измерение", "Диагностика", "Решение"].map((text, i) => (
+        {["Measure", "Diagnose", "Decide"].map((text, i) => (
           <motion.div
             key={text}
             initial={run ? entry : false}
@@ -223,7 +223,7 @@ function Sample({ index, run }: { index: number; run: number }) {
           >
             <span className={`sample-square color-${i}`} />
             <h3>{text}</h3>
-            <p>Появление в области просмотра</p>
+            <p> Revealed in the viewport </p>
           </motion.div>
         ))}
       </div>
@@ -246,9 +246,9 @@ function Sample({ index, run }: { index: number; run: number }) {
           transition={run ? s.transition("slow") : springs.snappy}
           onClick={() => setOpen(!open)}
         >
-          {open ? "Нажатие принято" : "Contact the team"}
+          {open ? "Press received" : "Contact the team"}
         </motion.button>
-        <p className="sample-note">Наведите курсор или нажмите</p>
+        <p className="sample-note"> Hover or press </p>
       </div>
     );
   if (index === 3)
@@ -270,7 +270,7 @@ function Sample({ index, run }: { index: number; run: number }) {
             </button>
           ))}
         </div>
-        <p className="sample-note">Нажмите на другой раздел</p>
+        <p className="sample-note"> Select another section </p>
       </div>
     );
   if (index === 4)
@@ -325,9 +325,9 @@ function Sample({ index, run }: { index: number; run: number }) {
     return (
       <div className="sample-metrics">
         {[
-          ["6 + H₂O", "Газы и влага"],
-          ["3", "Трансформатора"],
-          ["24/7", "Мониторинг"],
+          ["6 + H₂O", "Gases and moisture"],
+          ["3", "Transformer"],
+          ["24/7", "Monitoring"],
         ].map(([value, label], i) => (
           <motion.div
             key={value}
@@ -351,7 +351,8 @@ function Sample({ index, run }: { index: number; run: number }) {
     return (
       <div className="sample-accordion">
         <button onClick={() => setOpen(!open)} aria-expanded={open}>
-          Как работает TDLAS?
+          {" "}
+          How does TDLAS work?{" "}
           <motion.span
             animate={{ rotate: s.reduced ? 0 : open ? 45 : 0 }}
             transition={s.transition("fast")}
@@ -369,8 +370,9 @@ function Sample({ index, run }: { index: number; run: number }) {
                 exit={leave}
                 transition={s.transition()}
               >
-                Лазер считывает линии поглощения молекул и помогает определить
-                концентрацию газа.
+                {" "}
+                The laser reads molecular absorption lines to determine the gas
+                concentration.{" "}
               </motion.p>
             )}
           </AnimatePresence>
@@ -379,51 +381,22 @@ function Sample({ index, run }: { index: number; run: number }) {
     );
   if (index === 9)
     return (
-      <div className="sample-inspector">
-        <button onClick={() => setOpen(!open)}>
-          {open ? "Закрыть пример" : "Открыть пример"}
-        </button>
-        <div className="sample-inspector-frame">
-          <AnimatePresence mode="wait">
-            {open ? (
-              <motion.div
-                key="large"
-                initial={{ opacity: 0, scale: s.reduced ? 1 : m.scale.enter }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: s.reduced ? 1 : m.scale.enter }}
-                transition={s.transition()}
-              >
-                <motion.img
-                  src="./assets/pages/about-3.webp"
-                  alt="Сравнение результатов Laser DGA"
-                  animate={{ scale: s.reduced ? 1 : zoom ? m.scale.detail : 1 }}
-                  transition={s.transition()}
-                  onClick={() => setZoom(!zoom)}
-                />
-                <button onClick={() => setZoom(!zoom)}>
-                  {zoom ? "Вписать" : "Увеличить"}
-                </button>
-              </motion.div>
-            ) : (
-              <motion.p
-                key="hint"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={s.transition("fast")}
-              >
-                Просмотр графика
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </div>
+      <div className="sample-inline-image">
+        <motion.img
+          src="./assets/pages/about-3.webp"
+          alt="Laser DGA results comparison"
+          initial={run ? { opacity: 0 } : false}
+          animate={{ opacity: 1 }}
+          transition={s.transition("fast")}
+        />
       </div>
     );
   if (index === 10)
     return (
       <div className="sample-center">
         <button className="sample-cta" onClick={() => setOpen(!open)}>
-          Подготовить черновик
+          {" "}
+          Prepare draft{" "}
         </button>
         <div className="sample-copy-space">
           <AnimatePresence mode="wait">
@@ -444,7 +417,7 @@ function Sample({ index, run }: { index: number; run: number }) {
                     transition={s.transition()}
                   />
                 </svg>
-                <span>Черновик готов к проверке</span>
+                <span> Draft ready for review </span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -453,7 +426,7 @@ function Sample({ index, run }: { index: number; run: number }) {
     );
   return (
     <div className="sample-language">
-      <button onClick={() => setLanguage(!language)}>EN / RU</button>
+      <button onClick={() => setLanguage(!language)}>Change content</button>
       <AnimatePresence mode="wait">
         <motion.div
           key={String(language)}
@@ -462,10 +435,10 @@ function Sample({ index, run }: { index: number; run: number }) {
           exit={{ opacity: 0, y: s.reduced ? 0 : -m.distance.sm }}
           transition={s.transition()}
         >
-          <h3>{language ? "Ясная картина." : "A clearer view."}</h3>
+          <h3>{language ? "Transformer intelligence." : "A clearer view."}</h3>
           <p>
             {language
-              ? "Точная диагностика трансформатора."
+              ? "Continuous insight into transformer condition."
               : "Precise transformer diagnostics."}
           </p>
         </motion.div>
@@ -480,16 +453,11 @@ function App() {
   const [speed, setSpeed] = React.useState(1);
   const [runs, setRuns] = React.useState<number[]>(proposals.map(() => 0));
   const [decisions, setDecisions] = React.useState<Record<number, string>>(() =>
-    Object.fromEntries(
-      proposals.map((_, i) => [
-        i,
-        [4, 9].includes(i) ? "нужны правки" : "подходит",
-      ]),
-    ),
+    Object.fromEntries(proposals.map((_, i) => [i, "approved"])),
   );
   const [visible, setVisible] = React.useState(true);
   React.useEffect(() => {
-    document.documentElement.lang = "ru";
+    document.documentElement.lang = "en";
     const update = () => setVisible(document.visibilityState !== "hidden");
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
@@ -498,12 +466,12 @@ function App() {
   const report = proposals
     .map(
       (p, i) =>
-        `${String(i + 1).padStart(2, "0")}. ${p[0]} — ${decisions[i] ?? "не рассмотрено"}`,
+        `${String(i + 1).padStart(2, "0")}. ${p[0]} — ${decisions[i] ?? "not reviewed"}`,
     )
     .join("\n");
   const download = () => {
     const url = URL.createObjectURL(
-      new Blob(["Анимации Laser DGA\n\n" + report], {
+      new Blob(["Laser DGA animations\n\n" + report], {
         type: "text/plain;charset=utf-8",
       }),
     );
@@ -518,33 +486,34 @@ function App() {
       <SettingsContext.Provider value={{ speed, reduced }}>
         <Navigation
           config={{
-            locale: "ru",
-            links: siteLinks("ru"),
+            locale: "en",
+            links: siteLinks("en"),
             onLocaleChange: () => location.assign("./index.html"),
           }}
         />
         <main className="motion-review">
           <header className="motion-review-intro">
-            <p className="review-eyebrow">LASER DGA · НА УТВЕРЖДЕНИЕ</p>
+            <p className="review-eyebrow"> LASER DGA · MOTION REVIEW </p>
             <h1>
-              Плавность, которую
-              <br />
-              можно оценить.
+              {" "}
+              Motion you can <br /> evaluate.{" "}
             </h1>
             <p>
-              12 отдельных примеров для всех типов взаимодействий сайта. Каждый
-              запускается кнопкой «Показать». По вашему списку внедрены 10
-              утверждённых эффектов. №05 и №10 ожидают уточнения правок.
+              {" "}
+              Twelve interaction examples. Use Replay to view each animation.
+              The mobile menu is implemented and image viewing has been
+              simplified.{" "}
             </p>
             <div className="review-settings">
               <label>
-                Скорость
+                {" "}
+                Playback speed{" "}
                 <select
                   value={speed}
                   onChange={(e) => setSpeed(Number(e.target.value))}
                 >
-                  <option value={1}>Обычная</option>
-                  <option value={0.5}>Замедленная · 0,5×</option>
+                  <option value={1}> Normal </option>
+                  <option value={0.5}> Slow · 0.5× </option>
                 </select>
               </label>
               <label className="review-checkbox">
@@ -552,14 +521,15 @@ function App() {
                   type="checkbox"
                   checked={safe}
                   onChange={(e) => setSafe(e.target.checked)}
-                />
-                Уменьшить движение
+                />{" "}
+                Reduce motion{" "}
               </label>
             </div>
             {systemReduced && (
               <p className="review-reduced">
-                В системе включено уменьшение движения. Показываются короткие
-                проявления без перемещений.
+                {" "}
+                Reduced motion is enabled in your system. Short fades replace
+                movement.{" "}
               </p>
             )}
           </header>
@@ -584,7 +554,7 @@ function App() {
                   {visible ? (
                     <Sample key={runs[i]} index={i} run={runs[i]} />
                   ) : (
-                    <p>Просмотр приостановлен</p>
+                    <p> Preview paused </p>
                   )}
                 </div>
                 <div className="review-card-actions">
@@ -596,23 +566,26 @@ function App() {
                       )
                     }
                   >
-                    Показать <span className="sr-only">пример {i + 1}</span>
+                    {" "}
+                    Replay <span className="sr-only"> example {i + 1}</span>
                   </button>
                   <button
-                    aria-pressed={decisions[i] === "подходит"}
+                    aria-pressed={decisions[i] === "approved"}
                     onClick={() =>
-                      setDecisions((d) => ({ ...d, [i]: "подходит" }))
+                      setDecisions((d) => ({ ...d, [i]: "approved" }))
                     }
                   >
-                    Подходит
+                    {" "}
+                    Approved{" "}
                   </button>
                   <button
-                    aria-pressed={decisions[i] === "нужны правки"}
+                    aria-pressed={decisions[i] === "needs changes"}
                     onClick={() =>
-                      setDecisions((d) => ({ ...d, [i]: "нужны правки" }))
+                      setDecisions((d) => ({ ...d, [i]: "needs changes" }))
                     }
                   >
-                    Нужны правки
+                    {" "}
+                    Needs changes{" "}
                   </button>
                 </div>
               </article>
@@ -622,21 +595,24 @@ function App() {
             className="review-summary"
             aria-labelledby="review-summary-title"
           >
-            <h2 id="review-summary-title">Ваш выбор</h2>
+            <h2 id="review-summary-title"> Your choices </h2>
             <p>
-              Отметки остаются только на этой странице до её закрытия. Скачайте
-              список или пришлите номера в чат: например, «1–8 подходят, 9
-              медленнее, 10–12 убрать».
+              {" "}
+              Choices remain on this page until it is closed. Download the list
+              to keep your decisions.{" "}
             </p>
             <p aria-live="polite">
-              Рассмотрено: {Object.keys(decisions).length} из 12
+              {" "}
+              Reviewed: {Object.keys(decisions).length} of 12{" "}
             </p>
             <button className="review-replay" onClick={download}>
-              Скачать список решений
+              {" "}
+              Download decisions{" "}
             </button>
-            <a href="./index.html?lang=ru">Вернуться на сайт</a>
+            <a href="./index.html"> Return to site </a>
           </section>
         </main>
+        <FooterSection />
       </SettingsContext.Provider>
     </MotionConfig>
   );

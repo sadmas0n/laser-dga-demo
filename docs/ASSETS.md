@@ -1,3 +1,11 @@
+## Final image presentation
+
+At the user’s request, all photographs, charts and animations are displayed inline at responsive sizes. There is no detail viewer, zoom, image link or inspection button, including the hero and motion gallery. Original animations play inline when reduced motion is off and use still frames when it is on. Earlier viewer descriptions below are superseded.
+
+## Current replacement assets (2 December 2026)
+
+Eleven user-supplied 8× PNG versions replace their corresponding About, Technology and MAYAK illustrations. Page previews are up to 1920 px; detail WebP files are up to 4096 px and load only on inspection. Source colors and transparency are preserved. The supplied PNGs remain under ignored artifacts. Upscaling does not establish additional measurement precision. See CONTENT-AUDIT.md and content-image-map.json for the complete original-site image inventory. Earlier grayscale notes below are historical.
+
 # Current color presentation
 
 The latest user request restores source colors to every metric and photograph. Earlier grayscale descriptions below document the previous design. Grayscale filters now remain only on decorative glow backgrounds. About-page photos and the dealer-map preview were re-fetched in color. Source graphs retain their original colors, and typed summaries/gas series use consistent hues.

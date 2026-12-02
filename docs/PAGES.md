@@ -1,6 +1,10 @@
+## Final image presentation
+
+At the user’s request, all photographs, charts and animations are displayed inline at responsive sizes. There is no detail viewer, zoom, image link or inspection button, including the hero and motion gallery. Original animations play inline when reduced motion is off and use still frames when it is on. Earlier viewer descriptions below are superseded.
+
 # Pages and original sources
 
-The home page uses the supplied React Hero at its beginning, retaining the Laser DGA headline and product content. Its surfaces are white with red accents. Shared dark Navigation follows the user's screenshot on every page, implemented by `Navigation`, `src/navigation.css` and `src/site-navigation.ts`. Links retain the selected Russian language.
+The home page uses the supplied React Hero at its beginning, retaining the Laser DGA headline and product content. Its surfaces are white with red accents; the Laser precision spectroscopy section has a black background and white text. Shared dark Navigation follows the user's screenshot on every page, implemented by `Navigation`, `src/navigation.css` and `src/site-navigation.ts`. The entire site is English-only. Legacy language parameters are removed without changing the route or anchor.
 
 | Destination | Demo route | Original content |
 | --- | --- | --- |
@@ -16,6 +20,6 @@ Technology preserves the original section order: infrared molecular spectroscopy
 
 Contacts preserves the name/email/message fields, email address, Helsinki location, telephone and worldwide dealer map. On this static demo, the form prepares an email for the visitor's email application and offers a text download. It never claims to send from a backend. Text is escaped by React, and mail parameters are URL-encoded.
 
-English text retains the original meaning with grammar corrected. Russian translations are provided. Time-dependent claims about pilot projects and manufacturing are attributed to the original website rather than presented as independently verified current facts. Images are self-hosted WebP in grayscale. Links open the local image files at full size.
+English text retains the original meaning with grammar corrected. The language switch has been removed. Time-dependent claims about pilot projects and manufacturing are attributed to the original website rather than presented as independently verified current facts. Images retain source colors and use self-hosted WebP previews. Images have responsive sizing and no inspection controls.
 
 The supplied React template remains independently viewable at `template-demo.html`, and its real Hero export powers the home page. Home-only CSS is scoped to preserve legacy charts and form controls without applying Tailwind's reset.

@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="./src/data-home.css" />
     <link rel="stylesheet" href="./src/data-color.css" />
     <link rel="stylesheet" href="./src/approved-motion.css" />
-  </head>
+  <link rel="stylesheet" href="./src/footer.css" /><link rel="stylesheet" href="./src/source-content.css" /></head>
   <body class="home-light">
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
     <main id="main">
@@ -161,9 +161,12 @@
             ><span>C₂H₄</span><span>C₂H₆</span><span class="water">H₂O</span>
           </div>
         </div>
+        <div id="source-specifications" class="source-content"></div>
       </section>
+      <section class="container section source-content" id="source-why" aria-label="Why transformer monitoring matters"></section>
       <section class="technology-section section" id="technology">
         <div class="container">
+          <img class="source-white-brand" src="./assets/source/white-logo-preview.webp" alt="Laser DGA" width="96" height="66" loading="lazy"/>
           <div class="section-heading">
             <div>
               <p class="section-label" data-i18n="techLabel">
@@ -422,6 +425,7 @@
           </p>
         </div>
       </section>
+      <section class="container section source-content" id="source-monitoring" aria-label="Laser DGA and MAYAK integration"></section>
       <section class="about-section container" id="about">
         <div class="about-photo">
           <img
@@ -491,38 +495,8 @@
         </div>
       </section>
     </main>
-    <footer class="footer container">
-      <div class="footer-top">
-        <a href="#" class="brand"
-          ><img
-            class="brand-icon"
-            src="./assets/logo.webp"
-            alt=""
-            width="1112"
-            height="764"
-          /><span>LASER <span class="brand-light">DGA</span></span></a
-        >
-        <p data-i18n="footerTagline">Clearer insight. Confident decisions.</p>
-        <a href="tel:+358415820416">+358 (41) 582 0416</a
-        ><a href="#" class="back-top" data-i18n="backTop">Back to top</a>
-      </div>
-      <div class="footer-bottom">
-        <span
-          >© 2026 Laser DGA.
-          <span data-i18n="demoFooter">Website concept.</span></span
-        >
-        <div>
-          <button id="privacy-button" data-i18n="privacy">Privacy</button
-          ><a
-            href="https://laser-dga.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="original"
-            >Original website</a
-          >
-        </div>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
+
     <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
       <button class="dialog-close" aria-label="Close dialog">
         <svg

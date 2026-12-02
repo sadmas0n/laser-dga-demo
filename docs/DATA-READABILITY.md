@@ -1,3 +1,11 @@
+## Final image presentation
+
+At the user’s request, all photographs, charts and animations are displayed inline at responsive sizes. There is no detail viewer, zoom, image link or inspection button, including the hero and motion gallery. Original animations play inline when reduced motion is off and use still frames when it is on. Earlier viewer descriptions below are superseded.
+
+## Current viewer and image sources
+
+The eleven supplied 8× versions replace corresponding previews and details. The image viewer exposes only one zoom toggle and Close; image clicks and + / - / 0 keyboard controls are also supported. Original-source GIFs are static previews and animate only on explicit inspection when reduced motion is off. English-only UI. Earlier multi-button and grayscale descriptions below are superseded.
+
 # Data figures and readable summaries
 
 Data figures on Technology, About us, Contacts and TCIM MAYAK now use one image inspector. It supports fit, zoom, source size (1:1), scrolling, keyboard controls, Escape, focus trapping and focus return. It is also available on the product overview and template screenshot. The image is presented on white, without perspective, and in grayscale to preserve the requested palette.

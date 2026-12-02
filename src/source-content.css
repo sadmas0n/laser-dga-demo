@@ -1,0 +1,165 @@
+.source-content {
+  color: #29292f;
+}
+.source-content p,
+.source-content li {
+  font-size: 16px;
+  line-height: 1.9;
+}
+.source-content h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+}
+.source-specifications {
+  padding-top: 76px;
+}
+.source-lead {
+  max-width: 920px;
+  margin-bottom: 28px;
+}
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+.source-grid .data-figure {
+  margin: 12px 0 28px;
+}
+.source-certificate {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 64px;
+  align-items: center;
+  margin-top: 30px;
+  padding: 32px;
+  background: #fafafa;
+  border: 1px solid #e2e2e6;
+  border-radius: 12px;
+}
+.source-certificate p {
+  margin-top: 20px;
+  max-width: 580px;
+}
+.source-certificate .data-figure {
+  margin: 0;
+}
+.source-certificate img {
+  max-height: 350px;
+}
+.source-why {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.source-why p + p {
+  margin-top: 20px;
+}
+.source-why > img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.source-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid #dddde3;
+}
+.source-statistics strong {
+  font-size: 54px;
+  font-weight: 500;
+  letter-spacing: -2px;
+  color: #1769aa;
+}
+.source-statistics > div:nth-child(2) strong {
+  color: #136d57;
+}
+.source-statistics > div:nth-child(3) strong {
+  color: #6848ac;
+}
+.source-statistics p {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.source-content .source-note {
+  font-size: 14px;
+  color: #55555c;
+  margin-top: 26px;
+}
+.source-benefits {
+  padding-left: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 48px;
+  margin-top: 28px;
+}
+.source-brand-strip {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: 36px;
+}
+.source-brand-strip img {
+  object-fit: contain;
+  max-height: 100px;
+  width: auto;
+}
+.source-content .section-label {
+  font-size: 13px;
+}
+.source-content .section-heading > p {
+  font-size: 16px;
+}
+.source-content .data-figure figcaption {
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .source-grid,
+  .source-certificate,
+  .source-why,
+  .source-statistics,
+  .source-benefits {
+    grid-template-columns: 1fr;
+  }
+  .source-grid {
+    gap: 12px;
+  }
+  .source-certificate {
+    padding: 22px;
+    gap: 24px;
+  }
+  .source-why {
+    gap: 28px;
+  }
+  .source-statistics {
+    gap: 26px;
+  }
+  .source-specifications {
+    padding-top: 52px;
+  }
+  .source-content .data-figure-preview {
+    padding: 12px;
+  }
+  .source-benefits {
+    gap: 14px;
+  }
+  .source-brand-strip {
+    gap: 30px;
+  }
+  .source-content .section-heading h2 {
+    font-size: 36px;
+  }
+}
+
+.source-white-brand {
+  display: block;
+  width: 96px;
+  height: 66px;
+  object-fit: contain;
+  margin-bottom: 28px;
+}

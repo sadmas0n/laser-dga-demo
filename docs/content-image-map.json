@@ -1,0 +1,243 @@
+[
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Лазер-белый.png",
+    "asset": "assets/source/white-logo-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2026/04/Таблица-1.jpg",
+    "asset": "assets/source/specification-gases-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2026/04/Таблица-2-1.jpg",
+    "asset": "assets/source/specification-performance-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/tab4.png",
+    "asset": "assets/source/specification-general-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2026/04/Таблица-3.jpg",
+    "asset": "assets/source/specification-operation-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/04/Certificate-25CETS014-Laser-DGA-Mayak-Oy.png",
+    "asset": "assets/source/certificate-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/МГНП-Закрыт.png",
+    "asset": "assets/device.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/04/tit1-300x239-1.png",
+    "asset": "assets/source/software-interface-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Новый-проект.gif",
+    "asset": "assets/source/gas-analysis-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/cropped-cropped-cropped-Лазер-лого-1-1.png",
+    "asset": "assets/logo.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Laser-3.gif",
+    "asset": "assets/source/monitoring-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Маяк-лого.png",
+    "asset": "assets/source/mayak-logo-preview.webp",
+    "localPage": "index",
+    "excludedByUser": "Removed duplicate LS/M branding block at user request"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2026/04/2022-Graphic-scaled.png",
+    "asset": "assets/source/system-architecture-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/cropped-cropped-cropped-Лазер-лого-1-1.png",
+    "asset": "assets/logo.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Лазер-белый.png",
+    "asset": "assets/source/white-logo-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/1.png",
+    "asset": "assets/pages/technology-1.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/2.png",
+    "asset": "assets/pages/technology-2.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/3.png",
+    "asset": "assets/pages/technology-3.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/4.png",
+    "asset": "assets/pages/technology-4.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Рисунок5.png",
+    "asset": "assets/pages/technology-5.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Рисунок6.png",
+    "asset": "assets/pages/technology-6.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Рисунок7.png",
+    "asset": "assets/pages/technology-7.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "technology",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/cropped-cropped-cropped-Лазер-лого-1-1.png",
+    "asset": "assets/logo.webp",
+    "localPage": "technology"
+  },
+  {
+    "sourcePage": "about",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Лазер-белый.png",
+    "asset": "assets/source/white-logo-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "about",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/abstract-optical-laser-horizontal-background-scaled.jpg",
+    "asset": "assets/pages/about-1.webp",
+    "localPage": "about"
+  },
+  {
+    "sourcePage": "about",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Brochure-LASER-DGA-06.06.jpg",
+    "asset": "assets/pages/about-2.webp",
+    "localPage": "about"
+  },
+  {
+    "sourcePage": "about",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2024/11/111.png",
+    "asset": "assets/pages/about-3.webp",
+    "localPage": "about"
+  },
+  {
+    "sourcePage": "about",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2024/11/Laser-DGA-for-TNB.jpg",
+    "asset": "assets/pages/about-4.webp",
+    "localPage": "about"
+  },
+  {
+    "sourcePage": "about",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/cropped-cropped-cropped-Лазер-лого-1-1.png",
+    "asset": "assets/logo.webp",
+    "localPage": "about"
+  },
+  {
+    "sourcePage": "mayak",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Лазер-белый.png",
+    "asset": "assets/source/white-logo-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "mayak",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/05/123.png",
+    "asset": "assets/mayak/overview.webp",
+    "localPage": "tcim-mayak"
+  },
+  {
+    "sourcePage": "mayak",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/07/Снимок-10.png",
+    "asset": "assets/mayak/diagnostics.webp",
+    "localPage": "tcim-mayak"
+  },
+  {
+    "sourcePage": "mayak",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/07/Снимок-5.1.png",
+    "asset": "assets/mayak/recommendations.webp",
+    "localPage": "tcim-mayak"
+  },
+  {
+    "sourcePage": "mayak",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/07/Снимок-9.png",
+    "asset": "assets/mayak/prediction.webp",
+    "localPage": "tcim-mayak"
+  },
+  {
+    "sourcePage": "mayak",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/07/Снимок-8-газ.png",
+    "asset": "assets/mayak/integration.webp",
+    "localPage": "tcim-mayak"
+  },
+  {
+    "sourcePage": "mayak",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/cropped-cropped-cropped-Лазер-лого-1-1.png",
+    "asset": "assets/logo.webp",
+    "localPage": "tcim-mayak"
+  },
+  {
+    "sourcePage": "contact",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Лазер-белый.png",
+    "asset": "assets/source/white-logo-preview.webp",
+    "localPage": "index"
+  },
+  {
+    "sourcePage": "contact",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2025/07/Dealers-scaled.jpg",
+    "asset": "assets/pages/contact-1.webp",
+    "localPage": "contacts"
+  },
+  {
+    "sourcePage": "contact",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/05/cropped-cropped-cropped-Лазер-лого-1-1.png",
+    "asset": "assets/logo.webp",
+    "localPage": "contacts"
+  },
+  {
+    "sourcePage": "home",
+    "sourceURL": "https://laser-dga.com/wp-content/uploads/2023/06/Ромашка-6.png",
+    "asset": "assets/source/power-grid.webp",
+    "localPage": "index"
+  }
+]

@@ -1,3 +1,4 @@
+import FooterSection from "@/components/ui/footer";
 import { createRoot } from "react-dom/client";
 import Demo from "@/components/ui/demo";
 import { Button } from "@/components/ui/saa-s-template";
@@ -71,6 +72,7 @@ function App() {
           </section>
         </div>
       </main>
+      <FooterSection />
     </>
   );
 }

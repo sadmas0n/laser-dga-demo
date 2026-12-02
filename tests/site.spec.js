@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 import { waitForMotion } from "./motion-helpers";
 
-test("English and Russian fit phone, tablet and desktop viewports", async ({
+test("English and legacy URLs fit phone, tablet and desktop viewports", async ({
   page,
 }) => {
   const widths = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
@@ -12,8 +12,8 @@ test("English and Russian fit phone, tablet and desktop viewports", async ({
     await page.goto("./");
     await page.evaluate(() => document.fonts.ready);
     for (const language of ["en", "ru"]) {
-      if (language === "ru") await page.locator("#language").click();
-      expect(await page.locator("html").getAttribute("lang")).toBe(language);
+      if (language === "ru") await expect(page.locator("#language")).toHaveCount(0);
+      expect(await page.locator("html").getAttribute("lang")).toBe("en");
       const overflow = await page.evaluate(() =>
         [
           ...document.querySelectorAll(
@@ -45,7 +45,7 @@ test("English and Russian fit phone, tablet and desktop viewports", async ({
   }
 });
 
-test("navigation, translation, charts and technical overview work", async ({
+test("navigation, English content, charts and technical overview work", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -75,13 +75,13 @@ test("navigation, translation, charts and technical overview work", async ({
     "aria-expanded",
     "false",
   );
-  await page.locator("#language").click();
-  await expect(page.locator("h1")).toContainText("Надёжная сеть.");
-  await expect(page.locator("#axis-end")).toHaveText("День 30");
+  await expect(page.locator("#language")).toHaveCount(0);
+  await expect(page.locator("h1")).toContainText("A stronger grid.");
+  await expect(page.locator("#axis-end")).toHaveText("Day 30");
   await page.locator("#specs-button").click();
   await expect(page.locator("#information-dialog")).toBeVisible();
   await expect(page.locator("#information-title")).toContainText(
-    "Технический обзор",
+    "Laser DGA technical overview",
   );
   await page.keyboard.press("Escape");
   await expect(page.locator("#information-dialog")).toBeHidden();
@@ -202,7 +202,7 @@ test("production page has no external requests, broken resources or CSP errors",
   expect(await page.evaluate(() => window.inlineExecuted)).toBeUndefined();
 });
 
-test("desktop, mobile, Russian and modal pass automated accessibility checks", async ({
+test("desktop, mobile, legacy URLs and modal pass automated accessibility checks", async ({
   page,
 }) => {
   const results = [];
@@ -213,7 +213,7 @@ test("desktop, mobile, Russian and modal pass automated accessibility checks", a
     await page.setViewportSize(viewport);
     await page.goto("./");
     for (const lang of ["en", "ru"]) {
-      if (lang === "ru") await page.locator("#language").click();
+      if (lang === "ru") await expect(page.locator("#language")).toHaveCount(0);
       await waitForMotion(page);
       const result = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -243,7 +243,7 @@ test("desktop, mobile, Russian and modal pass automated accessibility checks", a
     ).toEqual([]);
 });
 
-test("capture desktop and mobile evidence in both languages", async ({
+test("capture desktop and mobile evidence with legacy URLs", async ({
   page,
 }) => {
   await fs.mkdir("docs/screenshots", { recursive: true });
@@ -260,7 +260,7 @@ test("capture desktop and mobile evidence in both languages", async ({
       fullPage: true,
     });
     await page.screenshot({ path: `docs/screenshots/${name}-hero.png` });
-    await page.locator("#language").click();
+    await expect(page.locator("#language")).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       path: `docs/screenshots/${name}-ru.png`,
@@ -347,12 +347,12 @@ test.describe("Motion and icon behavior", () => {
     expect(errors).toEqual([]);
   });
 
-  test("icons use SVG and decorative emoji are absent in both languages", async ({
+  test("icons use SVG and decorative emoji are absent", async ({
     page,
   }) => {
     await page.goto("./");
     for (const language of ["en", "ru"]) {
-      if (language === "ru") await page.locator("#language").click();
+      if (language === "ru") await expect(page.locator("#language")).toHaveCount(0);
       expect(await page.locator("body").innerText()).not.toMatch(
         /[↗↑→▷✓✳−×]|\p{Emoji_Presentation}/u,
       );
