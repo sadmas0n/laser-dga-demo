@@ -11,8 +11,13 @@ export function MeasurementSummary({ ru }: { ru: boolean }) {
     <>
       <div className="data-measurement-mobile">
         <h3>{ru ? "Результаты Laser DGA" : "Laser DGA results"}</h3>
-        {rows.map((row) => (
-          <section className="data-mini-card" key={row[0]} aria-label={row[0]}>
+        {rows.map((row, rowIndex) => (
+          <section
+            className="data-mini-card"
+            data-gas={["CO", "CO2", "CH4", "C2H6", "C2H4", "C2H2"][rowIndex]}
+            key={row[0]}
+            aria-label={row[0]}
+          >
             <h4>{row[0]}</h4>
             <dl>
               {(ru
@@ -70,8 +75,13 @@ export function MeasurementSummary({ ru }: { ru: boolean }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row[0]}>
+            {rows.map((row, rowIndex) => (
+              <tr
+                key={row[0]}
+                data-gas={
+                  ["CO", "CO2", "CH4", "C2H6", "C2H4", "C2H2"][rowIndex]
+                }
+              >
                 {row.map((cell, index) =>
                   index === 0 ? (
                     <th key={index} scope="row">

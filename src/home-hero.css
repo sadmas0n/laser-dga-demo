@@ -186,7 +186,7 @@
   object-fit: cover;
   border: 1px solid #e2e2e6;
   border-radius: 12px;
-  filter: grayscale(1);
+  filter: none;
   box-shadow: 0 12px 50px #c51b250a;
 }
 .home-template figcaption {

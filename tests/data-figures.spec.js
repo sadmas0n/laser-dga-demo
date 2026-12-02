@@ -69,7 +69,7 @@ test("data images support zoom, native size, keyboard, focus return and an acces
   expect(errors).toEqual([]);
 });
 
-test("full resolution originals load on inspection and the data palette remains grayscale", async ({
+test("full resolution originals load on inspection and source colors are preserved", async ({
   page,
 }) => {
   const originals = [];
@@ -86,7 +86,7 @@ test("full resolution originals load on inspection and the data palette remains 
   expect(
     originals.some((u) => u.endsWith("/data-originals/overview.webp")),
   ).toBe(true);
-  await expect(image).toHaveCSS("filter", "grayscale(1)");
+  await expect(image).toHaveCSS("filter", "none");
   await page.keyboard.press("Escape");
   await page.goto("contacts.html?lang=ru");
   await page.locator(".data-figure-preview").click();

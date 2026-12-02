@@ -22,6 +22,9 @@ export default defineConfig(({ command }) => ({
         ),
         about: fileURLToPath(new URL("./about.html", import.meta.url)),
         contacts: fileURLToPath(new URL("./contacts.html", import.meta.url)),
+        motionReview: fileURLToPath(
+          new URL("./motion-preview.html", import.meta.url),
+        ),
         template: fileURLToPath(
           new URL("./template-demo.html", import.meta.url),
         ),

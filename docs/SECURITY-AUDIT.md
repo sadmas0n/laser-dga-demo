@@ -49,3 +49,7 @@ Technology, About us and Contacts retain the strict CSP and self-hosted assets. 
 ## Data image inspector
 
 The shared inspector accepts only same-origin image URLs from application-owned buttons. Captions are assigned as text, never HTML. Image sizing uses native width attributes and external styles, retaining the strict CSP. No third-party image service, data upload or persistence was added. High-resolution originals are fetched only on inspection. Dialog focus trapping, Escape dismissal and mobile accessibility are tested; the full suite now has 22 tests.
+
+## Color and motion review update
+
+Motion is bundled only into the isolated motion-preview.html review page. Examples have finite playback, reduced-motion handling, visibility cleanup and no telemetry. Accept/revise choices stay in React memory and can be downloaded as text. No external submission or actual approval occurs from a preview control. Existing product motion remains pending user approval of these proposals.

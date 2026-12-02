@@ -1,3 +1,7 @@
+# Current color presentation
+
+The latest user request restores source colors to every metric and photograph. Earlier grayscale descriptions below document the previous design. Grayscale filters now remain only on decorative glow backgrounds. About-page photos and the dealer-map preview were re-fetched in color. Source graphs retain their original colors, and typed summaries/gas series use consistent hues.
+
 # Sources and asset credits
 
 Product facts and public business contact information were summarized from:

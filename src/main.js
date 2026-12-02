@@ -362,6 +362,7 @@ const chartPatterns = {
 let gas = "CH4";
 let period = "24";
 function updateChart() {
+  $(".dashboard").dataset.gas = gas;
   const value = gasValues[gas];
   $("#gas-value").textContent = value.toFixed(1);
   const shift = Object.keys(gasValues).indexOf(gas);

@@ -79,7 +79,7 @@
   height: auto;
   max-height: 750px;
   object-fit: contain;
-  filter: grayscale(1);
+  filter: none;
 }
 .information-figure figcaption {
   margin-top: 12px;

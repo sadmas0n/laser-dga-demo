@@ -29,7 +29,7 @@
   height: auto;
   max-height: none;
   object-fit: contain;
-  filter: grayscale(1);
+  filter: none;
 }
 .data-figure-action {
   display: inline-flex;
@@ -178,7 +178,7 @@
   max-width: none;
   height: auto;
   background: #fff;
-  filter: grayscale(1);
+  filter: none;
 }
 .data-viewer[data-mode="fit"] .data-viewer-canvas {
   width: 100%;
@@ -257,6 +257,28 @@
   font-weight: 600;
   color: #29292f;
   font-variant-numeric: tabular-nums;
+}
+:is(.data-mini-card, .data-table tr)[data-gas="CO"] {
+  --series-color: #136d57;
+}
+:is(.data-mini-card, .data-table tr)[data-gas="CO2"] {
+  --series-color: #6848ac;
+}
+:is(.data-mini-card, .data-table tr)[data-gas="CH4"] {
+  --series-color: #1769aa;
+}
+:is(.data-mini-card, .data-table tr)[data-gas="C2H6"] {
+  --series-color: #167080;
+}
+:is(.data-mini-card, .data-table tr)[data-gas="C2H4"] {
+  --series-color: #a35b05;
+}
+:is(.data-mini-card, .data-table tr)[data-gas="C2H2"] {
+  --series-color: #a61c37;
+}
+.data-mini-card[data-gas] :is(h4, dd),
+.data-table tr[data-gas] :is(th, td) {
+  color: var(--series-color);
 }
 @media (max-width: 639px) {
   .data-measurement-mobile {
@@ -347,7 +369,7 @@
 .template-image-inspect > img {
   width: 100%;
   height: auto;
-  filter: grayscale(1);
+  filter: none;
 }
 @media (max-width: 700px) {
   .data-viewer-controls {

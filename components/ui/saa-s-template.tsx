@@ -314,7 +314,7 @@ export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
             alt={config.imageAlt ?? defaults.imageAlt}
             width="1600"
             height={config.brand ? "1011" : "1000"}
-            className="relative z-10 h-auto w-full rounded-lg border border-neutral-700 bg-white object-contain shadow-2xl grayscale"
+            className="relative z-10 h-auto w-full rounded-lg border border-neutral-700 bg-white object-contain shadow-2xl"
             fetchPriority="high"
           />
         </button>

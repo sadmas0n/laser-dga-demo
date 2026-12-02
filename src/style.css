@@ -430,7 +430,7 @@ p {
   object-fit: cover;
   object-position: 37% center;
   border-radius: 6px;
-  filter: grayscale(1);
+  filter: none;
 }
 .hero-visual:after {
   content: "";
@@ -640,7 +640,7 @@ p {
   width: auto;
   height: 410px;
   object-fit: contain;
-  filter: grayscale(1) drop-shadow(15px 20px 12px #11111420);
+  filter: drop-shadow(15px 20px 12px #11111420);
   transform: rotate(-4deg);
   margin-top: 35px;
 }
@@ -1110,7 +1110,7 @@ p {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  filter: grayscale(1);
+  filter: none;
 }
 .about-photo > span {
   position: absolute;
@@ -2570,5 +2570,22 @@ dialog.is-closing::backdrop {
     transform: rotate(-4deg);
   }
 }
-@media(max-width:1023px){.desktop-nav{display:none}.menu-button{display:flex}.header-actions>.button{display:none}}
-.mayak-details-link{display:block;width:fit-content;margin:0 0 18px;font-size:13px;text-decoration:underline;text-underline-offset:5px}
+@media (max-width: 1023px) {
+  .desktop-nav {
+    display: none;
+  }
+  .menu-button {
+    display: flex;
+  }
+  .header-actions > .button {
+    display: none;
+  }
+}
+.mayak-details-link {
+  display: block;
+  width: fit-content;
+  margin: 0 0 18px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
