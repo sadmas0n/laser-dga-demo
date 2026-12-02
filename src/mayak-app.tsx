@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import Component from "@/components/ui/saa-s-template";
 import { mayakContent } from "./mayak-content";
+import { siteLinks } from "./site-navigation";
 
 type Locale = "en" | "ru";
 type ImageItem = {
@@ -29,13 +30,7 @@ function App() {
     return () => document.body.classList.remove("lightbox-open");
   }, [zoom]);
   const home = `./index.html${locale === "ru" ? "?lang=ru" : ""}`;
-  const links = [
-    { label: c.home, href: home },
-    { label: c.technology, href: `${home}#technology` },
-    { label: c.about, href: `${home}#about` },
-    { label: c.contacts, href: `${home}#contact` },
-    { label: "TCIM MAYAK", href: "./tcim-mayak.html", active: true },
-  ];
+  const links = siteLinks(locale, "tcim-mayak");
   const figure = (
     name: string,
     caption: string,

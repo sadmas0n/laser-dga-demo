@@ -1,0 +1,274 @@
+/* The supplied React Hero is scoped here so Tailwind's reset cannot alter
+   the existing home-page controls, charts and dialogs. */
+.home-light {
+  background: #fff;
+  --dark: #fff;
+  --white: #29292f;
+  --dark-line: #dedee4;
+  --signal: #b51420;
+}
+.home-light .header,
+.home-light .mobile-nav {
+  background: #fff;
+  color: #29292f;
+  border-color: #e2e2e6;
+  box-shadow: none;
+}
+.home-light .desktop-nav a,
+.home-light .language,
+.home-light .brand {
+  color: #29292f;
+}
+.home-light .desktop-nav a:hover,
+.home-light .desktop-nav a:focus-visible {
+  color: #b51420;
+}
+.home-light .menu-button span {
+  background: #29292f;
+}
+.home-light .button {
+  background: #c51b25;
+  color: #fff;
+  border-color: #c51b25;
+}
+.home-light .button:hover {
+  background: #a4141d;
+  color: #fff;
+}
+.home-light .mobile-nav a {
+  color: #29292f;
+}
+.home-light .contact-section {
+  background: #fafafa;
+  color: #29292f;
+  border-block: 1px solid #e2e2e6;
+}
+.home-light .contact-section .section-label {
+  color: #b51420;
+}
+.home-light .contact-section > div:last-child > a {
+  border-color: #d8d8df;
+  color: #29292f;
+}
+.home-light .tech-section {
+  background: #fff;
+  color: #29292f;
+}
+.home-light .technology-section p,
+.home-light .tech-footer,
+.home-light .spectrum-top,
+.home-light .spectrum-bottom,
+.home-light .illustration-note,
+.home-light .tech-step > span:first-child {
+  color: #55555c;
+}
+.home-light .spectrum {
+  background: #fafafa;
+  color: #29292f;
+  border-color: #dedee4;
+}
+.home-light .spectrum-label,
+.home-light .spectrum-caption {
+  color: #55555c;
+}
+.home-light .tech-step,
+.home-light .tech-steps {
+  border-color: #dedee4;
+}
+.home-light .tech-step p {
+  color: #55555c;
+}
+.home-light .tech-step h3 {
+  color: #29292f;
+}
+.home-light .tech-step[aria-expanded="true"] h3 {
+  color: #b51420;
+}
+.home-light .brand-icon {
+  background: #fff;
+}
+.home-template {
+  width: 100%;
+}
+.home-template .template-hero {
+  display: flex;
+  position: relative;
+  min-height: 0;
+  align-items: center;
+  flex-direction: column;
+  overflow: clip;
+  background: #fff;
+  color: #29292f;
+  padding: 76px 24px 64px;
+  text-align: center;
+}
+.home-template .template-hero > aside {
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0 0 30px;
+  padding: 8px 18px;
+  border: 1px solid #ecd8da;
+  border-radius: 999px;
+  background: #fff8f8;
+  color: #a4141d;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.home-template h1 {
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0 0 25px;
+  font-size: clamp(42px, 6.5vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.home-template h1 span {
+  color: #c51b25;
+}
+.home-template .template-hero > p {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: 0 0 32px;
+  color: #55555c;
+  font-size: 18px;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.home-template .template-hero > a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 56px;
+  padding: 13px 30px;
+  border-radius: 8px;
+  background: #c51b25;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.home-template .template-hero > a:hover {
+  background: #a4141d;
+  transform: translateY(-2px);
+}
+.home-template figure {
+  position: relative;
+  width: min(100%, 1080px);
+  margin: 0;
+}
+.home-template figure > img[aria-hidden] {
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  width: 95%;
+  transform: translateX(-50%);
+  filter: grayscale(1);
+  opacity: 0.28;
+  pointer-events: none;
+}
+.home-template figure > img:not([aria-hidden]) {
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  border: 1px solid #e2e2e6;
+  border-radius: 12px;
+  filter: grayscale(1);
+  box-shadow: 0 12px 50px #c51b250a;
+}
+.home-template figcaption {
+  position: relative;
+  padding-top: 18px;
+  color: #646469;
+  font-size: 14px;
+}
+.home-template .template-entrance {
+  animation: home-template-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.home-template .template-entrance:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.home-template .template-entrance:nth-child(3) {
+  animation-delay: 0.12s;
+}
+@keyframes home-template-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 640px) {
+  .home-template .template-hero {
+    padding: 42px 20px 44px;
+  }
+  .home-template h1 {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+  .home-template .template-hero > p {
+    font-size: 16px;
+  }
+  .home-template .template-hero > a {
+    margin-bottom: 40px;
+  }
+  .home-template figure > img:not([aria-hidden]) {
+    min-height: 210px;
+    object-fit: cover;
+  }
+  .home-template figure > img[aria-hidden] {
+    top: -60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-template .template-entrance {
+    animation: none;
+  }
+  .home-template .template-hero > a {
+    transition: none;
+  }
+  .home-template .template-hero > a:hover {
+    transform: none;
+  }
+}
+
+.home-light .dashboard {
+  background: #fff;
+}
+.home-light input,
+.home-light textarea,
+.home-light select {
+  background: #fff;
+}
+.home-light [data-site-navigation] .desktop-nav a {
+  color: #ceced1;
+}
+.home-light [data-site-navigation] .desktop-nav a[aria-current] {
+  color: #fff;
+}
+.home-light [data-site-navigation] .desktop-nav a:hover {
+  color: #fff;
+}
+.home-template .template-hero {
+  padding-top: 148px;
+}
+@media (max-width: 640px) {
+  .home-template .template-hero {
+    padding-top: 120px;
+  }
+}

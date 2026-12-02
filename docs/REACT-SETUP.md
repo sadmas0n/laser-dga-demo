@@ -1,6 +1,6 @@
 # React component integration
 
-The original site used vanilla JavaScript with Vite. React, TypeScript, Tailwind CSS and a shadcn-compatible directory structure have now been added without migrating the existing home page.
+The original site used vanilla JavaScript with Vite. React, TypeScript, Tailwind CSS and a shadcn-compatible structure are integrated. The home page mounts the supplied React Hero and common Navigation while retaining existing product interactions.
 
 ## Locations
 
@@ -9,6 +9,9 @@ The original site used vanilla JavaScript with Vite. React, TypeScript, Tailwind
 - `src/template-demo.tsx` and `template-demo.html`: an independently reachable component demonstration.
 - `src/mayak-app.tsx`, `src/mayak-content.ts` and `tcim-mayak.html`: the dedicated bilingual product page using the configurable component.
 - `src/react.css`: Tailwind entry, locally hosted font declarations and React-page styling. It is not loaded by the vanilla home page.
+- `src/home-hero.tsx` and `src/home-hero.css`: actual home integration, with a white/red theme and scoped CSS.
+- `src/site-navigation.ts` and `src/navigation.css`: common routes and navigation appearance.
+- `src/information-pages.tsx`: standalone Technology, About us and Contacts pages. See `docs/PAGES.md` for sources.
 - `components.json`: shadcn configuration. `@/components/ui` resolves to the root `components/ui` folder; `@/lib/utils` provides `cn` through clsx and tailwind-merge.
 - `tsconfig.json`: strict JSX/TypeScript checking and root `@/*` import mapping.
 

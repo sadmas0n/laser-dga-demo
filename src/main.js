@@ -150,42 +150,26 @@ function renderTranslation(element, text) {
 }
 
 function closeMenu() {
-  const menu = $("#mobile-nav");
-  const wasOpen = $(".menu-button").getAttribute("aria-expanded") === "true";
-  if (wasOpen)
-    hideMenu(
-      menu,
-      () => $(".menu-button").getAttribute("aria-expanded") === "false",
-    );
-  $(".menu-button").setAttribute("aria-expanded", "false");
-  $(".menu-button").setAttribute(
-    "aria-label",
-    language === "ru" ? "Открыть меню" : "Open menu",
-  );
+  window.dispatchEvent(new Event("site-menu-close"));
 }
 
-$("#language").addEventListener("click", () => {
+window.addEventListener("site-locale-request", () => {
   language = language === "en" ? "ru" : "en";
   document.documentElement.lang = language;
-  $$('a[href*="tcim-mayak.html"]').forEach((link) =>
-    link.setAttribute(
-      "href",
-      "./tcim-mayak.html" + (language === "ru" ? "?lang=ru" : ""),
-    ),
-  );
+  window.dispatchEvent(new Event("site-locale"));
+  $$('a[href$=".html"],a[href*=".html?lang="]').forEach((link) => {
+    const url = new URL(link.href);
+    if (url.origin !== location.origin) return;
+    if (language === "ru") url.searchParams.set("lang", "ru");
+    else url.searchParams.delete("lang");
+    link.href = url.href;
+  });
   const dictionary = language === "ru" ? russian : english;
   $$("[data-i18n]").forEach((element) =>
     renderTranslation(
       element,
       dictionary[element.dataset.i18n] ?? english[element.dataset.i18n],
     ),
-  );
-  $("#language").firstChild.textContent = language.toUpperCase() + " ";
-  $("#language").setAttribute(
-    "aria-label",
-    language === "ru"
-      ? "RU: переключить на английский"
-      : "EN: Switch to Russian",
   );
   document.title =
     language === "ru"
@@ -221,38 +205,6 @@ $("#language").addEventListener("click", () => {
     option.textContent = options[index];
   });
   closeMenu();
-});
-
-$(".menu-button").addEventListener("click", () => {
-  const open = $(".menu-button").getAttribute("aria-expanded") !== "true";
-  if (!open) {
-    closeMenu();
-    return;
-  }
-  showMenu($("#mobile-nav"));
-  $(".menu-button").setAttribute("aria-expanded", String(open));
-  $(".menu-button").setAttribute(
-    "aria-label",
-    language === "ru"
-      ? open
-        ? "Закрыть меню"
-        : "Открыть меню"
-      : open
-        ? "Close menu"
-        : "Open menu",
-  );
-});
-$$("#mobile-nav a").forEach((link) =>
-  link.addEventListener("click", closeMenu),
-);
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
-});
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".header")) closeMenu();
-});
-matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
-  if (event.matches) closeMenu();
 });
 
 function openDialog(dialog) {
@@ -460,7 +412,7 @@ $$("[data-period]").forEach((button) =>
     updateChart();
   }),
 );
-$("#language").addEventListener("click", updateChart);
+window.addEventListener("site-locale-request", updateChart);
 updateChart();
 
 function information(title, paragraphs, rows = []) {
@@ -544,5 +496,5 @@ $("#privacy-button").addEventListener("click", () =>
 );
 
 if (new URLSearchParams(location.search).get("lang") === "ru")
-  $("#language").click();
+  window.dispatchEvent(new Event("site-locale-request"));
 initializeMotion();

@@ -50,9 +50,13 @@ test("navigation, translation, charts and technical overview work", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./");
   await page.locator(".menu-button").click();
-  await expect(page.locator("#mobile-nav")).toBeVisible();
-  await page.locator('#mobile-nav a[href="#technology"]').click();
-  await expect(page.locator("#mobile-nav")).toBeHidden();
+  await expect(page.locator("#template-mobile-menu")).toBeVisible();
+  await page
+    .locator('#template-mobile-menu a[href="./technology.html"]')
+    .click();
+  await expect(page).toHaveURL(/technology\.html$/);
+  await expect(page.locator("h1")).toHaveText("Technology");
+  await page.goto("./");
   const initialPath = await page.locator("#chart-line").getAttribute("d");
   await page.locator('[data-gas="CO2"]').click();
   await expect(page.locator("#gas-value")).toHaveText("24.7");
@@ -90,7 +94,7 @@ test("form validates, previews hostile input as text, downloads and clears data"
     if (request.method() !== "GET") requests.push(request.url());
   });
   await page.goto("./");
-  await page.locator(".header-actions [data-contact]").click();
+  await page.locator(".contact-section [data-contact]").click();
   await page.locator(".form-submit").click();
   await expect(page.locator("#success-view")).toBeHidden();
   await page.locator('[name="name"]').fill("   ");
@@ -116,7 +120,7 @@ test("form validates, previews hostile input as text, downloads and clears data"
   expect((await downloaded).suggestedFilename()).toBe("laser-dga-enquiry.txt");
   expect(requests).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.locator(".header-actions [data-contact]").click();
+  await page.locator(".contact-section [data-contact]").click();
   await expect(page.locator('[name="name"]')).toBeEmpty();
   await expect(page.locator('[name="email"]')).toBeEmpty();
   await expect(page.locator('[name="message"]')).toBeEmpty();
@@ -135,7 +139,7 @@ test("mobile form, focus trap and dismissal are accessible", async ({
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("./");
   await page.locator(".menu-button").click();
-  await page.locator("#mobile-nav [data-contact]").click();
+  await page.locator(".contact-section [data-contact]").click();
   await expect(page.locator("#contact-dialog")).toBeVisible();
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press("Tab");
@@ -152,7 +156,7 @@ test("mobile form, focus trap and dismissal are accessible", async ({
   ).toBe("16px");
   await page.keyboard.press("Escape");
   await expect(page.locator("#contact-dialog")).toBeHidden();
-  await expect(page.locator("#mobile-nav")).toBeHidden();
+  await expect(page.locator("#template-mobile-menu")).toBeHidden();
 });
 
 test("production page has no external requests, broken resources or CSP errors", async ({
@@ -215,10 +219,10 @@ test("desktop, mobile, Russian and modal pass automated accessibility checks", a
       results.push({ viewport, lang, violations: result.violations });
     }
     if (viewport.width === 1440)
-      await page.locator(".header-actions [data-contact]").click();
+      await page.locator(".contact-section [data-contact]").click();
     else {
       await page.locator(".menu-button").click();
-      await page.locator("#mobile-nav [data-contact]").click();
+      await page.locator(".contact-section [data-contact]").click();
     }
     const modal = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -273,15 +277,10 @@ test.describe("Motion and icon behavior", () => {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("./");
-    await expect
-      .poll(() =>
-        page.evaluate(() =>
-          document
-            .getAnimations()
-            .some((animation) => animation.playState === "running"),
-        ),
-      )
-      .toBe(true);
+    await expect(page.locator("#home-hero .template-hero h1")).toHaveCSS(
+      "animation-name",
+      "home-template-enter",
+    );
     await expect(page.locator(".about-copy")).toHaveClass(/motion-pending/);
     await page.locator(".about-copy").scrollIntoViewIfNeeded();
     await expect(page.locator(".about-copy")).not.toHaveClass(/motion-pending/);
@@ -294,15 +293,15 @@ test.describe("Motion and icon behavior", () => {
       .toBe(1);
 
     await page.locator(".menu-button").click();
-    await expect(page.locator("#mobile-nav")).toBeVisible();
+    await expect(page.locator("#template-mobile-menu")).toBeVisible();
     await page.locator(".menu-button").click();
     await page.locator(".menu-button").click();
     await expect(page.locator(".menu-button")).toHaveAttribute(
       "aria-expanded",
       "true",
     );
-    await expect(page.locator("#mobile-nav")).toBeVisible();
-    await page.locator("#mobile-nav [data-contact]").click();
+    await expect(page.locator("#template-mobile-menu")).toBeVisible();
+    await page.locator(".contact-section [data-contact]").click();
     await expect(page.locator("#contact-dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("#contact-dialog")).toBeHidden();
@@ -336,7 +335,7 @@ test.describe("Motion and icon behavior", () => {
       )
       .toBe(0);
     await page.locator(".menu-button").click();
-    await page.locator("#mobile-nav [data-contact]").click();
+    await page.locator(".contact-section [data-contact]").click();
     await page.keyboard.press("Escape");
     await expect(page.locator("#contact-dialog")).toBeHidden();
     expect(errors).toEqual([]);
@@ -354,7 +353,7 @@ test.describe("Motion and icon behavior", () => {
       await expect(page.locator(".mayak-brand > svg")).toHaveCount(1);
       await expect(page.locator(".step-sign svg")).toHaveCount(3);
       await expect(page.locator(".dialog-close svg")).toHaveCount(2);
-      await expect(page.locator(".signal-check svg")).toHaveCount(1);
+      await expect(page.locator("[data-site-navigation] img")).toHaveCount(1);
     }
   });
 

@@ -17,6 +17,11 @@ export default defineConfig(({ command }) => ({
       input: {
         home: fileURLToPath(new URL("./index.html", import.meta.url)),
         mayak: fileURLToPath(new URL("./tcim-mayak.html", import.meta.url)),
+        technology: fileURLToPath(
+          new URL("./technology.html", import.meta.url),
+        ),
+        about: fileURLToPath(new URL("./about.html", import.meta.url)),
+        contacts: fileURLToPath(new URL("./contacts.html", import.meta.url)),
         template: fileURLToPath(
           new URL("./template-demo.html", import.meta.url),
         ),

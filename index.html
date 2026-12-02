@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#121214" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Laser DGA: laser-based dissolved gas and moisture monitoring for power transformers. Discover precise measurement and intelligent diagnostics with MAYAK."
@@ -16,151 +16,35 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/home-hero.css" />
     <title>Laser DGA — Clarity for a stronger grid</title>
+    <link rel="stylesheet" href="./src/navigation.css" />
   </head>
-  <body>
+  <body class="home-light">
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-    <header class="header">
-      <a href="#" class="brand" aria-label="Laser DGA home"
-        ><img
-          class="brand-icon"
-          src="./assets/logo.webp"
-          alt=""
-          width="1112"
-          height="764"
-        /><span>LASER <span class="brand-light">DGA</span></span></a
-      >
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#product">Laser DGA</a
-        ><a href="#technology" data-i18n="navTech">Technology</a
-        ><a href="#about" data-i18n="navAbout">About us</a
-        ><a href="#contact" data-i18n="navContacts">Contacts</a
-        ><a href="./tcim-mayak.html">TCIM MAYAK</a>
-      </nav>
-      <div class="header-actions">
-        <button
-          class="language"
-          id="language"
-          aria-label="EN: Switch to Russian"
-        >
-          EN <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg></button
-        ><button
-          class="button button-small"
-          data-contact
-          data-i18n="contactButton"
-        >
-          Let's talk</button
-        ><button
-          class="menu-button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <span></span><span></span>
-        </button>
-      </div>
-      <nav
-        id="mobile-nav"
-        class="mobile-nav"
-        aria-label="Mobile navigation"
-        hidden
-      >
-        <a href="#product">Laser DGA</a
-        ><a href="#technology" data-i18n="navTech">Technology</a
-        ><a href="#about" data-i18n="navAbout">About us</a
-        ><a href="#contact" data-i18n="navContacts">Contacts</a
-        ><a href="./tcim-mayak.html">TCIM MAYAK</a
-        ><button class="button" data-contact data-i18n="contactButton">
-          Let's talk
-        </button>
-      </nav>
-    </header>
     <main id="main">
-      <section class="hero container">
-        <div class="hero-copy">
-          <div class="section-label">
-            <span data-i18n="heroLabel">Precision that protects.</span>
-          </div>
-          <h1 data-i18n="heroTitle">
-            A clearer view.<br /><span>A stronger grid.</span>
-          </h1>
-          <p class="hero-description" data-i18n="heroDescription">
-            Laser-based gas analysis. Intelligent diagnostics.<br />
-            Know your transformer's condition. Stay ahead of failure.
+      <div id="home-hero" class="home-template">
+        <section class="template-hero">
+          <aside>Precision that protects.</aside>
+          <h1>A clearer view.<br /><span>A stronger grid.</span></h1>
+          <p>
+            Laser-based gas analysis. Intelligent diagnostics. Know your
+            transformer's condition. Stay ahead of failure.
           </p>
-          <div class="hero-actions">
-            <a class="button" href="#product" data-i18n="explore"
-              >Explore Laser DGA </a
-            ><a class="text-link" href="#technology" data-i18n="howWorks"
-              >See how it works
-            </a>
-          </div>
-          <div class="hero-footnote">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z" />
-              <path d="m8 12 3 3 5-6" /></svg
-            ><span data-i18n="heroNote"
-              >Built on laser expertise. Designed for energy.</span
-            >
-          </div>
-        </div>
-        <div class="hero-visual">
-          <img
-            src="./assets/substation-960.webp"
-            srcset="
-              ./assets/substation-640.webp 640w,
-              ./assets/substation-960.webp 960w
-            "
-            sizes="(max-width: 740px) calc(100vw - 40px), (max-width: 1440px) 46vw, 630px"
-            alt="Power transformers at a high-voltage electrical substation"
-            fetchpriority="high"
-            width="3566"
-            height="2573"
-          />
-          <div class="image-topline">
-            <span data-i18n="visualLabel"
-              >Intelligence at the heart of your grid</span
-            >
-          </div>
-          <div class="image-crosshair" aria-hidden="true"></div>
-          <div class="image-caption">
-            <span data-i18n="visualCaption"
-              >From invisible gases.<br />To actionable insight.</span
-            ><a href="#mayak" aria-label="Explore transformer diagnostics"
-              ><svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M14 4h6v6M20 4l-9 9M10 5H5v14h14v-5" /></svg
-            ></a>
-          </div>
-          <div class="signal-card">
-            <span class="signal-symbol" aria-hidden="true"
-              ><svg viewBox="0 0 32 32">
-                <path d="M3 19h6l4-11 6 18 4-11h6" /></svg
-            ></span>
-            <div>
-              <strong data-i18n="signalTitle">Every signal matters.</strong
-              ><span data-i18n="signalText"
-                >Continuous dissolved gas monitoring</span
-              >
-            </div>
-            <span class="signal-check" aria-hidden="true"
-              ><svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="m5 12 4 4L19 6" /></svg
-            ></span>
-          </div>
-        </div>
-      </section>
+          <a href="#product">Explore Laser DGA</a>
+          <figure>
+            <img
+              src="./assets/substation-960.webp"
+              alt="Power transformers at a high-voltage electrical substation"
+              width="960"
+              height="693"
+            />
+            <figcaption>
+              Built on laser expertise. Designed for energy.
+            </figcaption>
+          </figure>
+        </section>
+      </div>
       <section class="numbers container" aria-label="System capabilities">
         <div>
           <strong>6<span> + H₂O</span></strong>
@@ -747,6 +631,6 @@
       <h2 id="information-title"></h2>
       <div id="information-content"></div>
     </dialog>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/home-hero.tsx"></script>
   </body>
 </html>

@@ -175,11 +175,13 @@ export function initializeMotion() {
       distance: 18,
     }),
   );
-  enter(document.querySelector(".hero-visual"), {
-    delay: timing.stagger * 2,
-    duration: timing.slow,
-    distance: 16,
-  });
+  const legacyVisual = document.querySelector(".hero-visual");
+  if (legacyVisual)
+    enter(legacyVisual, {
+      delay: timing.stagger * 2,
+      duration: timing.slow,
+      distance: 16,
+    });
 
   if (!("IntersectionObserver" in window)) return;
   const observer = new IntersectionObserver(

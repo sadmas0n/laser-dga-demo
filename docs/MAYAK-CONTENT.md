@@ -16,4 +16,4 @@ The new dedicated page preserves the original product topics and order:
 
 English text has been edited for clarity without adding product capabilities; a Russian translation is provided. Images remain manufacturer examples rather than live telemetry. The requested grayscale treatment avoids introducing green into the interface. Images can be enlarged on the page.
 
-The global navigation follows the original order: Laser DGA, Technology, About us, Contacts, TCIM MAYAK. TCIM MAYAK is a separate HTML page; the other existing home-page sections remain available through their anchors.
+The shared navigation follows the original order: Laser DGA, Technology, About us, Contacts, TCIM MAYAK. All sections except Laser DGA have dedicated HTML pages. Laser DGA returns to the product section of the home page. See `PAGES.md`.

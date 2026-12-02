@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { siteLinks, pageHref } from "@/src/site-navigation";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "default" | "secondary" | "ghost" | "gradient" | "brand";
@@ -128,13 +129,17 @@ export const Navigation = React.memo(
         if (media.matches) setOpen(false);
       };
       document.addEventListener("keydown", close);
+      const dismiss = () => setOpen(false);
+      window.addEventListener("site-menu-close", dismiss);
       media.addEventListener("change", resize);
       return () => {
         document.removeEventListener("keydown", close);
+        window.removeEventListener("site-menu-close", dismiss);
         media.removeEventListener("change", resize);
       };
     }, []);
-  const links: NonNullable<TemplateConfig["links"]> = config.links ?? defaults.links;
+    const links: NonNullable<TemplateConfig["links"]> =
+      config.links ?? siteLinks(config.locale ?? "en");
     const items = (mobile = false) =>
       links.map((link) => (
         <a
@@ -154,13 +159,16 @@ export const Navigation = React.memo(
         </a>
       ));
     return (
-      <header className="template-navigation fixed top-0 z-50 w-full border-b border-neutral-800 bg-black/90 backdrop-blur-md">
+      <header
+        data-site-navigation
+        className="template-navigation fixed top-0 z-50 w-full border-b border-neutral-800 bg-black/90 backdrop-blur-md"
+      >
         <nav
           className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-5 px-5 lg:px-8"
           aria-label={ru ? "Главное меню" : "Main navigation"}
         >
           <a
-            href="./index.html"
+            href={pageHref("index", config.locale ?? "en")}
             className="flex shrink-0 items-center gap-3 text-lg font-semibold text-white"
             aria-label="Laser DGA home"
           >
@@ -176,7 +184,7 @@ export const Navigation = React.memo(
             </span>
           </a>
           <div
-            className="hidden items-center gap-6 lg:flex"
+            className="desktop-nav hidden items-center gap-6 lg:flex"
             data-testid="template-desktop-nav"
           >
             {items()}
@@ -184,6 +192,7 @@ export const Navigation = React.memo(
           <div className="flex items-center gap-3">
             {config.onLocaleChange && (
               <button
+                id="language"
                 className="min-h-11 min-w-11 text-sm text-neutral-200"
                 onClick={config.onLocaleChange}
                 aria-label={
@@ -194,15 +203,15 @@ export const Navigation = React.memo(
               </button>
             )}
             <a
-              href={config.secondaryAction?.href ?? "./tcim-mayak.html"}
+              href={pageHref("contacts", config.locale ?? "en")}
               className="hidden min-h-11 items-center rounded-md bg-white px-5 text-sm font-medium text-black hover:bg-neutral-200 lg:inline-flex"
             >
-              {config.secondaryAction?.label ?? "TCIM MAYAK"}
+              {ru ? "Связаться с командой" : "Contact the team"}
             </a>
             <button
               ref={toggle}
               type="button"
-              className="grid h-11 w-11 place-items-center text-white lg:hidden"
+              className="menu-button grid h-11 w-11 place-items-center text-white lg:hidden"
               onClick={() => setOpen((value) => !value)}
               aria-label={
                 ru
@@ -229,10 +238,10 @@ export const Navigation = React.memo(
               {items(true)}
               <a
                 className="mt-3 rounded bg-[#c51b25] px-5 py-3 text-center text-sm text-white"
-                href={config.secondaryAction?.href ?? "./tcim-mayak.html"}
+                href={pageHref("contacts", config.locale ?? "en")}
                 onClick={() => setOpen(false)}
               >
-                {config.secondaryAction?.label ?? "TCIM MAYAK"}
+                {ru ? "Связаться с командой" : "Contact the team"}
               </a>
             </div>
           </div>

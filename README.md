@@ -46,3 +46,7 @@ See [security audit](docs/SECURITY-AUDIT.md), [design decisions](docs/DESIGN.md)
 - `template-demo.html`: the supplied React template integrated as a reusable component.
 
 See [React setup](docs/REACT-SETUP.md) and [original content mapping](docs/MAYAK-CONTENT.md).
+
+## Standalone site pages
+
+The home page now uses the supplied React Hero in a white/red theme. Every page shares the screenshot-matched navigation. Technology, About us, Contacts and TCIM MAYAK are independent pages. Source mapping: [docs/PAGES.md](docs/PAGES.md).

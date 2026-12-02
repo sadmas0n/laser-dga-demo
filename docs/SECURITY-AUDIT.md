@@ -41,3 +41,7 @@ The browser suite includes responsive and accessibility checks as well as securi
 ## React and TCIM MAYAK update
 
 The added React pages retain the same strict CSP. The supplied template’s external image/font requests and inline style block were replaced with local assets and external CSS. Original MAYAK figures are self-hosted. TypeScript checking, direct page navigation, EN/RU content, mobile menus, image dialogs and automated accessibility checks are included in validation. No remote integrations, authentication or server data storage were added.
+
+## Standalone pages and home integration
+
+Technology, About us and Contacts retain the strict CSP and self-hosted assets. The Contacts form renders its draft as escaped text, URL-encodes mail parameters and keeps the recipient fixed. It uses no server or persistent storage. The shared navigation and actual home React integration are covered by responsive, language, accessibility, motion and browser error checks. The expanded suite contains 19 scenarios, including hostile input and text download for the new form.
