@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
+import { waitForMotion } from "./motion-helpers";
 
 test("English and Russian fit phone, tablet and desktop viewports", async ({
   page,
@@ -213,6 +214,7 @@ test("desktop, mobile, Russian and modal pass automated accessibility checks", a
     await page.goto("./");
     for (const lang of ["en", "ru"]) {
       if (lang === "ru") await page.locator("#language").click();
+      await waitForMotion(page);
       const result = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -224,6 +226,7 @@ test("desktop, mobile, Russian and modal pass automated accessibility checks", a
       await page.locator(".menu-button").click();
       await page.locator(".contact-section [data-contact]").click();
     }
+    await waitForMotion(page);
     const modal = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -277,10 +280,13 @@ test.describe("Motion and icon behavior", () => {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("./");
-    await expect(page.locator("#home-hero .template-hero h1")).toHaveCSS(
-      "animation-name",
-      "home-template-enter",
-    );
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document.getAnimations().some((a) => a.playState === "running"),
+        ),
+      )
+      .toBe(true);
     await expect(page.locator(".about-copy")).toHaveClass(/motion-pending/);
     await page.locator(".about-copy").scrollIntoViewIfNeeded();
     await expect(page.locator(".about-copy")).not.toHaveClass(/motion-pending/);

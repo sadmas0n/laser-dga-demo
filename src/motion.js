@@ -1,3 +1,4 @@
+import { morphApprovedChart } from "./approved-motion.js";
 // Native browser motion: no animation framework or continuous animation loop.
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
 const styles = getComputedStyle(document.documentElement);
@@ -115,40 +116,7 @@ function draw(points, line, area) {
 }
 
 export function transitionChart(line, area, points) {
-  const previous = charts.get(line);
-  if (previous?.frame) cancelAnimationFrame(previous.frame);
-  const state = { points, frame: 0 };
-  charts.set(line, state);
-  if (
-    !previous ||
-    !canAnimate() ||
-    points.every((point, index) => point[1] === previous.points[index][1])
-  ) {
-    draw(points, line, area);
-    return;
-  }
-  const from = previous.points;
-  const start = performance.now();
-  const frame = (now) => {
-    const progress = Math.min(
-      1,
-      Math.max(0.002, (now - start) / timing.normal),
-    );
-    const eased = 1 - (1 - progress) ** 3;
-    state.points = points.map(([x, y], index) => [
-      x,
-      from[index][1] + (y - from[index][1]) * eased,
-    ]);
-    draw(state.points, line, area);
-    if (progress < 1 && canAnimate())
-      state.frame = requestAnimationFrame(frame);
-    else {
-      state.points = points;
-      state.frame = 0;
-      draw(points, line, area);
-    }
-  };
-  frame(start);
+  morphApprovedChart(line, area, points);
 }
 
 function traceSpectrum(element) {

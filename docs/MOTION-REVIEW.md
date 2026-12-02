@@ -1,5 +1,13 @@
 # Motion proposals awaiting user approval
 
+## Current approval state
+
+The user's downloaded review report approves 01, 02, 03, 04, 06, 07, 08, 09, 11 and 12. These ten treatments are now integrated into the product pages. Items 05 (mobile menu) and 10 (image inspection) were marked for revision; their proposed animation treatments remain unimplemented pending clarification. The existing functional menu and image inspector are preserved.
+
+Shared implementation: `src/approved-motion.js`, `src/approved-motion.css`, the React Hero and Navigation. Section reveals run once, metrics retain final values, chart paths are interruptible and have matching commands, and prepared drafts receive visual feedback without claiming email delivery. Reduced-motion mode uses short fades. Observer/listener cleanup and background settling are included. Product-page accessibility checks await animation completion before measuring contrast.
+
+The earlier proposal description below is retained as design context; its initial "not integrated" statement is superseded by this approval state. The live review page reflects the imported choices. The complete validation suite contains 27 scenarios.
+
 The user requested colored metrics and photographs, smoother motion, and a separate example of each proposed animation before approval. Source colors are restored immediately. The twelve new animation treatments are isolated at `motion-preview.html`; they are not integrated into product pages yet.
 
 | ID | Proposal |

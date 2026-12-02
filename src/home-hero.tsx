@@ -23,6 +23,7 @@ function HomeHero() {
       <Hero
         config={{
           brand: true,
+          locale: ru ? "ru" : "en",
           title: ru ? (
             <>
               Ясная картина.

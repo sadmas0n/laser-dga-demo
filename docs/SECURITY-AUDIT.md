@@ -53,3 +53,7 @@ The shared inspector accepts only same-origin image URLs from application-owned 
 ## Color and motion review update
 
 Motion is bundled only into the isolated motion-preview.html review page. Examples have finite playback, reduced-motion handling, visibility cleanup and no telemetry. Accept/revise choices stay in React memory and can be downloaded as text. No external submission or actual approval occurs from a preview control. Existing product motion remains pending user approval of these proposals.
+
+## Approved product motion
+
+The user subsequently supplied an explicit review report approving ten proposals. Motion is now also used on the product pages for those approved effects. No external calls, storage or telemetry were added. The existing strict CSP remains unchanged. Mobile-menu and image-inspection animation revisions are pending user clarification; their current behavior is retained. The suite now contains 27 passing scenarios, including rapid chart interruption and draft feedback.

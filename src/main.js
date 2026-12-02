@@ -1,10 +1,10 @@
+import { approvedEnter, approvedValue } from "./approved-motion.js";
 import {
   enter,
   closeDialog,
   showMenu,
   hideMenu,
   transitionChart,
-  initializeMotion,
   timing,
 } from "./motion.js";
 
@@ -301,7 +301,7 @@ $("#contact-form").addEventListener("submit", (event) => {
     `mailto:market@laser-dga.com?subject=${encodeURIComponent("Laser DGA — project enquiry")}&body=${encodeURIComponent(enquiry)}`;
   $("#form-view").hidden = true;
   $("#success-view").hidden = false;
-  enter($("#success-view"), { distance: 8 });
+  approvedEnter($("#success-view"));
   contactDialog.setAttribute("aria-labelledby", "success-heading");
   $("#success-view h2").id = "success-heading";
   $("#send-email").focus();
@@ -331,8 +331,7 @@ $$(".tech-step").forEach((button) =>
       const active = step === button;
       step.classList.toggle("active", active);
       step.setAttribute("aria-expanded", String(active));
-      if (active)
-        enter(step.querySelector("p"), { distance: 6, duration: timing.fast });
+      if (active) approvedEnter(step.querySelector("p"));
     });
   }),
 );
@@ -365,6 +364,7 @@ function updateChart() {
   $(".dashboard").dataset.gas = gas;
   const value = gasValues[gas];
   $("#gas-value").textContent = value.toFixed(1);
+  approvedValue($("#gas-value"));
   const shift = Object.keys(gasValues).indexOf(gas);
   const points = chartPatterns[period].map((point, index) => {
     const ppm = Math.max(
@@ -498,4 +498,3 @@ $("#privacy-button").addEventListener("click", () =>
 
 if (new URLSearchParams(location.search).get("lang") === "ru")
   window.dispatchEvent(new Event("site-locale-request"));
-initializeMotion();

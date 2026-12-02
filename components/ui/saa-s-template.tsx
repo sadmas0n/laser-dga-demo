@@ -1,4 +1,8 @@
+"use client";
 import React from "react";
+import { motion, useAnimate, useReducedMotion } from "motion/react";
+import { motionTokens as motionSettings } from "@/lib/motion-tokens";
+import { installApprovedMotion } from "@/src/approved-motion.js";
 import { cn } from "@/lib/utils";
 import { siteLinks, pageHref } from "@/src/site-navigation";
 import "@/src/data-viewer.js";
@@ -118,6 +122,7 @@ export const Navigation = React.memo(
     const [open, setOpen] = React.useState(false);
     const toggle = React.useRef<HTMLButtonElement>(null);
     const ru = config.locale === "ru";
+    React.useEffect(() => installApprovedMotion(), []);
     React.useEffect(() => {
       const close = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
@@ -157,6 +162,18 @@ export const Navigation = React.memo(
           )}
         >
           {link.label}
+          {!mobile && (
+            <motion.span
+              className="nav-active-line"
+              aria-hidden="true"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: link.active ? 1 : 0 }}
+              transition={{
+                duration: motionSettings.duration.fast,
+                ease: motionSettings.easing.smooth,
+              }}
+            />
+          )}
         </a>
       ));
     return (
@@ -254,9 +271,49 @@ export const Navigation = React.memo(
 Navigation.displayName = "Navigation";
 
 export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
+  const [scope, animate] = useAnimate();
+  const reduce = useReducedMotion();
+  React.useEffect(() => {
+    const distance = reduce ? 0 : motionSettings.distance.md;
+    const duration = reduce
+      ? motionSettings.duration.fallback
+      : motionSettings.duration.slow;
+    const controls = animate([
+      [
+        "h1",
+        { opacity: [0, 1], y: [distance, 0] },
+        { duration, ease: motionSettings.easing.smooth },
+      ],
+      [
+        ".hero-motion-description",
+        { opacity: [0, 1], y: [distance, 0] },
+        {
+          duration,
+          ease: motionSettings.easing.smooth,
+          at: reduce ? 0 : motionSettings.stagger,
+        },
+      ],
+      [
+        ".template-image-inspect",
+        {
+          opacity: [0, 1],
+          scale: [reduce ? 1 : motionSettings.scale.enter, 1],
+        },
+        {
+          duration,
+          ease: motionSettings.easing.smooth,
+          at: reduce ? 0 : motionSettings.stagger * 2,
+        },
+      ],
+    ]);
+    return () => controls.stop();
+  }, [animate, reduce, config.locale]);
   const action = config.action ?? defaults.action;
   return (
-    <section className="template-hero relative flex min-h-screen flex-col items-center justify-start overflow-clip bg-black px-5 pb-12 pt-32 text-white md:pt-40">
+    <section
+      ref={scope}
+      className="template-hero relative flex min-h-screen flex-col items-center justify-start overflow-clip bg-black px-5 pb-12 pt-32 text-white md:pt-40"
+    >
       <aside className="template-entrance mb-8 inline-flex max-w-full flex-wrap items-center justify-center gap-3 rounded-full border border-neutral-700 bg-neutral-900/80 px-4 py-2.5 text-center text-sm text-neutral-300">
         <span>{config.announcement ?? defaults.announcement}</span>
         {(config.announcementLink ??
@@ -272,7 +329,7 @@ export const Hero = React.memo(({ config }: { config: TemplateConfig }) => {
       <h1 className="template-entrance mb-6 max-w-4xl text-center text-4xl leading-[1.08] font-medium tracking-[-.05em] text-balance md:text-6xl lg:text-7xl">
         {config.title ?? defaults.title}
       </h1>
-      <p className="template-entrance mb-9 max-w-3xl text-center text-base leading-7 text-pretty text-neutral-300 md:text-lg">
+      <p className="hero-motion-description template-entrance mb-9 max-w-3xl text-center text-base leading-7 text-pretty text-neutral-300 md:text-lg">
         {config.description ?? defaults.description}
       </p>
       <a

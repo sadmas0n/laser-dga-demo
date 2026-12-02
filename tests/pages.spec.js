@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
+import { waitForMotion } from "./motion-helpers";
 
 test("each menu destination is a standalone page and keeps the selected language", async ({
   page,
@@ -71,6 +72,7 @@ test("new pages have no overflow, accessibility errors, external calls or missin
           ),
         ).toBe(true);
         if (width === 390 || width === 1440) {
+          await waitForMotion(page);
           const a = await new AxeBuilder({ page })
             .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
             .analyze();

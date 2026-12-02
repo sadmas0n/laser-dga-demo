@@ -479,7 +479,14 @@ function App() {
   const [safe, setSafe] = React.useState(false);
   const [speed, setSpeed] = React.useState(1);
   const [runs, setRuns] = React.useState<number[]>(proposals.map(() => 0));
-  const [decisions, setDecisions] = React.useState<Record<number, string>>({});
+  const [decisions, setDecisions] = React.useState<Record<number, string>>(() =>
+    Object.fromEntries(
+      proposals.map((_, i) => [
+        i,
+        [4, 9].includes(i) ? "нужны правки" : "подходит",
+      ]),
+    ),
+  );
   const [visible, setVisible] = React.useState(true);
   React.useEffect(() => {
     document.documentElement.lang = "ru";
@@ -526,8 +533,8 @@ function App() {
             </h1>
             <p>
               12 отдельных примеров для всех типов взаимодействий сайта. Каждый
-              запускается кнопкой «Показать». Новые анимации пока не перенесены
-              в основной сайт.
+              запускается кнопкой «Показать». По вашему списку внедрены 10
+              утверждённых эффектов. №05 и №10 ожидают уточнения правок.
             </p>
             <div className="review-settings">
               <label>
