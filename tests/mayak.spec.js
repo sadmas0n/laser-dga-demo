@@ -160,6 +160,7 @@ test("new React pages have self-hosted assets, strict CSP and no accessibility v
       ).not.toContain("unsafe-");
     }
   }
+  await fs.mkdir("docs/research", { recursive: true });
   await fs.writeFile(
     "docs/research/react-accessibility.json",
     JSON.stringify(reports, null, 2),
