@@ -5,6 +5,7 @@
   --engineering-line: #dedee3;
   --engineering-accent: #c51b25;
   --engineering-normal: #28704a;
+  --engineering-reference: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
 }
 html { scroll-padding-top: 104px; }
 body { font-size: 16px; }
@@ -194,3 +195,67 @@ h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.15; }
   .engineering-home .contact-section h2 { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .disclosure-sign { transition: none; } }
+
+/* MAYAK is a documented monitoring system, not a second SaaS landing page. */
+.mayak-document { color: var(--engineering-ink); padding-top: 80px; }
+.mayak-document-intro, .mayak-capabilities { max-width: 1280px; margin: auto; padding: 64px 32px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.mayak-document-intro { padding-bottom: 48px; }
+.document-path { margin: 0 0 36px; color: var(--engineering-muted); font-size: 12px; }
+.document-category { color: var(--engineering-accent); font-size: 12px; line-height: 1.5; letter-spacing: .04em; }
+.mayak-document h1 { font-size: clamp(38px, 4.5vw, 58px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; margin: 20px 0 28px; }
+.mayak-system-description { font-size: 17px; line-height: 1.75; color: var(--engineering-muted); max-width: 52ch; }
+.document-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; }
+.document-actions a { display: flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 6px; }
+.mayak-system-figure { min-width: 0; padding-top: 12px; }
+.mayak-document .mayak-system-figure .data-figure { margin: 0; }
+.mayak-system-figure figcaption { text-align: left; }
+.mayak-document .data-figure-preview { border-radius: 0; }
+.information-page .data-figure-preview, .engineering-home .source-content .data-figure-preview { border-radius: 0; }
+.hero-index span, .instrument-label > span:first-child, .instrument-notes dt,
+.document-path, .document-number, .capability-record > span { font-family: var(--engineering-reference); font-variant-numeric: tabular-nums; }
+.mayak-capabilities { padding-block: 40px 64px; grid-template-columns: .65fr 1.35fr; border-block: 1px solid var(--engineering-line); }
+.mayak-capabilities > div > p { font-size: 16px; line-height: 1.7; margin-top: 18px; color: var(--engineering-muted); max-width: 34ch; }
+.capability-register { min-width: 0; }
+.capability-record { display: grid; grid-template-columns: 24px minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--engineering-line); }
+.capability-record:first-child { border-top: 0; padding-top: 0; }
+.capability-record > span { font-size: 11px; color: var(--engineering-muted); font-variant-numeric: tabular-nums; }
+.mayak-document .capability-record h2 { font-size: 16px; line-height: 1.5; font-weight: 600; letter-spacing: 0; margin: 0; }
+.capability-record p { font-size: 14px; line-height: 1.7; color: var(--engineering-muted); margin: 0; }
+.mayak-document .mayak-toc a { border: 0; border-radius: 0; border-bottom: 1px solid var(--engineering-line); }
+.mayak-document .mayak-toc { counter-reset: chapter; }
+.mayak-document .mayak-toc a::before { counter-increment: chapter; content: "0" counter(chapter); display: inline-block; margin-right: 12px; color: var(--engineering-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.mayak-document #contact { background: #f3f3f1; color: var(--engineering-ink); border-top: 1px solid var(--engineering-line); }
+.mayak-document #contact .text-neutral-300, .mayak-document #contact address a { color: var(--engineering-muted); }
+.mayak-document .prediction-value { font-variant-numeric: tabular-nums; }
+.information-page .information-intro h1 { color: var(--engineering-ink); font-weight: 600; }
+.information-page .information-features { display: block; }
+.information-page .information-features > div { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr); gap: 32px; border-top: 1px solid var(--engineering-line); padding-block: 24px; }
+.information-page .information-features h3 { font-size: 17px; line-height: 1.6; }
+.information-page .information-features p { margin: 0; }
+.engineering-home .dashboard { border: 0; border-block: 1px solid var(--engineering-line); border-radius: 0; box-shadow: none; }
+.engineering-home .dashboard-header { background: #fff; padding-inline: 0; }
+.engineering-home .demo-tag { padding: 0; border: 0; border-radius: 0; color: var(--engineering-muted); }
+.engineering-home .chart-container { padding-right: 8px; }
+.engineering-home .dashboard-body { padding-inline: 0; }
+.engineering-home .dashboard-footer { background: #fff; border-top: 1px solid var(--engineering-line); padding-inline: 0; }
+.engineering-home .chart-periods { background: #fff; border: 0; border-bottom: 1px solid var(--engineering-line); border-radius: 0; padding: 0; }
+.engineering-home .chart-periods button { border-radius: 0; background: #fff; min-height: 44px; }
+.engineering-home .chart-periods button.selected { background: #fff; border-bottom: 2px solid var(--engineering-ink); box-shadow: none; }
+.home-light.engineering-home .gas-tabs button { border-radius: 0; background: #fff; box-shadow: none; border-inline: 0; border-bottom: 1px solid var(--engineering-line); min-height: 44px; }
+.home-light.engineering-home .gas-tabs button.selected { background: #fff; border-bottom: 2px solid currentColor; }
+.home-light.engineering-home .contact-section { background: #fff; border-top: 2px solid var(--engineering-ink); border-radius: 0; padding-inline: 0; }
+@media (max-width: 1000px) {
+  .mayak-document-intro { gap: 32px; }
+  .mayak-capabilities { grid-template-columns: 1fr; gap: 28px; }
+  .mayak-capabilities > div > p { max-width: 64ch; }
+}
+@media (max-width: 700px) {
+  .mayak-document-intro, .mayak-capabilities { padding: 36px 20px; grid-template-columns: 1fr; gap: 28px; }
+  .document-path { margin-bottom: 24px; }
+  .mayak-document h1 { font-size: 38px; }
+  .mayak-system-description { font-size: 16px; }
+  .capability-record { grid-template-columns: 20px minmax(0, 1fr); gap: 8px 12px; }
+  .capability-record p { grid-column: 2; }
+  .information-page .information-features > div { grid-template-columns: 1fr; gap: 12px; }
+  .engineering-home .dashboard-body { padding-inline: 0; }
+}

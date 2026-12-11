@@ -39,6 +39,7 @@ export default function FooterSection() {
             aria-label="Original Laser DGA website"
           >
             <Globe size={22} aria-hidden="true" />
+            <span>Original Laser DGA website</span>
           </a>
           <a
             href="https://www.linkedin.com/company/laser-sense-dga/mycompany/verification/?viewAsMember=true"
@@ -55,12 +56,15 @@ export default function FooterSection() {
             >
               <path d="M5.2 3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.5 9h3.4v12H3.5V9Zm5.6 0h3.3v1.6c.5-1 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3.4v-6.1c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9.1V9Z" />
             </svg>
+            <span>LinkedIn</span>
           </a>
-          <a href="./contacts.html" aria-label="Contact the Laser DGA team">
+          <a href="./contacts.html" aria-label="Enquiries — Contact the Laser DGA team">
             <MessageCircle size={22} aria-hidden="true" />
+            <span>Enquiries</span>
           </a>
           <a href="mailto:market@laser-dga.com" aria-label="Email Laser DGA">
             <Send size={22} aria-hidden="true" />
+            <span>Email</span>
           </a>
         </div>
         <div className="site-footer-meta">

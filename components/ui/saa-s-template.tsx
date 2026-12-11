@@ -240,7 +240,6 @@ export const Navigation = React.memo(
           <a
             href={pageHref("index", config.locale ?? "en")}
             className="flex shrink-0 items-center gap-3 text-lg font-semibold text-white"
-            aria-label="Laser DGA home"
           >
             <img
               src="./assets/logo.webp"
@@ -249,8 +248,9 @@ export const Navigation = React.memo(
               height="764"
               className="h-9 w-[52px] bg-white object-contain"
             />
-            <span>
-              LASER <span className="font-normal">DGA</span>
+            <span className="navigation-brand">
+              LASER <span className="font-normal">DGA</span>{" "}
+              <small>Transformer monitoring</small>
             </span>
           </a>
           <div

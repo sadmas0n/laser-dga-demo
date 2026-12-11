@@ -255,15 +255,6 @@
 .home-light select {
   background: #fff;
 }
-.home-light [data-site-navigation] .desktop-nav a {
-  color: #ceced1;
-}
-.home-light [data-site-navigation] .desktop-nav a[aria-current] {
-  color: #fff;
-}
-.home-light [data-site-navigation] .desktop-nav a:hover {
-  color: #fff;
-}
 .home-template .template-hero {
   padding-top: 148px;
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import FooterSection from "@/components/ui/footer";
-import Component from "@/components/ui/saa-s-template";
+import { Navigation } from "@/components/ui/saa-s-template";
 import { mayakContent } from "./mayak-content";
 import { siteLinks } from "./site-navigation";
 import { DataFigure } from "@/components/ui/data-figure";
@@ -50,55 +50,38 @@ function App() {
       <a className="react-skip" href="#response">
         {"Skip to content"}
       </a>
-      <main id="main">
-        <Component
-          config={{
-            brand: true,
-            locale,
-            links,
-            title: (
-              <>
-                TCIM <span className="text-[#ff6268]">MAYAK</span>
-              </>
-            ),
-            description: c.intro,
-            announcement: c.label,
-            action: {
-              label: c.action,
-              href: "#response",
-            },
-            secondaryAction: {
-              label: c.talk,
-              href: "#contact",
-            },
-            image: "./assets/mayak/overview.webp",
-            imageAlt: c.overviewCaption,
-            imageCaption: c.overviewCaption,
-            glow: false,
-            beforeImage: (
-              <div id="advantages" className="mb-16 w-full max-w-5xl text-left">
-                <p className="mb-7 max-w-3xl text-base leading-7 text-neutral-300">
-                  {c.benefitsIntro}
-                </p>
-                <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-                  {c.benefits.map(([title, text]) => (
-                    <div
-                      key={title}
-                      className="border-t border-neutral-700 pt-5"
-                    >
-                      <h2 className="mb-2 text-lg font-medium text-white">
-                        {title}
-                      </h2>
-                      <p className="text-sm leading-6 text-neutral-300">
-                        {text}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+      <Navigation config={{ brand: true, locale, links }} />
+      <main id="main" className="mayak-document">
+        <header className="mayak-document-intro">
+          <div className="mayak-system-heading">
+            <p className="document-path">Laser DGA / Monitoring & diagnostics</p>
+            <p className="document-category">{c.label}</p>
+            <h1>TCIM MAYAK</h1>
+            <p className="mayak-system-description">{c.intro}</p>
+            <div className="document-actions">
+              <a href="#response">{c.action}</a>
+              <a href="#contact">{c.talk}</a>
+            </div>
+          </div>
+          <div className="mayak-system-figure">
+            {figure("overview", c.overviewCaption, 890, 668)}
+          </div>
+        </header>
+        <section id="advantages" className="mayak-capabilities">
+          <div>
+            <span className="document-category">System capabilities</span>
+            <p>{c.benefitsIntro}</p>
+          </div>
+          <div className="capability-register">
+            {c.benefits.map(([title, text], index) => (
+              <div className="capability-record" key={title}>
+                <span aria-hidden="true">0{index + 1}</span>
+                <h2>{title}</h2>
+                <p>{text}</p>
               </div>
-            ),
-          }}
-        />
+            ))}
+          </div>
+        </section>
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:py-20">
           <aside>
             <nav

@@ -172,3 +172,24 @@
 [data-site-navigation] .template-menu {
   animation: none;
 }
+
+/* Equipment catalogue masthead: opaque, legible and without glass effects. */
+.template-navigation[data-site-navigation] {
+  background: #fff;
+  color: #1b1b1d;
+  border-block: 0;
+  border-bottom: 1px solid #dedee3;
+  backdrop-filter: none;
+}
+.template-navigation[data-site-navigation] > nav > a,
+.template-navigation[data-site-navigation] button,
+.template-navigation[data-site-navigation] .desktop-nav a,
+.template-navigation[data-site-navigation] .desktop-nav a:hover,
+.template-navigation[data-site-navigation] .desktop-nav [aria-current="page"] { color: #1b1b1d; }
+.navigation-brand small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.4; letter-spacing: .01em; color: #56565e; }
+.template-navigation[data-site-navigation] > nav > div:last-child > a { border: 1px solid #1b1b1d; border-radius: 0; background: #fff; padding-inline: 16px; }
+.template-navigation[data-site-navigation] > nav > div:last-child > a:hover { background: #f3f3f1; }
+.template-navigation[data-site-navigation] #template-mobile-menu { background: #fff; border-top: 1px solid #dedee3; }
+.template-navigation[data-site-navigation] #template-mobile-menu a { color: #1b1b1d; border-bottom: 1px solid #dedee3; }
+.template-navigation[data-site-navigation] #template-mobile-menu a:last-child { background: #fff; border: 1px solid #1b1b1d; border-radius: 0; }
+.template-navigation[data-site-navigation] :focus-visible { outline-color: #c51b25; }
