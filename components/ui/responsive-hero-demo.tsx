@@ -6,13 +6,17 @@ export default function HeroDemo() {
       showNavigation={false}
       logoUrl="./assets/logo.webp"
       backgroundImageUrl="./assets/substation-960.webp"
-      badgeLabel="LASER DGA"
-      badgeText="Laser DGA / Online gas analyzer"
+      showBadge={false}
+      productImage={{
+        src: "./assets/device.webp",
+        alt: "Laser DGA online dissolved gas analyzer",
+        width: 392,
+        height: 900,
+      }}
       title="Online dissolved gas analysis"
       titleLine2="for power transformers."
       titleId="product-heading"
       description="Laser-based gas measurement and MAYAK condition diagnostics."
-      supportingText="Laser-based gas analysis. Intelligent diagnostics. Know your transformer's condition. Stay ahead of failure."
       primaryButtonText="Discuss your installation"
       primaryButtonHref="./contacts.html"
       secondaryButtonText="View measurement specifications"

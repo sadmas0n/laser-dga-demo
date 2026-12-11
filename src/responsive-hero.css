@@ -309,3 +309,110 @@
     animation: none;
   }
 }
+
+.responsive-hero-product {
+  min-height: 0;
+}
+.responsive-hero-product .responsive-hero-scrim {
+  background: linear-gradient(95deg, rgb(9 17 22 / 91%), rgb(9 17 22 / 78%) 46%, rgb(9 17 22 / 56%));
+}
+.responsive-hero-product .responsive-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-areas: ". instrument" "intro instrument" "actions instrument" ". instrument";
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: end;
+  column-gap: clamp(36px, 5vw, 80px);
+  max-width: 1280px;
+  padding: clamp(116px, 17svh, 164px) 32px clamp(38px, 6svh, 72px);
+  text-align: left;
+}
+.responsive-hero-product .responsive-hero-intro {
+  grid-area: intro;
+}
+.responsive-hero-product h1 {
+  margin: 0 0 24px;
+  font-size: clamp(54px, 5.2vw, 80px);
+  text-wrap: initial;
+}
+.responsive-hero-product .responsive-hero-description {
+  max-width: 60ch;
+  text-wrap: pretty;
+  margin: 0;
+}
+.responsive-hero-instrument {
+  grid-area: instrument;
+  display: block;
+  align-self: center;
+  justify-self: center;
+  width: auto;
+  height: clamp(380px, 60svh, 600px);
+  max-width: 100%;
+  object-fit: contain;
+}
+.responsive-hero-product .responsive-hero-actions {
+  grid-area: actions;
+  align-self: start;
+  justify-content: flex-start;
+  margin: 32px 0 0;
+}
+.responsive-hero-product .responsive-hero-actions a {
+  border-radius: 2px;
+}
+.responsive-hero-product .responsive-hero-primary {
+  background: #fff;
+  color: #1b1b1d;
+}
+.responsive-hero-product .responsive-hero-primary:hover {
+  background: #e4e4e7;
+}
+.responsive-hero-product .responsive-hero-secondary {
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 767px) and (orientation: portrait), (max-width: 560px) {
+  .responsive-hero-product .responsive-hero-scrim {
+    background: linear-gradient(180deg, rgb(9 17 22 / 91%), rgb(9 17 22 / 65%) 55%, rgb(9 17 22 / 81%));
+  }
+  .responsive-hero-product .responsive-hero-content {
+    grid-template: "intro" auto "instrument" auto "actions" auto / minmax(0, 1fr);
+    gap: 20px;
+    padding: 108px 20px 28px;
+  }
+  .responsive-hero-product h1 {
+    margin-bottom: 14px;
+    font-size: clamp(36px, 9.5vw, 54px);
+  }
+  .responsive-hero-product .responsive-hero-description {
+    font-size: 16px;
+  }
+  .responsive-hero-instrument {
+    height: clamp(170px, 34svh, 350px);
+  }
+  .responsive-hero-product .responsive-hero-actions {
+    margin: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 2px 20px;
+  }
+}
+@media (max-height: 560px) and (min-width: 561px) {
+  .responsive-hero-product .responsive-hero-content {
+    padding: 98px 24px 24px;
+    column-gap: 28px;
+  }
+  .responsive-hero-product h1 {
+    margin-bottom: 10px;
+    font-size: clamp(34px, 5vw, 54px);
+  }
+  .responsive-hero-product .responsive-hero-description {
+    font-size: 16px;
+  }
+  .responsive-hero-instrument {
+    height: clamp(155px, 56svh, 305px);
+  }
+  .responsive-hero-product .responsive-hero-actions {
+    margin-top: 14px;
+  }
+}

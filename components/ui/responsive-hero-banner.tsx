@@ -21,6 +21,8 @@ export interface ResponsiveHeroBannerProps {
   ctaButtonHref?: string;
   badgeText?: string;
   badgeLabel?: string;
+  showBadge?: boolean;
+  productImage?: { src: string; alt: string; width: number; height: number };
   title?: string;
   titleLine2?: string;
   description?: string;
@@ -98,6 +100,8 @@ export default function ResponsiveHeroBanner({
   ctaButtonHref = "#booking",
   badgeLabel = "New",
   badgeText = "First Commercial Flight to Mars 2026",
+  showBadge = true,
+  productImage,
   title = "Journey Beyond Earth",
   titleLine2 = "Into the Cosmos",
   description = "Experience the cosmos like never before. Our advanced spacecraft and cutting-edge technology make interplanetary travel accessible, safe, and unforgettable.",
@@ -149,7 +153,11 @@ export default function ResponsiveHeroBanner({
   ));
   return (
     <section
-      className="responsive-hero w-full isolate min-h-screen overflow-hidden relative"
+      className={
+        productImage
+          ? "responsive-hero responsive-hero-product"
+          : "responsive-hero"
+      }
       aria-labelledby={headingId}
     >
       <img
@@ -219,24 +227,36 @@ export default function ResponsiveHeroBanner({
         </header>
       )}
       <div className="responsive-hero-content">
-        <div className="responsive-hero-badge animate-fade-slide-in-1">
-          <span>{badgeLabel}</span>
-          <span>{badgeText}</span>
-        </div>
-        <h1
-          id={headingId}
-          tabIndex={-1}
-          className="font-instrument-serif animate-fade-slide-in-2"
-        >
-          {title} <span>{titleLine2}</span>
-        </h1>
-        <p className="responsive-hero-description animate-fade-slide-in-3">
-          {description}
-        </p>
-        {supportingText && (
-          <p className="responsive-hero-supporting animate-fade-slide-in-3">
-            {supportingText}
+        {showBadge && (
+          <div className="responsive-hero-badge animate-fade-slide-in-1">
+            <span>{badgeLabel}</span>
+            <span>{badgeText}</span>
+          </div>
+        )}
+        <div className="responsive-hero-intro">
+          <h1
+            id={headingId}
+            tabIndex={-1}
+            className="font-instrument-serif animate-fade-slide-in-2"
+          >
+            {title} <span>{titleLine2}</span>
+          </h1>
+          <p className="responsive-hero-description animate-fade-slide-in-3">
+            {description}
           </p>
+          {supportingText && (
+            <p className="responsive-hero-supporting animate-fade-slide-in-3">
+              {supportingText}
+            </p>
+          )}
+        </div>
+        {productImage && (
+          <img
+            className="responsive-hero-instrument"
+            {...productImage}
+            fetchPriority="high"
+            decoding="async"
+          />
         )}
         <div className="responsive-hero-actions animate-fade-slide-in-4">
           <a className="responsive-hero-primary" href={primaryButtonHref}>

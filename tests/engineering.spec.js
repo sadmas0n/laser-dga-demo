@@ -3,14 +3,30 @@ import fs from "node:fs/promises";
 
 const specifications = JSON.parse(await fs.readFile(new URL("../src/data/specifications.json", import.meta.url), "utf8"));
 
-test("the responsive hero links to installation and retains the analyzer in the equipment section", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+test("the first screen shows the analyzer beside the desktop copy and below the phone description", async ({ page }) => {
   await page.goto("./");
-  const image = page.locator(".engineering-instrument img");
+  await page.locator("[data-site-navigation]").waitFor();
+  const hero = page.locator(".responsive-hero");
+  const image = hero.getByRole("img", { name: "Laser DGA online dissolved gas analyzer" });
   await expect(image).toHaveAttribute("src", "./assets/device.webp");
+  await image.evaluate(img => img.decode());
+  await expect(hero.locator(".responsive-hero-badge")).toHaveCount(0);
+  const movedText = "Laser-based gas analysis. Intelligent diagnostics. Know your transformer's condition. Stay ahead of failure.";
+  await expect(page.getByText(movedText, { exact: true })).toHaveCount(1);
+  await expect(page.locator("#product .product-information")).toContainText(movedText);
   await expect(page.locator(".responsive-hero-background")).toHaveAttribute("src", "./assets/substation-960.webp");
-  const box = await page.getByRole("heading", {level: 1}).boundingBox();
-  expect(box.y + box.height).toBeLessThan(900);
+  for (const [width, height] of [[1440, 900], [390, 844], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(image).toBeInViewport({ ratio: 1 });
+    const instrument = await image.boundingBox();
+    const description = await hero.locator(".responsive-hero-description").boundingBox();
+    if (width >= 768) {
+      expect(instrument.x).toBeGreaterThanOrEqual(description.x + description.width);
+    } else {
+      expect(instrument.y).toBeGreaterThanOrEqual(description.y + description.height);
+    }
+  }
   await expect(page.locator("#product-instrument img")).toHaveAttribute("src", "./assets/device.webp");
   await expect(page.getByRole("link", { name: "Discuss your installation" })).toHaveAttribute("href", "./contacts.html");
   await expect(page.locator(".instrument-notes")).toBeVisible();
