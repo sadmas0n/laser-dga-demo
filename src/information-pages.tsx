@@ -198,7 +198,7 @@ function About({ ru }: { ru: boolean }) {
           caption={"Laser DGA instrument and pilot project materials"}
         />
       </Section>
-      <Section title={"Comparison of results"}>
+      <Section title={"Comparison of results"} id="results">
         <Figure
           ru={ru}
           name="about-3"

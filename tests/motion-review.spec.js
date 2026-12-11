@@ -91,7 +91,7 @@ test("data and photographs have their source colors and gas series have distinct
 }) => {
   await page.goto("./");
   await page.locator("[data-site-navigation]").waitFor();
-  await expect(page.locator(".template-image-inspect img")).toHaveCSS(
+  await expect(page.locator(".engineering-instrument img")).toHaveCSS(
     "filter",
     "none",
   );

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "gases",
+    "title": "Gas and moisture measurement",
+    "headers": [
+      "Gas",
+      "Range, ppm",
+      "Accuracy, %"
+    ],
+    "rows": [
+      [
+        "Methane CH4",
+        "1–1000",
+        "±LDL or 5% of reading"
+      ],
+      [
+        "Ethane C2H6",
+        "1–10000",
+        "±LDL or 5% of reading"
+      ],
+      [
+        "Ethylene C2H4",
+        "1–10000",
+        "±LDL or 5% of reading"
+      ],
+      [
+        "Acetylene C2H2",
+        "0.1–10000",
+        "±LDL or 5% of reading"
+      ],
+      [
+        "Carbon monoxide CO",
+        "20–1000",
+        "±LDL or 5% of reading"
+      ],
+      [
+        "Carbon dioxide CO2",
+        "20–1000",
+        "±LDL or 5% of reading"
+      ],
+      [
+        "Hydrogen H2",
+        "5–10000",
+        "±LDL or 10% of reading"
+      ],
+      [
+        "Nitrogen N2",
+        "2000–100000",
+        "±LDL or 10% of reading"
+      ],
+      [
+        "Oxygen",
+        "300–50000",
+        "±LDL or 10% of reading"
+      ],
+      [
+        "Moisture (H2O RS)",
+        "0–100% RS",
+        "5% of reading"
+      ],
+      [
+        "Total dissolved gas content (TDG)",
+        "0.2–10%",
+        "±LDL or 10% of reading"
+      ]
+    ],
+    "original": "specification-gases"
+  },
+  {
+    "id": "performance",
+    "title": "Operating environment & service life",
+    "headers": [
+      "Parameter",
+      "Specification"
+    ],
+    "rows": [
+      [
+        "IP rating provided by the shell as per IEC 60529:2013",
+        "IP 55"
+      ],
+      [
+        "Operating conditions: ambient temperature, °C",
+        "−40 to +40"
+      ],
+      [
+        "Operating conditions: relative humidity, %",
+        "98"
+      ],
+      [
+        "Maximum length of the oil line from the DGA monitor to the monitored transformer equipment",
+        "Oil extraction line: no more than 10 m; return line: the same"
+      ],
+      [
+        "Lifetime, hours, at least",
+        "150,000 hours"
+      ]
+    ],
+    "original": "specification-performance"
+  },
+  {
+    "id": "general",
+    "title": "Interfaces & communication",
+    "headers": [
+      "Parameter",
+      "Specification"
+    ],
+    "rows": [
+      [
+        "Ultrabright easy-to-read LED",
+        "Three-color LED system to indicate status"
+      ],
+      [
+        "Digital interfaces",
+        "RS485 serial port RJ45 100 base-T Ethernet ports 100 base-FX fiber optic Ethernet port"
+      ],
+      [
+        "Protocols",
+        "Modbus RTU over RS485 Modbus TCP/IP over Ethernet IEC 61850 over Ethernet (optional feature) HTTP, HTTPS over Ethernet"
+      ],
+      [
+        "Analog interfaces",
+        "3 dry-contact relays for alarms 3 analog 4–20 mA inputs for reading external sensors"
+      ],
+      [
+        "Interface type",
+        "Web-based user interface, can be operated"
+      ]
+    ],
+    "original": "specification-general"
+  },
+  {
+    "id": "operation",
+    "title": "Power supply & installation",
+    "headers": [
+      "Parameter",
+      "Specification"
+    ],
+    "rows": [
+      [
+        "AC operating voltage, V",
+        "110 … 240, ±10%"
+      ],
+      [
+        "AC frequency, Hz",
+        "50 / 60"
+      ],
+      [
+        "Maximum current consumption, A",
+        "10"
+      ],
+      [
+        "Maximum power consumption, W",
+        "500"
+      ],
+      [
+        "Warm-up time and return to operating mode, h",
+        "24"
+      ],
+      [
+        "Overall dimensions H × W × D, mm",
+        "1,843 × 775 × 600 (including the rack)"
+      ],
+      [
+        "Weight: main equipment cabinet, kg",
+        "75"
+      ],
+      [
+        "Weight: power cabinet, kg",
+        "15"
+      ],
+      [
+        "Weight: rack, kg",
+        "13"
+      ],
+      [
+        "Weight: weather shield, kg",
+        "12"
+      ]
+    ],
+    "original": "specification-operation"
+  }
+]

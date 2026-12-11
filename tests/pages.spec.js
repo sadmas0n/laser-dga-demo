@@ -109,20 +109,20 @@ test("contact form previews hostile input as text and offers a fixed email recip
   await expect(page.locator("#contact-message")).toHaveValue("");
 });
 
-test("the actual home hero uses the React template and a white background", async ({
+test("the home hero presents the analyzer and an installation enquiry", async ({
   page,
 }) => {
   await fs.mkdir("docs/screenshots", { recursive: true });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
-    await expect(page.locator("#home-hero .template-hero > a")).toHaveText(
-      "Explore Laser DGA",
+    await expect(page.locator("#home-hero .engineering-actions .button")).toHaveText(
+      "Discuss your installation",
     );
     await expect(page.locator("#language")).toHaveCount(0);
-    await expect(page.locator("#home-hero h1")).toContainText("A stronger grid.");
+    await expect(page.locator("#home-hero h1")).toContainText("Online dissolved gas analysis");
     const backgrounds = await page
-      .locator(".template-hero,.contact-section")
+      .locator(".engineered-hero,.contact-section")
       .evaluateAll((els) =>
         els.map((e) => getComputedStyle(e).backgroundColor),
       );

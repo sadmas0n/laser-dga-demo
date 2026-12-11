@@ -12,7 +12,7 @@ test("approved motion works in the real site and a rapid chart change settles co
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("./");
   await page.locator("[data-site-navigation]").waitFor();
-  await expect(page.locator(".template-hero h1")).toHaveCSS(
+  await expect(page.locator(".engineered-hero h1")).toHaveCSS(
     "animation-name",
     "none",
   );
@@ -28,7 +28,7 @@ test("approved motion works in the real site and a rapid chart change settles co
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".motion-pending")).toHaveCount(0);
   await expect(page.locator("#language")).toHaveCount(0);
-  await expect(page.locator("h1")).toContainText("A stronger grid");
+  await expect(page.locator("h1")).toContainText("Online dissolved gas analysis");
   await waitForMotion(page);
   expect(errors).toEqual([]);
 });

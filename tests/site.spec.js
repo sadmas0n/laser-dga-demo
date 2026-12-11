@@ -76,7 +76,7 @@ test("navigation, English content, charts and technical overview work", async ({
     "false",
   );
   await expect(page.locator("#language")).toHaveCount(0);
-  await expect(page.locator("h1")).toContainText("A stronger grid.");
+  await expect(page.locator("h1")).toContainText("Online dissolved gas analysis");
   await expect(page.locator("#axis-end")).toHaveText("Day 30");
   await page.locator("#specs-button").click();
   await expect(page.locator("#information-dialog")).toBeVisible();
@@ -287,7 +287,8 @@ test.describe("Motion and icon behavior", () => {
         ),
       )
       .toBe(true);
-    await expect(page.locator(".about-copy")).toHaveClass(/motion-pending/);
+    // Reading content remains visible; only interactive changes animate.
+    await expect(page.locator(".motion-pending")).toHaveCount(0);
     await page.locator(".about-copy").scrollIntoViewIfNeeded();
     await expect(page.locator(".about-copy")).not.toHaveClass(/motion-pending/);
     await expect

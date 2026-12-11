@@ -1,5 +1,6 @@
 import { createPortal } from "react-dom";
 import { DataFigure } from "@/components/ui/data-figure";
+import specifications from "@/src/data/specifications.json";
 const figure = (name: string, caption: string, animated = false) => (
   <DataFigure
     src={name.startsWith("specification-") ? `./assets/redrawn/${name}.svg` : `./assets/source/${name}-preview.webp`}
@@ -32,24 +33,24 @@ export default function HomeSourceContent() {
             of oil type.
           </p>
           <div className="source-grid">
-            {figure(
-              "specification-gases",
-              "Gas and moisture measurement ranges and accuracy",
-            )}
-            {figure(
-              "specification-performance",
-              "Enclosure protection, operating environment, oil lines and service life",
-            )}
-            {figure(
-              "specification-general",
-              "Status indicators, digital interfaces, communication protocols and alarms",
-            )}
-            {figure(
-              "specification-operation",
-              "Power supply, consumption, warm-up, dimensions and weight",
-            )}
+            {specifications.map((spec, index) => (
+              <details className="specification-group" key={spec.id} open={index === 0}>
+                <summary><span className="document-number">0{index + 1}</span><span>{spec.title}</span><span className="disclosure-sign" aria-hidden="true">+</span></summary>
+                <div className="specification-body">
+                  <div className="specification-scroll" role="region" aria-label={`${spec.title} table, scroll horizontally if needed`} tabIndex={0}>
+                    <table className="specification-table">
+                      <caption>{spec.title} — manufacturer specifications</caption>
+                      <thead><tr>{spec.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
+                      <tbody>{spec.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody>
+                    </table>
+                  </div>
+                  <p className="table-scroll-note">Measurement ranges, accuracy and technical values from the manufacturer specification. On small screens, swipe the table horizontally.</p>
+                  <details className="original-document"><summary>Original specification graphic</summary>{figure(spec.original, ["Gas and moisture measurement ranges and accuracy", "Enclosure protection, operating environment, oil lines and service life", "Status indicators, digital interfaces, communication protocols and alarms", "Power supply, consumption, warm-up, dimensions and weight"][index])}</details>
+                </div>
+              </details>
+            ))}
           </div>
-          <div className="source-certificate">
+          <div className="source-certificate" id="certification">
             <div>
               <h3>Certificate 25CETS014</h3>
               <p>
@@ -68,6 +69,10 @@ export default function HomeSourceContent() {
       )}
       {createPortal(
         <>
+          <div className="field-context">
+            <figure><img src="./assets/substation-960.webp" alt="Power transformers at a high-voltage electrical substation" width="960" height="693" loading="lazy" /><figcaption>Built on laser expertise. Designed for energy.</figcaption></figure>
+            <div><p className="section-label">Precision that protects.</p><h3>A clearer view.<br />A stronger grid.</h3><p>Online monitoring in the operating environment.</p></div>
+          </div>
           <div className="section-heading">
             <div>
               <p className="section-label">Why it matters</p>

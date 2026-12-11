@@ -23,31 +23,13 @@
     <link rel="stylesheet" href="./src/data-home.css" />
     <link rel="stylesheet" href="./src/data-color.css" />
     <link rel="stylesheet" href="./src/approved-motion.css" />
-  <link rel="stylesheet" href="./src/footer.css" /><link rel="stylesheet" href="./src/source-content.css" /></head>
-  <body class="home-light">
+  <link rel="stylesheet" href="./src/footer.css" /><link rel="stylesheet" href="./src/source-content.css" /><link rel="stylesheet" href="./src/engineering.css" />
+</head>
+  <body class="home-light engineering-home">
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
     <main id="main">
-      <div id="home-hero" class="home-template">
-        <section class="template-hero">
-          <aside>Precision that protects.</aside>
-          <h1>A clearer view.<br /><span>A stronger grid.</span></h1>
-          <p>
-            Laser-based gas analysis. Intelligent diagnostics. Know your
-            transformer's condition. Stay ahead of failure.
-          </p>
-          <a href="#product">Explore Laser DGA</a>
-          <figure>
-            <img
-              src="./assets/substation-960.webp"
-              alt="Power transformers at a high-voltage electrical substation"
-              width="960"
-              height="693"
-            />
-            <figcaption>
-              Built on laser expertise. Designed for energy.
-            </figcaption>
-          </figure>
-        </section>
+      <div id="home-hero" class="engineering-root">
+        <section class="engineered-hero container" aria-labelledby="product-heading"><div class="engineered-hero-copy"><p class="section-label">Laser DGA / Online gas analyzer</p><h1 id="product-heading">Online dissolved gas analysis for power transformers.</h1><p class="hero-purpose">Laser-based gas measurement and MAYAK condition diagnostics.</p><p class="hero-description">Laser-based gas analysis. Intelligent diagnostics. Know your transformer's condition. Stay ahead of failure.</p><div class="engineering-actions"><a class="button" href="./contacts.html">Discuss your installation</a><a class="engineering-secondary" href="#source-specifications">View measurement specifications</a></div><p class="hero-index">Measurement hardware <span>01 / LASER DGA</span></p></div><figure class="engineering-instrument"><div class="instrument-label"><span>LASER DGA</span><span>Online gas analyzer</span></div><img src="./assets/device.webp" alt="Laser DGA online dissolved gas analyzer" width="447" height="1026" fetchpriority="high"><dl class="instrument-notes"><div><dt>01 / Extraction</dt><dd>Vacuum gas extraction</dd></div><div><dt>02 / Measurement</dt><dd>TDLAS spectroscopy</dd></div><div><dt>03 / Reference</dt><dd>Self-calibrating channel</dd></div></dl><figcaption>Precision, engineered.</figcaption></figure></section>
       </div>
       <section class="numbers container" aria-label="System capabilities">
         <div>
@@ -73,9 +55,8 @@
             <p class="section-label" data-i18n="productLabel">
               The Laser DGA solution
             </p>
-            <h2 data-i18n="productTitle">
-              Small signals.<br />Big-picture protection.
-            </h2>
+            <h2>Gas measurement and hardware.</h2>
+            <p class="supporting-tagline" data-i18n="productTitle">Small signals.<br />Big-picture protection.</p>
           </div>
           <p data-i18n="productIntro">
             Turn dissolved gases into a deeper understanding of transformer
@@ -84,22 +65,6 @@
           </p>
         </div>
         <div class="product-grid">
-          <div class="device-stage">
-            <div class="stage-grid" aria-hidden="true"></div>
-            <div class="stage-label">
-              <span>LASER DGA</span
-              ><span data-i18n="stageLabel">Online gas analyzer</span>
-            </div>
-            <img
-              src="./assets/device.webp"
-              alt="Laser DGA online dissolved gas analyzer"
-              width="447"
-              height="1026"
-              loading="lazy"
-            /><span class="device-annotation" data-i18n="deviceAnnotation"
-              >Precision, engineered.</span
-            ><span class="stage-index">01 / LASER DGA</span>
-          </div>
           <div class="product-information">
             <h3 data-i18n="productSubtitle">
               Confidence starts<br />with better measurement.
@@ -161,9 +126,8 @@
             ><span>C₂H₄</span><span>C₂H₆</span><span class="water">H₂O</span>
           </div>
         </div>
-        <div id="source-specifications" class="source-content"></div>
+
       </section>
-      <section class="container section source-content" id="source-why" aria-label="Why transformer monitoring matters"></section>
       <section class="technology-section section" id="technology">
         <div class="container">
           <img class="source-white-brand" src="./assets/source/white-logo-preview.webp" alt="Laser DGA" width="96" height="66" loading="lazy"/>
@@ -301,12 +265,14 @@
           </div>
         </div>
       </section>
+      <aside class="evidence-ledger container" aria-label="Measurement evidence"><div><span class="section-label">Measurement evidence</span><h2>Check the results behind the measurement.</h2></div><a href="./about.html#results"><span>01 / Results</span>Laboratory comparison & repeatability <svg class="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a href="#certification"><span>02 / Documentation</span>Certificate 25CETS014</a></aside>
       <section class="mayak-section section container" id="mayak">
         <div class="mayak-copy">
           <p class="section-label" data-i18n="mayakLabel">
             MAYAK intelligent diagnostics
           </p>
-          <h2 data-i18n="mayakTitle">From data.<br />To your next move.</h2>
+          <h2>From measurements to diagnostic decisions.</h2>
+          <p class="supporting-tagline" data-i18n="mayakTitle">From data.<br />To your next move.</p>
           <p data-i18n="mayakDescription">
             See beyond individual readings. MAYAK brings monitoring, predictive
             models and maintenance recommendations together in one view.
@@ -318,6 +284,7 @@
             </li>
             <li data-i18n="mayak3">Make informed maintenance decisions</li>
           </ul>
+          <ol class="diagnostic-workflow" aria-label="Illustrative monitoring workflow"><li><span>01 / Measure</span><strong id="workflow-measurement">CH4 · 12.4 ppm</strong></li><li><span>02 / Review trend</span><strong id="workflow-period">24 hours of illustrative readings</strong></li><li><span>03 / Interpret</span><strong class="status-normal">No developing fault in this example</strong></li><li><span>04 / Review the recommendation</span><p>This normal-state example does not generate a fault-specific recommendation. Inspect the original MAYAK diagnostic and recommendation screens below.</p><a href="./tcim-mayak.html#recommendations">View MAYAK diagnostic examples</a></li></ol>
           <a href="./tcim-mayak.html" class="text-link mayak-details-link"
             >TCIM MAYAK</a
           >
@@ -355,7 +322,7 @@
                 >
                 <h3 data-i18n="transformer">Power transformer T-01</h3>
               </div>
-              <span class="health-badge" data-i18n="normal">Normal</span>
+              <span class="health-badge status-normal" data-i18n="normal">Normal</span>
             </div>
             <div class="dashboard-summary">
               <div>
@@ -415,7 +382,7 @@
             </div>
             <div class="dashboard-status">
               <span data-i18n="diagnostic">Diagnostic insight</span
-              ><strong data-i18n="noFault"
+              ><strong class="status-normal" data-i18n="noFault"
                 >No developing fault in this example</strong
               >
             </div>
@@ -426,6 +393,7 @@
         </div>
       </section>
       <section class="container section source-content" id="source-monitoring" aria-label="Laser DGA and MAYAK integration"></section>
+      <section class="container section source-content" id="source-why" aria-label="Why transformer monitoring matters"></section>
       <section class="about-section container" id="about">
         <div class="about-photo">
           <img
@@ -440,9 +408,8 @@
           <p class="section-label" data-i18n="aboutLabel">
             Engineering with purpose
           </p>
-          <h2 data-i18n="aboutTitle">
-            Deep expertise.<br />A practical mission.
-          </h2>
+          <h2>Optical engineering, applied to the grid.</h2>
+          <p class="supporting-tagline" data-i18n="aboutTitle">Deep expertise.<br />A practical mission.</p>
           <p data-i18n="aboutText">
             We bring together expertise in optical design, electronics and
             applied laser spectroscopy to help protect the infrastructure that
@@ -475,14 +442,14 @@
           </div>
         </div>
       </section>
+      <section id="source-specifications" class="container section source-content" aria-label="Specifications and certification"></section>
       <section class="contact-section container" id="contact">
         <div>
           <p class="section-label" data-i18n="contactLabel">
             A stronger grid starts with a conversation
           </p>
-          <h2 data-i18n="contactTitle">
-            Let's see what<br />your data can tell you.
-          </h2>
+          <h2>Discuss your transformer monitoring requirements.</h2>
+          <p class="supporting-tagline" data-i18n="contactTitle">Let's see what<br />your data can tell you.</p>
         </div>
         <div>
           <button

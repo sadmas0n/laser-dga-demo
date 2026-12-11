@@ -166,6 +166,10 @@ const chartPatterns = {
 let gas = "CH4";
 let period = "24";
 function updateChart() {
+  const measurement = document.getElementById("workflow-measurement");
+  const windowLabel = document.getElementById("workflow-period");
+  if (measurement) measurement.textContent = `${gas} · ${gasValues[gas].toFixed(1)} ppm`;
+  if (windowLabel) windowLabel.textContent = `${period === "24" ? "24 hours" : period + " days"} of illustrative readings`;
   $(".dashboard").dataset.gas = gas;
   const value = gasValues[gas];
   $("#gas-value").textContent = value.toFixed(1);

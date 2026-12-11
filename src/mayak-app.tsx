@@ -142,7 +142,7 @@ function App() {
               <h2>{c.requirements}</h2>
               {bulletList(c.requirementsList)}
               {figure("diagnostics", c.diagnosticsCaption, 776, 372)}
-              <p>{c.recommendationsText}</p>
+              <p id="recommendations">{c.recommendationsText}</p>
               {figure("recommendations", c.recommendationsCaption, 706, 101)}
               <RecommendationSummary ru={false} />
             </section>
