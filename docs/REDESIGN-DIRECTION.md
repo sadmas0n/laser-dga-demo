@@ -1,5 +1,7 @@
 # Engineering product redesign
 
+Update: the user subsequently requested the supplied ResponsiveHeroBanner for the actual home page. Its photographic background, centred serif heading, rounded actions and badge supersede the earlier home-hero direction below. Original product copy and the equipment figure remain on the site. The previous visual score describes the earlier revision; no new score is asserted for the user-supplied banner. Implementation, skill applicability and verification are recorded in FRONTEND-REVIEW.md.
+
 Marketing site for transformer engineers, maintenance teams and technical purchasers. Primary action: discuss an installation. Secondary action: read measurement specifications. High trust, readable technical content, restrained motion.
 
 Direction: Research Archive / engineering catalogue. Layout: asymmetric product hero, key capability strip, measurement mechanism, monitoring workflow and original evidence, application context, full technical documentation, contact. Keep every source image and paragraph, including original program screenshots and approved plots. Existing marketing taglines remain as supporting copy rather than primary headings. All public assets are immutable; baseline hashes are in artifacts/redesign-2026-12-11/protected-assets.json.

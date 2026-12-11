@@ -3,8 +3,9 @@ import { createRoot } from "react-dom/client";
 import { DataFigure } from "@/components/ui/data-figure";
 import { MeasurementSummary } from "@/components/ui/measurement-summary";
 import FooterSection from "@/components/ui/footer";
-import { Navigation } from "@/components/ui/saa-s-template";
+import { Navigation } from "@/components/ui/site-navigation";
 import { type Locale, pageHref, siteLinks } from "./site-navigation";
+import { approvedEnter, stopApprovedMotion } from "./approved-motion.js";
 const page = document.body.dataset.page as "technology" | "about" | "contacts";
 const sources = {
   technology: "https://laser-dga.com/technology/",
@@ -247,6 +248,15 @@ function Contacts({ ru }: { ru: boolean }) {
     message: string;
   } | null>(null);
   const form = React.useRef<HTMLFormElement>(null);
+  const preview = React.useRef<HTMLElement>(null);
+  const previewHeading = React.useRef<HTMLHeadingElement>(null);
+  React.useEffect(() => {
+    const element = preview.current;
+    if (!draft || !element) return;
+    previewHeading.current?.focus({ preventScroll: true });
+    approvedEnter(element, { distance: 4, duration: 0.18 });
+    return () => stopApprovedMotion(element);
+  }, [draft]);
   const text = draft
     ? `Name: ${draft.name}\nEmail: ${draft.email}\n\n${draft.message}`
     : "";
@@ -323,11 +333,11 @@ function Contacts({ ru }: { ru: boolean }) {
             </button>
             {draft && (
               <section
+                ref={preview}
                 className="contact-draft"
-                aria-live="polite"
                 aria-label={"Message preview"}
               >
-                <h3>{"Review your message"}</h3>
+                <h3 ref={previewHeading} tabIndex={-1}>{"Review your message"}</h3>
                 <pre>{text}</pre>
                 <a
                   className="information-button"
@@ -348,6 +358,7 @@ function Contacts({ ru }: { ru: boolean }) {
                   onClick={() => {
                     form.current?.reset();
                     setDraft(null);
+                    (form.current?.elements.namedItem("name") as HTMLInputElement | null)?.focus();
                   }}
                 >
                   {"Clear"}
@@ -406,7 +417,7 @@ function App() {
           },
         }}
       />
-      <main className="information-page" id="content">
+      <main className="information-page" id="content" tabIndex={-1}>
         <header className="information-intro">
           <a href={pageHref("index", locale)}>{"Home"}</a>
           <h1>{titles[locale][page]}</h1>

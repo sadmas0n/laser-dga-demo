@@ -3,13 +3,15 @@ import fs from "node:fs/promises";
 
 const specifications = JSON.parse(await fs.readFile(new URL("../src/data/specifications.json", import.meta.url), "utf8"));
 
-test("the engineering hero shows the real analyzer above the desktop fold", async ({ page }) => {
+test("the responsive hero links to installation and retains the analyzer in the equipment section", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("./");
   const image = page.locator(".engineering-instrument img");
   await expect(image).toHaveAttribute("src", "./assets/device.webp");
-  const box = await image.boundingBox();
+  await expect(page.locator(".responsive-hero-background")).toHaveAttribute("src", "./assets/substation-960.webp");
+  const box = await page.getByRole("heading", {level: 1}).boundingBox();
   expect(box.y + box.height).toBeLessThan(900);
+  await expect(page.locator("#product-instrument img")).toHaveAttribute("src", "./assets/device.webp");
   await expect(page.getByRole("link", { name: "Discuss your installation" })).toHaveAttribute("href", "./contacts.html");
   await expect(page.locator(".instrument-notes")).toBeVisible();
   await expect(page.locator(".technology-section")).toHaveCSS("background-color", "rgb(0, 0, 0)");

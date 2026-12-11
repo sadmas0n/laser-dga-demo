@@ -116,13 +116,13 @@ test("the home hero presents the analyzer and an installation enquiry", async ({
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
-    await expect(page.locator("#home-hero .engineering-actions .button")).toHaveText(
+    await expect(page.locator("#home-hero .responsive-hero-primary")).toHaveText(
       "Discuss your installation",
     );
     await expect(page.locator("#language")).toHaveCount(0);
     await expect(page.locator("#home-hero h1")).toContainText("Online dissolved gas analysis");
     const backgrounds = await page
-      .locator(".engineered-hero,.contact-section")
+      .locator(".contact-section")
       .evaluateAll((els) =>
         els.map((e) => getComputedStyle(e).backgroundColor),
       );

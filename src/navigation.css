@@ -112,6 +112,9 @@
   outline-offset: 5px;
 }
 [data-site-navigation] #template-mobile-menu {
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px 24px 24px;
   background: #191919;
   border-top: 1px solid #39393e;

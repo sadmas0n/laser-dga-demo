@@ -1,0 +1,214 @@
+{
+  "./assets/mayak/diagnostics.webp": [
+    1920,
+    920
+  ],
+  "./assets/mayak/integration.webp": [
+    1920,
+    873
+  ],
+  "./assets/mayak/overview.webp": [
+    1600,
+    1011
+  ],
+  "./assets/mayak/prediction.webp": [
+    959,
+    634
+  ],
+  "./assets/mayak/recommendations.webp": [
+    1920,
+    275
+  ],
+  "./assets/pages/about-1.webp": [
+    1600,
+    1067
+  ],
+  "./assets/pages/about-2.webp": [
+    1920,
+    1441
+  ],
+  "./assets/pages/about-3.webp": [
+    1920,
+    838
+  ],
+  "./assets/pages/about-4.webp": [
+    1199,
+    1598
+  ],
+  "./assets/pages/contact-1.webp": [
+    1600,
+    1036
+  ],
+  "./assets/pages/technology-1.webp": [
+    1920,
+    798
+  ],
+  "./assets/pages/technology-2.webp": [
+    1316,
+    770
+  ],
+  "./assets/pages/technology-3.webp": [
+    1920,
+    1630
+  ],
+  "./assets/pages/technology-4.webp": [
+    1920,
+    1630
+  ],
+  "./assets/pages/technology-5.webp": [
+    1920,
+    1631
+  ],
+  "./assets/pages/technology-6.webp": [
+    1920,
+    1626
+  ],
+  "./assets/pages/technology-7.webp": [
+    1920,
+    1564
+  ],
+  "./assets/redrawn/results-comparison.svg": [
+    1600,
+    1155
+  ],
+  "./assets/redrawn/specification-gases.svg": [
+    1400,
+    1016
+  ],
+  "./assets/redrawn/specification-general.svg": [
+    1400,
+    800
+  ],
+  "./assets/redrawn/specification-operation.svg": [
+    1400,
+    948
+  ],
+  "./assets/redrawn/specification-performance.svg": [
+    1400,
+    638
+  ],
+  "./assets/redrawn/technology-1.svg": [
+    1000,
+    415
+  ],
+  "./assets/redrawn/technology-3.svg": [
+    1000,
+    849
+  ],
+  "./assets/redrawn/technology-4.svg": [
+    1000,
+    849
+  ],
+  "./assets/redrawn/technology-5.svg": [
+    1000,
+    849
+  ],
+  "./assets/redrawn/technology-6.svg": [
+    1000,
+    847
+  ],
+  "./assets/redrawn/technology-7.svg": [
+    1280,
+    815
+  ],
+  "./assets/source/certificate-preview.webp": [
+    1400,
+    1980
+  ],
+  "./assets/source/certificate.webp": [
+    1653,
+    2338
+  ],
+  "./assets/source/gas-analysis-animated.webp": [
+    544,
+    306
+  ],
+  "./assets/source/gas-analysis-preview.webp": [
+    544,
+    306
+  ],
+  "./assets/source/gas-analysis.webp": [
+    544,
+    306
+  ],
+  "./assets/source/mayak-logo-preview.webp": [
+    1114,
+    767
+  ],
+  "./assets/source/mayak-logo.webp": [
+    1114,
+    767
+  ],
+  "./assets/source/monitoring-animated.webp": [
+    544,
+    292
+  ],
+  "./assets/source/monitoring-preview.webp": [
+    544,
+    292
+  ],
+  "./assets/source/monitoring.webp": [
+    544,
+    292
+  ],
+  "./assets/source/power-grid.webp": [
+    1800,
+    1260
+  ],
+  "./assets/source/software-interface-preview.webp": [
+    1400,
+    1239
+  ],
+  "./assets/source/software-interface.webp": [
+    1505,
+    1332
+  ],
+  "./assets/source/specification-gases-preview.webp": [
+    1400,
+    823
+  ],
+  "./assets/source/specification-gases.webp": [
+    2200,
+    1293
+  ],
+  "./assets/source/specification-general-preview.webp": [
+    1400,
+    619
+  ],
+  "./assets/source/specification-general.webp": [
+    4063,
+    1796
+  ],
+  "./assets/source/specification-operation-preview.webp": [
+    1400,
+    666
+  ],
+  "./assets/source/specification-operation.webp": [
+    2292,
+    1090
+  ],
+  "./assets/source/specification-performance-preview.webp": [
+    1400,
+    539
+  ],
+  "./assets/source/specification-performance.webp": [
+    2292,
+    883
+  ],
+  "./assets/source/system-architecture-preview.webp": [
+    1400,
+    635
+  ],
+  "./assets/source/system-architecture.webp": [
+    2560,
+    1162
+  ],
+  "./assets/source/white-logo-preview.webp": [
+    1114,
+    767
+  ],
+  "./assets/source/white-logo.webp": [
+    1114,
+    767
+  ]
+}

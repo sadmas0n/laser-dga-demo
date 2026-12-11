@@ -21,8 +21,10 @@ function stopPrevious(element) {
   if (previous) {
     running.delete(previous);
     previous.stop();
+    byTarget.delete(element);
   }
 }
+export const stopApprovedMotion = stopPrevious;
 export function approvedEnter(
   element,
   { distance = m.distance.md, duration = m.duration.normal, delay = 0 } = {},
@@ -97,17 +99,22 @@ export const approvedValue = (element) =>
   approvedEnter(element, { distance: 0, duration: m.duration.fast });
 export function installApprovedMotion() {
   if (document.getElementById("motion-review-app")) return () => {};
-  // Only transient feedback and data changes animate. Reading content stays visible.
-  const changes = new MutationObserver(records => {
-    for (const record of records) for (const node of record.addedNodes) if (node instanceof HTMLElement) {
-      const draft = node.matches(".contact-draft") ? node : node.querySelector(".contact-draft");
-      if (draft) approvedEnter(draft, { distance: 4, duration: 0.18 });
-    }
-  });
-  changes.observe(document.body, { childList: true, subtree: true });
-  const settle = () => { running.forEach(c => { c.complete?.(); c.stop(); }); running.clear(); chartTargets.forEach((value, element) => element.setAttribute("d", value)); };
+  const settle = () => {
+    running.forEach((c) => {
+      c.complete?.();
+      c.stop();
+    });
+    running.clear();
+    chartTargets.forEach((value, element) => element.setAttribute("d", value));
+  };
   const media = matchMedia("(prefers-reduced-motion: reduce)");
-  const preference = () => { if (media.matches) settle(); };
+  const preference = () => {
+    if (media.matches) settle();
+  };
   media.addEventListener("change", preference);
-  return () => { changes.disconnect(); media.removeEventListener("change", preference); settle(); chartTargets.clear(); };
+  return () => {
+    media.removeEventListener("change", preference);
+    settle();
+    chartTargets.clear();
+  };
 }

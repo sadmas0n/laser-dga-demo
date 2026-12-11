@@ -17,6 +17,7 @@
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./src/style.css" />
     <link rel="stylesheet" href="./src/home-hero.css" />
+    <link rel="stylesheet" href="./src/responsive-hero.css" />
     <title>Laser DGA — Clarity for a stronger grid</title>
     <link rel="stylesheet" href="./src/navigation.css" />
     <link rel="stylesheet" href="./src/data-figures.css" />
@@ -26,10 +27,10 @@
   <link rel="stylesheet" href="./src/footer.css" /><link rel="stylesheet" href="./src/source-content.css" /><link rel="stylesheet" href="./src/engineering.css" />
 </head>
   <body class="home-light engineering-home">
-    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <a class="skip-link" href="#product-heading" data-i18n="skip">Skip to content</a>
     <main id="main">
       <div id="home-hero" class="engineering-root">
-        <section class="engineered-hero container" aria-labelledby="product-heading"><div class="engineered-hero-copy"><p class="section-label">Laser DGA / Online gas analyzer</p><h1 id="product-heading">Online dissolved gas analysis for power transformers.</h1><p class="hero-purpose">Laser-based gas measurement and MAYAK condition diagnostics.</p><p class="hero-description">Laser-based gas analysis. Intelligent diagnostics. Know your transformer's condition. Stay ahead of failure.</p><div class="engineering-actions"><a class="button" href="./contacts.html">Discuss your installation</a><a class="engineering-secondary" href="#source-specifications">View measurement specifications</a></div><p class="hero-index">Measurement hardware <span>01 / LASER DGA</span></p></div><figure class="engineering-instrument"><div class="instrument-label"><span>LASER DGA</span><span>Online gas analyzer</span></div><img src="./assets/device.webp" alt="Laser DGA online dissolved gas analyzer" width="447" height="1026" fetchpriority="high"><dl class="instrument-notes"><div><dt>01 / Extraction</dt><dd>Vacuum gas extraction</dd></div><div><dt>02 / Measurement</dt><dd>TDLAS spectroscopy</dd></div><div><dt>03 / Reference</dt><dd>Self-calibrating channel</dd></div></dl><figcaption>Precision, engineered.</figcaption></figure></section>
+<section class="responsive-hero w-full isolate min-h-screen overflow-hidden relative" aria-labelledby="product-heading"><img src="./assets/substation-960.webp" alt="" aria-hidden="true" class="responsive-hero-background" width="1600" height="900" fetchpriority="high"><div class="responsive-hero-scrim" aria-hidden="true"></div><div class="responsive-hero-content"><div class="responsive-hero-badge"><span>LASER DGA</span><span>Laser DGA / Online gas analyzer</span></div><h1 id="product-heading" tabindex="-1">Online dissolved gas analysis <span>for power transformers.</span></h1><p class="responsive-hero-description">Laser-based gas measurement and MAYAK condition diagnostics.</p><p class="responsive-hero-supporting">Laser-based gas analysis. Intelligent diagnostics. Know your transformer's condition. Stay ahead of failure.</p><div class="responsive-hero-actions"><a class="responsive-hero-primary" href="./contacts.html">Discuss your installation</a><a class="responsive-hero-secondary" href="#source-specifications">View measurement specifications</a></div></div></section>
       </div>
       <section class="numbers container" aria-label="System capabilities">
         <div>
@@ -65,6 +66,16 @@
           </p>
         </div>
         <div class="product-grid">
+          <div id="product-instrument"><figure class="engineering-instrument">
+          <div class="instrument-label"><span>LASER DGA</span><span>Online gas analyzer</span></div>
+          <img src="./assets/device.webp" alt="Laser DGA online dissolved gas analyzer" width="447" height="1026" loading="lazy" decoding="async" />
+          <dl class="instrument-notes">
+            <div><dt>01 / Extraction</dt><dd>Vacuum gas extraction</dd></div>
+            <div><dt>02 / Measurement</dt><dd>TDLAS spectroscopy</dd></div>
+            <div><dt>03 / Reference</dt><dd>Self-calibrating channel</dd></div>
+          </dl>
+          <figcaption>Precision, engineered.</figcaption>
+        </figure><p class="hero-index">Measurement hardware <span>01 / LASER DGA</span></p></div>
           <div class="product-information">
             <h3 data-i18n="productSubtitle">
               Confidence starts<br />with better measurement.
@@ -387,6 +398,7 @@
               >
             </div>
           </div>
+          <p class="sr-only" role="status" id="gas-announcement" aria-live="polite" aria-atomic="true"></p>
           <p class="dashboard-disclaimer" data-i18n="demoDisclaimer">
             Illustrative data. This concept is not connected to a transformer.
           </p>

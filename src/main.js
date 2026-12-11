@@ -172,6 +172,8 @@ function updateChart() {
   if (windowLabel) windowLabel.textContent = `${period === "24" ? "24 hours" : period + " days"} of illustrative readings`;
   $(".dashboard").dataset.gas = gas;
   const value = gasValues[gas];
+  const announcement = document.getElementById("gas-announcement");
+  if (announcement) announcement.textContent = `Illustrative trend: ${gas}, ${value.toFixed(1)} ppm, ${period === "24" ? "24 hours" : period + " days"}.`;
   $("#gas-value").textContent = value.toFixed(1);
   approvedValue($("#gas-value"));
   const shift = Object.keys(gasValues).indexOf(gas);

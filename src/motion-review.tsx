@@ -10,7 +10,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { motionTokens as m, springs } from "@/lib/motion-tokens";
-import { Navigation } from "@/components/ui/saa-s-template";
+import { Navigation } from "@/components/ui/site-navigation";
 import { siteLinks } from "./site-navigation";
 
 const proposals = [

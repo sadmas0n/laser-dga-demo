@@ -12,9 +12,9 @@ test("approved motion works in the real site and a rapid chart change settles co
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("./");
   await page.locator("[data-site-navigation]").waitFor();
-  await expect(page.locator(".engineered-hero h1")).toHaveCSS(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS(
     "animation-name",
-    "none",
+    "fadeSlideIn",
   );
   await page.locator(".dashboard").scrollIntoViewIfNeeded();
   for (const gas of ["CO2", "CH4", "CO", "C2H2", "CO2"])

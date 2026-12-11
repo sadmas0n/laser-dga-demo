@@ -1,7 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import FooterSection from "@/components/ui/footer";
-import { Navigation } from "@/components/ui/saa-s-template";
+import { Navigation } from "@/components/ui/site-navigation";
 import { mayakContent } from "./mayak-content";
 import { siteLinks } from "./site-navigation";
 import { DataFigure } from "@/components/ui/data-figure";
@@ -14,7 +14,6 @@ function App() {
     document.documentElement.lang = locale;
     document.title = `TCIM MAYAK — Laser DGA`;
   }, [locale]);
-  const home = `./index.html${""}`;
   const links = siteLinks(locale, "tcim-mayak");
   const figure = (
     name: string,
@@ -27,6 +26,7 @@ function App() {
       caption={caption}
       width={width}
       height={height}
+      priority={name === "overview"}
       className="mayak-figure"
       ru={false}
     />
@@ -64,7 +64,7 @@ function App() {
             </div>
           </div>
           <div className="mayak-system-figure">
-            {figure("overview", c.overviewCaption, 890, 668)}
+            {figure("overview", c.overviewCaption, 1600, 1011)}
           </div>
         </header>
         <section id="advantages" className="mayak-capabilities">
@@ -106,7 +106,7 @@ function App() {
             </nav>
           </aside>
           <div className="mayak-article min-w-0">
-            <section id="response" className="mayak-section">
+            <section id="response" className="mayak-section" tabIndex={-1}>
               <h2>{c.response}</h2>
               <p>{c.responseText}</p>
               {bulletList(c.responseFeatures)}
